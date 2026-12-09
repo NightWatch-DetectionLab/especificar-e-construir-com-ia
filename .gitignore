@@ -1,0 +1,23 @@
+# Ambientes virtuais e dependências
+.venv/
+venv/
+env/
+node_modules/
+
+# Segredos
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
