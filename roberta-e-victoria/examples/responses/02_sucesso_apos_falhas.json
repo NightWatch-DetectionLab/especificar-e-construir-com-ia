@@ -1,0 +1,50 @@
+{
+  "summary": {
+    "total_events": 9,
+    "failed_events": 7,
+    "successful_events": 2,
+    "total_alerts": 1,
+    "alerts_by_rule": {
+      "AUTH-001": 0,
+      "AUTH-002": 1,
+      "AUTH-003": 0
+    }
+  },
+  "alerts": [
+    {
+      "rule_id": "AUTH-002",
+      "rule_name": "Success After Failures",
+      "message": "Possível comprometimento de conta: login bem-sucedido de 'maria' a partir do IP 203.0.113.20 após 5 falhas em 450 s (limiar: 5 falhas em até 600 s).",
+      "source_ip": "203.0.113.20",
+      "username": "maria",
+      "start_time": "2026-12-09T13:50:00Z",
+      "end_time": "2026-12-09T13:57:30Z",
+      "failure_count": 5,
+      "evidence_ids": [
+        "E01",
+        "E02",
+        "E04",
+        "E06",
+        "E08",
+        "E09"
+      ]
+    }
+  ],
+  "message": "1 alerta gerado. Cada alerta indica um possível comportamento suspeito, não uma invasão confirmada; investigue as evidências.",
+  "validation": null,
+  "rules": {
+    "auth_001": {
+      "min_failures": 5,
+      "window_seconds": 300
+    },
+    "auth_002": {
+      "min_failures": 5,
+      "window_seconds": 600
+    },
+    "auth_003": {
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "timezone": "America/Sao_Paulo"
+    }
+  }
+}
