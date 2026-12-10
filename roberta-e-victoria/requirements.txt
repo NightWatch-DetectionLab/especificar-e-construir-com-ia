@@ -1,0 +1,7 @@
+# Dependências para executar a API (Python 3.11 ou superior).
+fastapi==0.166.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+uvicorn==0.56.0
+# Base de fusos IANA para o zoneinfo. Obrigatória no Windows, que não tem uma base própria.
+tzdata==2026.6
