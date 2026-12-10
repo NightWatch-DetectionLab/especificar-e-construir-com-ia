@@ -1,0 +1,31 @@
+{
+  "summary": {
+    "total_events": 4,
+    "failed_events": 2,
+    "successful_events": 2,
+    "total_alerts": 0,
+    "alerts_by_rule": {
+      "AUTH-001": 0,
+      "AUTH-002": 0,
+      "AUTH-003": 0
+    }
+  },
+  "alerts": [],
+  "message": "Nenhum alerta gerado: nenhuma regra foi acionada por este lote.",
+  "validation": null,
+  "rules": {
+    "auth_001": {
+      "min_failures": 5,
+      "window_seconds": 300
+    },
+    "auth_002": {
+      "min_failures": 5,
+      "window_seconds": 600
+    },
+    "auth_003": {
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "timezone": "America/Sao_Paulo"
+    }
+  }
+}
