@@ -6,10 +6,10 @@
 
 |                |                                                                                            |
 | -------------- | ------------------------------------------------------------------------------------------ |
-| Participantes  | Dupla DiverseDev: backend (API, motor e regras) e frontend/integração, com revisão cruzada |
+| Participantes  | Roberta e Victória |
 | Situação       | Em especificação                                                                           |
 | Entrega-alvo   | 18/12/2026 (confirmado com o instrutor)                                                    |
-| Design técnico | `docs/design.md` (a produzir)                                                              |
+| Design técnico | `docs/design.md`                                                              |
 | Especificação  | `docs/spec.md` (a produzir)                                                                |
 
 ## Objetivos
