@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Lote rejeitado: 1 problema(s) de validação. Nenhuma regra foi executada.",
+    "details": [
+      {
+        "index": null,
+        "event_id": null,
+        "field": "events",
+        "message": "O lote excede o limite de 10000 eventos (recebidos: 10001)."
+      }
+    ]
+  }
+}

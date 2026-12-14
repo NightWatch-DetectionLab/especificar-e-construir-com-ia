@@ -10,23 +10,24 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 from backend.main import app
+from examples.lotes_extremos import CASOS
 
 EXAMPLES_DIR = Path(__file__).parent
 
 
 def main() -> None:
     client = TestClient(app)
-    for request_file in sorted((EXAMPLES_DIR / "requests").glob("*.json")):
+    casos = {path.name: path.read_bytes for path in (EXAMPLES_DIR / "requests").glob("*.json")}
+    casos.update(CASOS)  # lotes grandes, gerados por código
+    for name, body in sorted(casos.items()):
         response = client.post(
-            "/api/analyze",
-            content=request_file.read_bytes(),
-            headers={"Content-Type": "application/json"},
+            "/api/analyze", content=body(), headers={"Content-Type": "application/json"}
         )
-        output = EXAMPLES_DIR / "responses" / request_file.name
+        output = EXAMPLES_DIR / "responses" / name
         output.write_text(
             json.dumps(response.json(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )
-        print(f"{request_file.name}: HTTP {response.status_code}")
+        print(f"{name}: HTTP {response.status_code}")
 
 
 if __name__ == "__main__":
