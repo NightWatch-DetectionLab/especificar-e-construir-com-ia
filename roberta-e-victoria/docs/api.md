@@ -320,6 +320,16 @@ Cada arquivo em `examples/requests/` tem a resposta real correspondente em
 | `04_cenario_completo_com_validacao.json` | Parâmetros personalizados + `expected_targets` | 3 alertas; validação falha na AUTH-003 |
 | `05_sem_alertas.json` | Lote normal | 0 alertas |
 | `06_lote_invalido.json` | Campo ausente, IP, timestamp, status e parâmetro inválidos | HTTP 422 |
+| `07_lote_com_1_evento.json` | Menor lote com conteúdo | 200, 0 alertas |
+| `08_lote_no_limite_10000_eventos.json` | Exatamente 10.000 eventos (~1,2 MB) | 200, 1 alerta AUTH-001 |
+| `09_lote_acima_do_limite_10001_eventos.json` | 10.001 eventos | HTTP 422, nenhuma regra executada |
+| `10_corpo_acima_de_2_mb.json` | Corpo com 2 MB + 1 byte | HTTP 413 |
+
+Os exemplos 08 a 10 são grandes demais para versionar: a requisição é gerada por
+`examples/lotes_extremos.py` e só a resposta fica em `examples/responses/`. A API não tem
+timeout de processamento; os limites são 10.000 eventos e 2 MB por requisição. O lote de
+10.000 eventos foi analisado em cerca de 0,1 s na máquina de desenvolvimento (0,2 a 0,3 s
+contando a requisição inteira), bem longe de qualquer timeout de cliente.
 
 Para enviar um exemplo com a API no ar:
 
