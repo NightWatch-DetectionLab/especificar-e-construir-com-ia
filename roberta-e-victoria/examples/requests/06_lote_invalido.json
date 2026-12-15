@@ -1,0 +1,43 @@
+{
+  "events": [
+    {
+      "id": "E01",
+      "timestamp": "2026-12-09T14:00:00Z",
+      "source_ip": "192.0.2.45",
+      "username": "usuario1",
+      "status": "failure"
+    },
+    {
+      "id": "E02",
+      "timestamp": "2026-12-09T14:01:00Z",
+      "source_ip": "192.0.2.45",
+      "status": "failure"
+    },
+    {
+      "id": "E03",
+      "timestamp": "2026-12-09T14:02:00Z",
+      "source_ip": "192.0.2.999",
+      "username": "usuario1",
+      "status": "failure"
+    },
+    {
+      "id": "E04",
+      "timestamp": "2026-12-09T14:03:00",
+      "source_ip": "192.0.2.45",
+      "username": "usuario1",
+      "status": "failure"
+    },
+    {
+      "id": "E05",
+      "timestamp": "2026-12-09T14:04:00Z",
+      "source_ip": "192.0.2.45",
+      "username": "usuario1",
+      "status": "blocked"
+    }
+  ],
+  "rules": {
+    "auth_001": {
+      "min_failures": 1
+    }
+  }
+}

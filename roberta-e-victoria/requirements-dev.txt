@@ -1,0 +1,6 @@
+# Dependências de desenvolvimento: testes e lint.
+-r requirements.txt
+pytest==9.2.0
+# Cliente HTTP usado pelo TestClient do FastAPI/Starlette 1.x.
+httpx2==2.18.1
+ruff==0.17.7
