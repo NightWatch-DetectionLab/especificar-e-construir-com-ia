@@ -1,6 +1,6 @@
 # Feedback: Aula 04 (Protótipo com Claude Design)
 
-**Dupla:** Roberta e Victoria · **Projeto:** Detecção de ataques de autenticação (API) · **Revisão:** 12/12/2026
+**Dupla:** Roberta e Victoria · **Projeto:** Detecção de ataques de autenticação (API) · **Revisão:** 12/12/2026 · **Atualização:** 15/12/2026
 
 ## O que foi feito
 
@@ -32,3 +32,16 @@
 ## Resumo
 
 É a API com melhor qualidade de código da turma, testada e documentada, com exemplos que fazem o papel do protótipo. Falta abrir o PR para a entrega chegar ao repositório.
+
+## Atualização: 15/12/2026
+
+Revisão do branch `aluno/roberta-e-victoria` e do fork `NightWatch-DetectionLab`, até o commit `d08b61f` (14/12).
+
+**Atendido (no fork, branch `backend`)**
+- **Estados extremos da API**, validados em `test_examples.py`: lote com 1 evento (200), lote no limite de 10.000 eventos (200, 1 alerta AUTH-001), lote com 10.001 eventos (422, nenhuma regra executada) e corpo acima de 2 MB (413).
+- **Documentação** dos limites da API e do tempo medido (cerca de 0,1 s para 10.000 eventos). As requisições grandes são geradas por `examples/lotes_extremos.py` e não são versionadas.
+
+**Ainda falta**
+- **Abrir o PR para o repositório da disciplina.** O único PR existente é um rascunho dentro do próprio fork. O branch `aluno/roberta-e-victoria` da disciplina continua só com a Aula 03. Abram "Compare & pull request" com base em `flaviocrispin/especificar-e-construir-com-ia : aluno/roberta-e-victoria`, e não na `main`.
+
+**Resumo da atualização:** os estados extremos foram feitos com o mesmo rigor do resto da API. Falta só o PR para a entrega chegar ao repositório.
