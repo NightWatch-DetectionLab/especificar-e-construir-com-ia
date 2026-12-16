@@ -163,14 +163,16 @@ Local: primitivos em `src/components/ui/` (shadcn ajustado aos tokens), composi�
 
 ## 7. App Shell · fatia 1b
 
+> Atualizado em 16/12/2026: a estrutura final está no DS Essencial, seção 8 (cabeçalho global de 68 px com marca, recolher, API e tema; sidebar de 228/64 px só com navegação; RunHeader de 56 px dentro do conteúdo; drawer abaixo do cabeçalho). Onde esta seção diverge, vale a seção 8 do DS Essencial.
+
 **Estrutura** (`src/layouts/AppShell.tsx`):
-- Link "Pular para o conteúdo" (primeiro foco) → `SidebarNav` (`<nav aria-label="Navegação principal">`) → coluna com `RunHeader` (`<header>`, sticky, `--header-h`) e `<main id="conteudo" tabindex="-1">`.
+- Link "Pular para o conteúdo" (primeiro foco) → `AppHeader` (`<header>`, banner, 68 px, largura total) → `SidebarNav` (`<nav aria-label="Navegação principal">`) → coluna com `<main id="conteudo" tabindex="-1">`, que contém o `RunHeader` (sticky, 56 px, `--header-h`) e a visão.
 - Página única: `AppShell` recebe `activeView`, `onViewChange` e `children`. Sem router.
 - Visões: `"batch" | "result" | "alerts" | "events" | "validation"`, com os títulos "Lote", "Resultado", "Alertas e evidências", "Eventos" e "Validação de cenário".
 - Trocar de visão não desmonta estado da execução (o estado fica acima do shell). Ao trocar, o foco vai para o `<h1>` da visão.
 
 **Sidebar expandida (228 px):**
-- Topo (`nav-raised`, altura `--header-h`): `BrandMark` assinatura horizontal compacta, 30 px de altura, área de proteção respeitada; botão `PanelLeftClose` "Recolher navegação" (`aria-expanded`, `aria-controls`).
+- Sem topo: a marca e o botão `PanelLeftClose` "Recolher navegação" (`aria-expanded`, `aria-controls`) estão no cabeçalho global. Na região inferior, composição decorativa do universo visual (órbitas), quando sobra espaço.
 - Grupos com rótulo `type-nav-group` `text-nav-text-2` e divisor `nav-divider`: **Análise** (Lote `FileJson`, Resultado `Gauge`) · **Investigação** (Alertas e evidências `Telescope`, Eventos `Rows3`) · **Verificação** (Validação de cenário `ClipboardCheck`).
 - Item: `<button>`, altura 36, raio `radius-md`, padding 0 10, gap 10, ícone 20, `type-nav`.
   - Padrão: `text-nav-text`, ícone `nav-icon`.
@@ -179,26 +181,26 @@ Local: primitivos em `src/components/ui/` (shadcn ajustado aos tokens), composi�
   - Foco: `outline` `nav-focus` com offset 2 px.
 - Contador opcional (`count?: number`) em `nav-badge-bg`/`nav-badge-text`, `type-badge`, com rótulo acessível ("3 alertas").
 - Status de validação opcional como texto ("Aprovada"/"Divergente"), nunca só cor.
-- Rodapé (`nav-raised`): `ApiStatus` + `ThemeToggle`.
+- Sem rodapé: `ApiStatus` e `ThemeToggle` ficam no cabeçalho global.
 - **Sem** perfil, configurações, busca ou "em breve".
 - No escuro: borda direita `nav-edge` + `--nav-shadow`. No claro: borda `nav-edge`.
 
 **Sidebar recolhida (64 px):**
-- Topo: símbolo essencial de 24 px e botão `PanelLeftOpen` "Expandir navegação".
+- Sem topo: a assinatura permanece no cabeçalho global, com o botão `PanelLeftOpen` "Expandir navegação".
 - Itens só com ícone (alvo 40 × 40), rótulo em tooltip (`nav-tooltip-bg`/`nav-tooltip-text`, `type-tooltip`) exibido no hover **e** no foco. Nome acessível = rótulo.
 - Ativo: estrela no canto superior direito do ícone. Contador vira ponto com o número no nome acessível.
 - Rótulos de grupo ocultos; divisores mantidos.
-- Rodapé: `ApiStatus` só com ícone e tooltip; `ThemeToggle` vira um botão único que alterna ("Usar tema escuro"/"Usar tema claro").
+- Sem rodapé nem universo visual. `ApiStatus` e `ThemeToggle` ficam no cabeçalho (botões de ícone quando ele é estreito).
 
 **Larguras:**
-- `< 768`: sidebar fora da tela; `RunHeader` ganha botão `Menu` "Abrir navegação" que abre `Sheet` à esquerda com a sidebar expandida. Fecha ao escolher item, com Esc ou com o foco devolvido ao botão.
+- `< 768`: sidebar fora da tela; o cabeçalho global tem o botão `Menu` "Abrir navegação" (vira ✕ "Fechar navegação") que abre o drawer à esquerda, abaixo do cabeçalho, com a sidebar expandida. Fecha ao escolher item, com Esc, ✕ ou toque no fundo, devolvendo o foco ao botão.
 - `768–1279`: recolhida por padrão, expansível (empurra o conteúdo).
 - `≥ 1280`: expandida por padrão.
 - O estado recolhido é só da sessão; nada em armazenamento.
 - A página nunca rola na horizontal.
 
 **`RunHeader`** (só apresentação; o Codex conecta):
-- Props: `viewTitle`, `runState: "idle" | "ready" | "running" | "done" | "error" | "cancelled"`, `run?: { number: number; sourceLabel: string; eventCount: number; finishedAtLabel: string }`, `draftChanged: boolean`, `canRun: boolean`, `onRun`, `onCancel`, `onOpenNav?`.
+- Props: `viewTitle`, `runState: "idle" | "ready" | "running" | "done" | "error" | "cancelled"`, `run?: { number: number; sourceLabel: string; eventCount: number; finishedAtLabel: string }`, `draftChanged: boolean`, `canRun: boolean`, `onRun`, `onCancel` (o botão de menu migrou para o cabeçalho global).
 - Esquerda: `<h1 class="type-page-title">` com `viewTitle`.
 - Centro (`type-body-secondary`, `text-fg-2`): "Execução #{number} · {sourceLabel} · {eventCount} eventos · {finishedAtLabel}", mais um chip de estado com texto: Rascunho / Pronto para análise / Analisando… / Concluída / Erro / Cancelada.
 - Com `draftChanged`: aviso `text-warn` com `CircleAlert` ("O lote ou os parâmetros mudaram desde a execução #{number}").
@@ -207,7 +209,7 @@ Local: primitivos em `src/components/ui/` (shadcn ajustado aos tokens), composi�
 - Fundo: `--band` só atrás do header.
 
 **`ApiStatus`** (apresentação):
-- Props: `status: "checking" | "online" | "offline"`, `version?`, `onRetry`.
+- Props: `status: "checking" | "online" | "offline"`, `version?`, `onRetry`, `compact?` (botão de ícone com painel), `tone?`.
 - Visual: "Verificando API…", "API conectada · v{version}" (`Wifi`, `ok`), "API indisponível" (`WifiOff`, `err`, botão "Tentar novamente").
 - O hook de saúde (`GET /api/health`) é do Codex. Na página de verificação, usar props estáticas.
 
@@ -250,7 +252,7 @@ Sem edição concorrente: merge de 1a e 1b antes de o Codex assumir `src/pages/`
 
 **1b · App Shell**
 - [ ] Cinco itens, três grupos, sem perfil, configurações ou "em breve"; `aria-current` no ativo; estrela oficial no ativo (expandida e recolhida) ou slot pendente, se o SVG não tiver chegado.
-- [ ] Expandida 228 px, recolhida 64 px, `Sheet` abaixo de 768 px; tooltips da recolhida no hover e no foco; Esc fecha o `Sheet` e devolve o foco.
+- [ ] Expandida 228 px, recolhida 64 px, drawer abaixo de 768 px; tooltips da recolhida no hover e no foco; Esc fecha o drawer e devolve o foco.
 - [ ] Troca de visão por clique e teclado, com o foco no `<h1>` da visão; estado preservado ao alternar (verificar com um estado fictício na página).
 - [ ] `RunHeader` exibe os seis `runState` e o aviso de rascunho alterado, alimentado por props na página de verificação; Executar ↔ Cancelar sem mudar a largura do layout.
 - [ ] `ApiStatus` com os três estados via props.

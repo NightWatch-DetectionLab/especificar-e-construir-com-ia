@@ -36,11 +36,7 @@ describe('overrides semânticos · tema escuro C', () => {
     const declared = [...overrides.matchAll(/^\s*(--[\w-]+):/gm)].map(
       (m) => m[1],
     )
-    expect(
-      declared.filter(
-        (n) => n.startsWith('--nav-') && !n.startsWith('--nav-header-'),
-      ),
-    ).toEqual([])
+    expect(declared.filter((n) => n.startsWith('--nav-'))).toEqual([])
     expect(declared).not.toContain('--sidebar')
   })
 
@@ -49,11 +45,8 @@ describe('overrides semânticos · tema escuro C', () => {
     expect(colors.match(/--nav-bg: #131B40/g)).toHaveLength(2)
   })
 
-  it('cabeçalho da sidebar: token próprio, igual ao de sempre no claro', () => {
-    expect(overrides).toMatch(
-      /:root\s*{[^}]*--nav-header-bg: var\(--nav-raised\)/,
-    )
-    expect(overrides).toMatch(/\.dark\s*{[^}]*--nav-header-bg: var\(--nav-bg\)/)
+  it('o cabeçalho global usa --nav-bg e --nav-divider: sem tokens de cabeçalho próprios', () => {
+    expect(overrides).not.toContain('--nav-header')
   })
 })
 

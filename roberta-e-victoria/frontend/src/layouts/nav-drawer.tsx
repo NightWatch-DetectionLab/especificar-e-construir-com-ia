@@ -4,16 +4,23 @@ import { DURATION, EASE_OUT_STD } from '@/lib/motion'
 
 export interface NavDrawerProps {
   open: boolean
-  /** `restoreFocus`: devolve o foco ao botão que abriu o drawer. */
+  /** Identificador do painel (alvo do `aria-controls` do botão no cabeçalho). */
+  id: string
+  /** `restoreFocus`: devolve o foco ao botão do cabeçalho que abriu o drawer. */
   onClose: (restoreFocus: boolean) => void
   children: ReactNode
 }
 
-function DrawerPanel({ onClose, children }: Omit<NavDrawerProps, 'open'>) {
+function DrawerPanel({ id, onClose, children }: Omit<NavDrawerProps, 'open'>) {
   const ref = useRef<HTMLDivElement>(null)
 
+  // O foco entra no drawer: item ativo da navegação ou, na falta, o primeiro.
   useEffect(() => {
-    ref.current?.querySelector<HTMLElement>('[data-autofocus]')?.focus()
+    const root = ref.current
+    const target =
+      root?.querySelector<HTMLElement>('[aria-current="page"]') ??
+      root?.querySelector<HTMLElement>('button')
+    target?.focus()
   }, [])
 
   useEffect(() => {
@@ -30,9 +37,13 @@ function DrawerPanel({ onClose, children }: Omit<NavDrawerProps, 'open'>) {
   const transition = { duration: DURATION.base, ease: EASE_OUT_STD }
 
   return (
-    <div className="fixed inset-0 z-50" data-slot="nav-drawer">
+    <div
+      className="fixed inset-x-0 top-(--app-header-h) bottom-0 z-40"
+      data-slot="nav-drawer"
+    >
       <motion.div
         aria-hidden="true"
+        data-slot="nav-drawer-scrim"
         className="absolute inset-0 bg-foreground/40"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -40,10 +51,16 @@ function DrawerPanel({ onClose, children }: Omit<NavDrawerProps, 'open'>) {
         transition={transition}
         onClick={() => onClose(true)}
       />
+      {/*
+        Diálogo NÃO modal (sem aria-modal): o botão ✕ do cabeçalho global
+        precisa continuar operável, então o cabeçalho fica fora do escopo. O
+        resto da página fica inerte, de modo que o Tab circula apenas entre o
+        cabeçalho e o drawer; Esc, ✕ e toque no fundo fecham.
+      */}
       <motion.div
         ref={ref}
+        id={id}
         role="dialog"
-        aria-modal="true"
         aria-label="Menu de navegação"
         className="absolute inset-y-0 left-0 w-(--sidebar-w) max-w-[85vw] shadow-(--shadow-overlay)"
         initial={{ opacity: 0, x: -16 }}
@@ -57,11 +74,15 @@ function DrawerPanel({ onClose, children }: Omit<NavDrawerProps, 'open'>) {
   )
 }
 
-/** Sheet à esquerda da sidebar móvel: Esc, toque no fundo e item fecham. */
-export function NavDrawer({ open, onClose, children }: NavDrawerProps) {
+/** Drawer à esquerda, abaixo do cabeçalho global: Esc, toque no fundo e item fecham. */
+export function NavDrawer({ open, id, onClose, children }: NavDrawerProps) {
   return (
     <AnimatePresence>
-      {open ? <DrawerPanel onClose={onClose}>{children}</DrawerPanel> : null}
+      {open ? (
+        <DrawerPanel id={id} onClose={onClose}>
+          {children}
+        </DrawerPanel>
+      ) : null}
     </AnimatePresence>
   )
 }

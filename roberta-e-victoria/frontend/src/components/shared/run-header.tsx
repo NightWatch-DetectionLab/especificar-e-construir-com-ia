@@ -4,7 +4,6 @@ import {
   CircleCheck,
   CircleDot,
   LoaderCircle,
-  Menu,
   Play,
   Square,
   type LucideIcon,
@@ -32,9 +31,6 @@ export interface RunHeaderProps {
   canRun: boolean
   onRun: () => void
   onCancel: () => void
-  /** Presente só quando a sidebar vira drawer (< 768 px). */
-  onOpenNav?: () => void
-  navButtonRef?: Ref<HTMLButtonElement>
   /** Alvo do foco ao trocar de visão. */
   titleRef?: Ref<HTMLHeadingElement>
   /** Use 2 quando o header estiver aninhado em uma página que já tem <h1>. */
@@ -68,8 +64,6 @@ export function RunHeader({
   canRun,
   onRun,
   onCancel,
-  onOpenNav,
-  navButtonRef,
   titleRef,
   headingLevel = 1,
   className,
@@ -82,38 +76,24 @@ export function RunHeader({
     : ''
 
   return (
-    <header
+    <div
       data-slot="run-header"
       data-run-state={runState}
       style={{ backgroundImage: 'var(--band)', backgroundColor: 'var(--bg)' }}
       className={cn(
-        'sticky top-0 z-20 flex min-h-(--header-h) flex-wrap items-center gap-x-4 gap-y-1 border-b border-border px-4 py-2 md:px-6',
+        'sticky top-(--app-header-h) z-20 flex min-h-(--header-h) flex-wrap items-center gap-x-4 gap-y-1 border-b border-border px-4 py-2 md:px-6',
         className,
       )}
     >
-      <div className="flex min-w-0 items-center gap-2">
-        {onOpenNav ? (
-          <Button
-            ref={navButtonRef}
-            variant="ghost"
-            size="md"
-            aria-label="Abrir navegação"
-            className="size-10 px-0 [&_svg]:size-5"
-            onClick={onOpenNav}
-          >
-            <Menu aria-hidden="true" strokeWidth={1.75} />
-          </Button>
-        ) : null}
-        {createElement(
-          `h${headingLevel}`,
-          {
-            ref: titleRef,
-            tabIndex: -1,
-            className: 'type-page-title min-w-0 text-fg',
-          },
-          viewTitle,
-        )}
-      </div>
+      {createElement(
+        `h${headingLevel}`,
+        {
+          ref: titleRef,
+          tabIndex: -1,
+          className: 'type-page-title min-w-0 text-fg',
+        },
+        viewTitle,
+      )}
 
       <div className="type-body-secondary order-3 flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-fg-2 lg:order-none lg:w-auto lg:flex-1">
         {run ? (
@@ -190,6 +170,6 @@ export function RunHeader({
       <div role="status" aria-live="polite" className="sr-only">
         {label}
       </div>
-    </header>
+    </div>
   )
 }

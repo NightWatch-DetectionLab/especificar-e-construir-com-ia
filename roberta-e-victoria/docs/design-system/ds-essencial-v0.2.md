@@ -148,10 +148,11 @@ Primitivos shadcn (`components/ui/`): Button, Input, Label, Select, Tabs, Table,
 
 | Componente | Camada | Variantes / estados | Fatia |
 |---|---|---|---|
-| `AppShell` | layouts | sidebar expandida (228) / recolhida (64) / sheet (< 768) | 2 |
+| `AppShell` | layouts | cabeçalho global (68); sidebar expandida (228) / recolhida (64) / drawer (< 768) | 2 |
+| `AppHeader`, `BrandMark` | layouts / shared | cabeçalho global; marca em 4 variantes por largura (principal 34, principal 28, compacta 26, símbolo); botão de recolher / ☰ ↔ ✕ | 2 |
 | `SidebarNav`, `NavItem` | layouts | padrão, hover, ativo (estrela), foco, contador | 2 |
-| `ApiStatus` | shared | verificando, conectada, indisponível (com "Tentar novamente") | 2 |
-| `ThemeToggle` | shared | claro / escuro | 2 |
+| `ApiStatus` | shared | verificando, conectada, indisponível (com "Tentar novamente"); compacto: botão de ícone + painel | 2 |
+| `ThemeToggle` | shared | claro / escuro; compacto: botão de ícone | 2 |
 | `RunHeader` | shared | sem lote, lote pronto, analisando, concluída, erro, cancelada, lote alterado após execução | 2–3 |
 | `Button` | ui | primary, secondary (borda), ghost, destructive-outline (Cancelar); sm/md/lg; loading | 1 |
 | `TechValue` | shared | IP, ID, timestamp, parâmetro; papel `code`. Na tabela, valor inteiro (coluna ajustada ao conteúdo); só acima de 32 caracteres trunca no meio (`2001:db8:…:7334`), com botão "Copiar" focável e valor completo no `title`/nome acessível. No detalhe, valor sempre inteiro | 1 |
@@ -185,26 +186,29 @@ Regras de conteúdo:
 Página única, sem router. Estado `activeView` no nível da página (useState), com resultado, snapshot e alerta selecionado preservados ao trocar de visão. As visões ficam montadas ou têm estado elevado; trocar de visão não reexecuta nada.
 
 ```
-┌──────────┬────────────────────────────────────────────────────┐
-│ LOGO     │ RunHeader: título da visão · Execução #n · origem ·│
-│          │ eventos · estado · [lote alterado] · [Executar]    │
-│ ANÁLISE  ├────────────────────────────────────────────────────┤
-│ Lote     │                                                    │
-│ Resultado│              Visão ativa                           │
+┌─────────────────────────────────────────────────────────────────────┐
+│ ▣  [assinatura NightWatch]                    API ● conectada · Tema │ 68 px · --nav-bg
+├────────────┬────────────────────────────────────────────────────────┤
+│ ANÁLISE    │ RunHeader (56 px): título · Execução #n · estado ·     │
+│ Lote       │ [lote alterado] · [Executar análise]                   │
+│ Resultado  ├────────────────────────────────────────────────────────┤
 │ INVESTIG.│                                                    │
-│ Alertas ③│                                                    │
+│ Alertas ③  │                 Visão ativa                            │
 │ Eventos  │                                                    │
 │ VERIFIC. │                                                    │
 │ Validação│                                                    │
-│──────────│                                                    │
-│ API ● ok │                                                    │
-│ Tema     │                                                    │
-└──────────┴────────────────────────────────────────────────────┘
+│  ·  ˙ ◦    │                                                        │
+│ (universo) │                                                        │
+└────────────┴────────────────────────────────────────────────────────┘
+ 228 px (64 recolhida)
 ```
 
-- **Sidebar S3:** assinatura horizontal compacta com 30 px de altura (expandida) e símbolo essencial de 24 px (recolhida), versão escura nos dois temas. Usar os SVG oficiais do manual v1.0, nunca a logo do laboratório nem lettering digitado. Grupos: Análise (Lote, Resultado), Investigação (Alertas e evidências, Eventos), Verificação (Validação de cenário). Contador de alertas no item; Validação mostra "Aprovada"/"Divergente" em texto. Rodapé: `ApiStatus` (usa `GET /api/health`, também diagnostica CORS) e `ThemeToggle`. Sem perfil, sem configurações, sem "em breve".
+- **Cabeçalho global (`AppHeader`, `<header>` = landmark `banner`):** largura total, 68 px (`--app-header-h`), fundo orbital `--nav-bg` (`#131B40`) nos dois temas, divisória inferior `--nav-divider`, tokens `--nav-*`; sticky no topo e independente da sidebar. Da esquerda para a direita: botão de recolher/expandir (32 px, centro em x = 32 px, o mesmo eixo dos ícones da sidebar recolhida), assinatura horizontal oficial e, à direita, `ApiStatus` e `ThemeToggle`. A assinatura é a única identificação (nome acessível "NightWatch", uma vez, no contêiner `role="img"`; não é link, pois não há rota) e permanece visível com a sidebar recolhida. Sem perfil, notificações ou qualquer elemento fictício.
+- **Variantes da marca** (só CSS, `container-type: inline-size` no cabeçalho, limiares em rem que escalam com a ampliação de texto; só uma variante fica no DOM visível, as demais com `display: none`): principal 34 px (≥ 22,5 rem = 360 px), principal 28 px (20 a 22,5 rem), compacta 26 px (18,5 a 20 rem) e símbolo essencial (< 18,5 rem). Contas no item 15 das decisões.
+- **Sidebar (`SidebarNav`):** abaixo do cabeçalho, só navegação: grupos Análise (Lote, Resultado), Investigação (Alertas e evidências, Eventos) e Verificação (Validação de cenário), com contador de alertas, estrela pêssego no item ativo, tooltips na recolhida e "Aprovada"/"Divergente" em texto. Largura expandida 228 px, recolhida 64 px; altura = viewport − cabeçalho (`sticky`, o conteúdo rola e a sidebar não; rolagem interna só se a navegação não couber). Sem marca, botão de recolher, `ApiStatus` ou `ThemeToggle`, sem perfil, sem configurações, sem "em breve".
+- **Universo visual:** composição discreta (órbitas operacionais, ver item 17 das decisões) na região inferior da sidebar expandida, só em desktop.
 - Itens **não ficam desabilitados** antes da análise: abrem um `StatePanel` explicando o que falta (mantém foco e leitura por teclado).
-- **RunHeader (sticky, 56 px):** identidade da execução vinda do snapshot; ação principal sempre alcançável (Executar ↔ Cancelar); aviso "O lote ou os parâmetros mudaram desde a execução #n" quando o rascunho diverge do snapshot. `X-Request-ID` em detalhe de erro, com copiar. Faixa `--band` só atrás do header.
+- **RunHeader (56 px, `--header-h`, dentro da área de conteúdo):** sticky logo abaixo do cabeçalho global (`top: var(--app-header-h)`); identidade da execução vinda do snapshot; ação principal sempre alcançável (Executar ↔ Cancelar); aviso "O lote ou os parâmetros mudaram desde a execução #n" quando o rascunho diverge do snapshot. Pode quebrar linha (`min-h`, `flex-wrap`) sem esconder ações: a 320 px, "Executar análise" passa para a segunda linha. É um `div` dentro de `<main>`, não um segundo `banner`. `X-Request-ID` em detalhe de erro, com copiar. Faixa `--band` só atrás do RunHeader. `scroll-padding-top` (`--app-header-h` + `--header-h`) evita que o foco programático fique sob os cabeçalhos sticky.
 - **Após executar com sucesso:** vai para Resultado. Com alertas, o resultado oferece "Investigar alertas".
 
 **Visões:**
@@ -218,7 +222,9 @@ Página única, sem router. Estado `activeView` no nível da página (useState),
 4. **Eventos** · tabela completa do snapshot. Se houver alerta selecionado, chip persistente "Evidências de AUTH-001 · 192.0.2.45" com filtro "só evidências" e `EvidenceMarker` nas linhas.
 5. **Validação de cenário** · resumo geral + um card por regra validada; "Sem expectativas para esta regra" quando omitida.
 
-Responsivo: < 768 sidebar vira `Sheet` acionado no header; ≥ 768 recolhida por padrão até 1280; ≥ 1280 expandida.
+Responsivo: < 768 a sidebar vira drawer; ≥ 768 recolhida por padrão até 1280; ≥ 1280 expandida (conteúdo útil de 1052 px). O recolhimento manual vale só para a sessão.
+
+**Móvel (< 768 px):** o cabeçalho global continua visível, com ☰ à esquerda (vira ✕ com o drawer aberto; `aria-expanded`, `aria-controls`, nome "Abrir/Fechar navegação"), a marca escolhida por container query e, à direita, API e tema compactos: `ThemeToggle` em um botão de ícone ("Usar tema escuro/claro") e `ApiStatus` como botão de ícone ("Status da API", estado por forma: Wifi, WifiOff, LoaderCircle) que abre um painel com o texto do estado e "Tentar novamente"; o painel fecha com Esc, clique fora ou Tab para outro controle, sem tooltip e sem dependência nova. O mesmo modo compacto vale com texto ampliado: o cabeçalho passa a compacto abaixo de 48 rem de largura (em media query, `rem` segue a fonte padrão do navegador). O drawer abre **abaixo** do cabeçalho (`top: var(--app-header-h)`), com 228 px (`max-w-[85vw]`) e scrim também abaixo do cabeçalho, sem arte do universo visual. O conteúdo fica `inert` e o foco entra no item ativo. O diálogo é **não modal** (sem `aria-modal`): o ✕ do cabeçalho global precisa continuar operável, então o cabeçalho fica fora do escopo do diálogo; como todo o resto está `inert`, o Tab circula só entre o cabeçalho e o drawer. Esc, ✕, toque no fundo e escolha de item fecham e devolvem o foco ao botão do cabeçalho (ou ao `<h1>` da nova visão). A animação respeita `prefers-reduced-motion`. A página não rola na horizontal a 320, 375 e 768 px.
 
 Tabelas (achado 02.1: o padrão do laboratório escondia a coluna Conta entre 481 e 720 px): **nenhuma coluna é ocultada por largura**. A tabela fica dentro de uma região própria com rolagem horizontal (`overflow-x: auto`, `role="region"`, `aria-label`, `tabindex="0"`), com a coluna ID fixa à esquerda. A página nunca rola na horizontal.
 
@@ -251,9 +257,22 @@ Tabelas (achado 02.1: o padrão do laboratório escondia a coluna Conta entre 48
     | `--band` (topo) | `#1A2350` | `#232B5B` | `--raised` da baseline |
 
     Contraste medido (WCAG): texto 13,72 sobre o fundo, 12,18 sobre o card e 10,01 sobre a superfície elevada; `--text-3` 6,71, 5,95 e 4,90; foco 7,26, 6,44 e 5,30; `--border-strong` 5,04, 4,47 e 3,68 (mínimo 3:1). A separação entre camadas é de 1,11 (sidebar e fundo), 1,13 (fundo e card) e 1,22 (card e elevada); a legibilidade das camadas depende também das bordas (`--border`, 1,75 sobre o fundo).
-12. **Cabeçalho da sidebar.** Token novo `--nav-header-bg` (e `--nav-header-edge`), definido em `overrides.css`. No claro vale `--nav-raised`, como antes. No escuro vale `--nav-bg`, com divisória `--nav-divider`, porque `--nav-raised` (`#1A224B`) se fundia ao conteúdo (`#1B234C`). Nenhum outro token ou estado de navegação mudou.
-13. **ThemeToggle na sidebar.** A opção selecionada ganha ícone de verificação (`--nav-marker`) e peso 600, além do fundo `--nav-active-bg`, que tem só 1,54:1 sobre a sidebar (WCAG 1.4.11).
-14. **Assinatura da marca no App Shell.** A assinatura horizontal **principal** (4 estrelas) é a variante prioritária sempre que o espaço e a legibilidade permitirem (a partir de 48 px de desenho, conforme o manual v1.0). O App Shell usa a **compacta** (24 a 48 px), no tamanho de 26 px de desenho (elemento 138,2 × 34,67 px, proporção 7812,4 : 1960), por uma limitação de renderização e de área de proteção: o cabeçalho tem 56 px, e a proteção (x = 12,4 px) e o botão de recolher de 32 px limitam o desenho a 28,7 px. Nesse tamanho, as três estrelas secundárias da principal medem 1,2 a 1,7 px de diâmetro e se perdem em telas de densidade comum (verificado em comparação de 1×, 2× e vetorial). Sidebar recolhida: símbolo essencial de 24 px. Os SVG oficiais não são alterados. A principal fica reservada para superfícies amplas (por exemplo, uma tela de abertura, fora do escopo da 01b).
+
+12. **Cabeçalho global e tokens de navegação.** O cabeçalho global usa `--nav-bg` e a divisória `--nav-divider` (tokens `--nav-*` existentes) nos dois temas; ele é o mesmo azul orbital da sidebar, formando uma moldura em L com ela. Os tokens `--nav-header-bg` e `--nav-header-edge`, criados para o cabeçalho interno da sidebar, foram removidos de `overrides.css`. Nenhum outro token ou estado de navegação mudou.
+13. **ThemeToggle no cabeçalho global.** A opção selecionada ganha ícone de verificação (`--nav-marker`) e peso 600, além do fundo `--nav-active-bg`, que tem só 1,54:1 sobre o cabeçalho (WCAG 1.4.11). No modo compacto vira um botão de ícone que alterna o tema.
+14. **Assinatura da marca no App Shell: exceção de tamanho da principal.** A assinatura horizontal **principal** (4 estrelas) é a variante prioritária sempre que o espaço e a legibilidade permitirem. O manual v1.0 recomenda 48 px de desenho ou mais para ela; **no App Shell a principal é usada com 34 px de desenho** (≥ 360 px de largura de cabeçalho, desktop incluído) e **28 px entre 320 e 359 px**, uma exceção restrita ao cabeçalho global. Se nem 28 px couber (abaixo de 320 px, ou com texto ampliado), a **compacta** oficial (desenho de 26 px) e, em último caso, o **símbolo essencial** (24 px). Legibilidade avaliada nas prévias de 16/12/2026 (1×, 2× e vetorial; 16 e 12 px de referência): lettering e estrela pêssego `#EDBBA9` permanecem legíveis e as três estrelas secundárias medem 1,6–2,3 px de diâmetro a 34 px (1,3–1,9 px a 28 px), discretas em telas de densidade comum e nítidas em HiDPI. A área de proteção do manual (x = altura das maiúsculas) é respeitada em todos os lados: 16,19 px (34 px), 13,33 px (28 px) e 12,38 px (compacta). Os SVG oficiais não são alterados. Em superfícies amplas (por exemplo, uma tela de abertura, fora do escopo da 01b) a principal deve seguir os 48 px do manual.
+15. **Dimensões derivadas e escolha da variante.** Tokens em [`frontend/src/styles/tokens.css`](../../frontend/src/styles/tokens.css), com as contas em comentário: `--app-header-h: 68px` (34 + 2 × 16,19 = 66,4 px, arredondado), `--sidebar-w: 228px`, `--sidebar-w-collapsed: 64px`, `--header-h: 56px` (RunHeader, fixo) e `--brand-signature-w/h` (180,69 × 45,33 px), `--brand-signature-sm-w/h` (148,81 × 37,33 px), `--brand-compact-w/h` (138,18 × 34,67 px) e `--brand-symbol` (24 px). A largura útil a partir de 1280 px é 1052 px (1280 − 228). O botão de recolher tem centro em x = 32 px (padding 16 + 32/2), igual ao eixo da sidebar recolhida (64/2), e a distância da sua borda (48 px) ao desenho da principal é 12 + 5,67 = 17,67 px ≥ 16,19 px. A variante da marca é escolhida só por CSS (container query no cabeçalho, limiares em rem). Conta no cabeçalho móvel, com os controles em rem na fonte padrão de 16 px: parte fixa 12 (padding) + 32 (botão) + 12 (folga) + 80 (API 32 + 4 + tema 32 + 12 de padding) = 136 px = 8,5 rem, mais o elemento da marca e a proteção à direita (proteção − margem interna do arquivo):
+
+ | Largura do cabeçalho | Variante | Necessário | Folga no limiar |
+ | --- | --- | --- | --- |
+ | ≥ 22,5 rem (360 px) | principal 34 px | 136 + 180,69 + (16,19 − 5,67) = 327,2 px | 32,8 px |
+ | 20 a < 22,5 rem (320–359 px) | principal 28 px | 136 + 148,81 + (13,33 − 4,67) = 293,5 px | 26,5 px |
+ | 18,5 a < 20 rem (296–319 px) | compacta 26 px | 136 + 138,18 + (12,38 − 4,33) = 282,2 px | 13,8 px |
+ | < 18,5 rem | símbolo essencial 24 px | 136 + 24 = 160 px | — |
+
+    Ampliação de texto: os controles crescem com a fonte raiz e a marca (px) não, por isso os limiares em rem são calculados para 16 px e ficam conservadores com fontes maiores. Exemplo: texto a 200 % (raiz de 32 px) com viewport de 320 px dá um cabeçalho de 10 rem, que cai no símbolo (8,5 rem × 32 = 272 px + 24 px = 296 px ≤ 320 px). O modo compacto de API e tema também usa 48 rem (768 px com a fonte padrão). Impacto frente à primeira versão da 01b: o conteúdo ganha 32 px de largura (1020 → 1052 px) e perde 56 px de altura útil (68 + 56 px de cabeçalhos), mas a navegação ganha 104 px de altura por não ter mais rodapé.
+16. **Estrutura final do App Shell: cabeçalho global.** Substitui o arranjo anterior (marca, recolher, API e tema dentro da sidebar de 260 px, com `--sidebar-header-h` e `--header-h` alinhados por `@media`). Agora o cabeçalho de 68 px ocupa a largura total, acima da sidebar (só navegação) e do conteúdo; o RunHeader (56 px) vive dentro do conteúdo. A API e o tema deixam o rodapé da sidebar e passam ao cabeçalho, sem funcionalidades novas. Não há `--sidebar-header-h` nem `@media` em `--header-h`.
+17. **Universo visual na sidebar.** Composição discreta na região inferior da sidebar expandida: **só** `orbitas-operacional-escuro.svg` (acervo `03-identidade-visual/assets/universo-visual/02-trajetorias/`, copiado sem alterações para `frontend/src/assets/illustrations/`), nível operacional (linhas de 1 px, sem gradiente nem grão), órbitas a 22,5° e um único acento pêssego. Variante `-escuro` porque a sidebar é escura nos dois temas. Opacidade 0,5 por CSS (o arquivo não é editado), `aria-hidden`, `alt=""`, `pointer-events: none`, `user-select: none`, sem foco. Regras de ocultação: não existe na sidebar recolhida nem no drawer; na expandida, o bloco decorativo é um contêiner de tamanho (`flex: 1 1 0; min-height: 0; overflow: hidden`) que recebe só o espaço que sobra depois da navegação, e a imagem só é exibida com 8,75 rem (140 px) ou mais de altura útil (`@container (min-height: 8.75rem)`); nunca cria rolagem nem toca nos itens. Oculto também em `forced-colors`. Medido no Edge a 1400 px de largura: aparece com altura de janela a partir de cerca de 550 px e some abaixo disso (a navegação ocupa ≈ 317 px abaixo do cabeçalho).
 
 **A confirmar:**
 - **A · Confirmação em bloco das seções 3 a 6:** espaçamento, raios, bordas, elevação, alturas de controle, ícones Lucide e mapa de ícones, estados interativos e durações de motion. São valores de implementação, não de identidade. Ficam centralizados em tokens e utilitários, por isso ajustes posteriores custam pouco. A proposta é aprová-los como pacote; a implementação já começa com eles.
@@ -275,7 +294,8 @@ Tabelas (achado 02.1: o padrão do laboratório escondia a coluna Conta entre 48
 - `prefers-reduced-motion` respeitado.
 
 **Fatia 2 · App Shell, pronto quando:**
-- Sidebar S3 com os 5 itens, estados da baseline, recolhida e sheet móvel; `aria-current` no ativo.
+
+- Sidebar S3 com os 5 itens, estados da baseline, recolhida e drawer móvel; `aria-current` no ativo.
 - `RunHeader` com estados de execução, recebendo dados por props (Codex conecta).
 - `ApiStatus` consulta `/api/health` ao carregar e sob demanda: **primeira verificação de CORS no navegador** (origem do Vite, leitura de `X-Request-ID`).
 - Troca de visão preserva estado; nenhuma dependência nova.

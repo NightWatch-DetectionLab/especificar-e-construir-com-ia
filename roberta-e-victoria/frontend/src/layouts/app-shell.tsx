@@ -11,26 +11,30 @@ import type { ApiStatusProps } from '@/components/shared/api-status'
 import { RunHeader, type RunHeaderProps } from '@/components/shared/run-header'
 import { useTheme } from '@/lib/theme'
 import { DURATION, EASE_OUT_STD } from '@/lib/motion'
+import { AppHeader, DRAWER_ID, SIDEBAR_ID } from './app-header'
 import { NavDrawer } from './nav-drawer'
 import type { ValidationStatus } from './nav-item'
 import { SidebarNav } from './sidebar-nav'
-import { useViewport } from './use-viewport'
+import { useCompactHeader, useViewport } from './use-viewport'
 import { VIEWS, type ViewId } from './views'
 
 export interface AppShellProps {
   activeView: ViewId
   onViewChange: (view: ViewId) => void
   /** Dados do cabeçalho de execução; o título vem da visão ativa. */
-  runHeader: Omit<
-    RunHeaderProps,
-    'viewTitle' | 'onOpenNav' | 'navButtonRef' | 'titleRef'
-  >
-  apiStatus: Omit<ApiStatusProps, 'collapsed' | 'tone' | 'className'>
+  runHeader: Omit<RunHeaderProps, 'viewTitle' | 'titleRef'>
+  apiStatus: Omit<ApiStatusProps, 'compact' | 'tone' | 'className'>
   alertCount?: number
   validationStatus?: ValidationStatus
   children: ReactNode
 }
 
+/*
+  Estrutura: cabeçalho global (68 px, largura total, sticky) acima de duas
+  colunas: sidebar (só navegação, sticky logo abaixo do cabeçalho) e conteúdo
+  (RunHeader sticky de 56 px + visão). No móvel a sidebar vira drawer aberto
+  abaixo do cabeçalho.
+*/
 export function AppShell({
   activeView,
   onViewChange,
@@ -42,6 +46,7 @@ export function AppShell({
 }: AppShellProps) {
   const { theme, setTheme } = useTheme()
   const viewport = useViewport()
+  const compactControls = useCompactHeader()
   const [collapsedOverride, setCollapsedOverride] = useState<boolean | null>(
     null,
   )
@@ -50,6 +55,10 @@ export function AppShell({
   // Recolhimento só da sessão: 768–1279 recolhida, >= 1280 expandida.
   const collapsed = collapsedOverride ?? viewport === 'tablet'
   const drawerVisible = drawerOpen && mobile
+
+  // Saindo do móvel (rotação, redimensionamento), o drawer deixa de existir:
+  // zera o estado durante a renderização para não reabrir sozinho ao voltar.
+  if (!mobile && drawerOpen) setDrawerOpen(false)
 
   const titleRef = useRef<HTMLHeadingElement>(null)
   const mainRef = useRef<HTMLElement>(null)
@@ -64,7 +73,7 @@ export function AppShell({
     titleRef.current?.focus()
   }, [activeView])
 
-  // Fecha o drawer e, se pedido, devolve o foco ao botão "Abrir navegação"
+  // Fecha o drawer e, se pedido, devolve o foco ao botão do cabeçalho
   // depois que o conteúdo deixa de estar inerte.
   const closeDrawer = useCallback((restoreFocus: boolean) => {
     restoreFocusRef.current = restoreFocus
@@ -84,26 +93,25 @@ export function AppShell({
     if (fromDrawer) closeDrawer(view === activeView)
   }
 
+  function toggleNav() {
+    if (mobile) {
+      if (drawerVisible) closeDrawer(true)
+      else setDrawerOpen(true)
+    } else {
+      setCollapsedOverride(!collapsed)
+    }
+  }
+
   function skipToContent(event: MouseEvent<HTMLAnchorElement>) {
     event.preventDefault()
     mainRef.current?.focus()
   }
 
-  const sidebarProps = {
-    activeView,
-    alertCount,
-    validationStatus,
-    apiStatus,
-    theme,
-    onThemeChange: setTheme,
-  }
+  const sidebarProps = { activeView, alertCount, validationStatus }
 
   return (
-    <>
-      <div
-        inert={drawerVisible}
-        className="min-h-dvh bg-background text-foreground"
-      >
+    <div className="min-h-dvh bg-background text-foreground">
+      <div inert={drawerVisible}>
         <a
           href="#conteudo"
           onClick={skipToContent}
@@ -111,39 +119,53 @@ export function AppShell({
         >
           Pular para o conteúdo
         </a>
-        <div className="flex min-h-dvh">
-          {mobile ? null : (
-            <div
-              className="sticky top-0 z-30 h-dvh shrink-0"
-              style={{
-                width: collapsed
-                  ? 'var(--sidebar-w-collapsed)'
-                  : 'var(--sidebar-w)',
-              }}
-            >
-              <SidebarNav
-                {...sidebarProps}
-                variant="rail"
-                collapsed={collapsed}
-                onSelect={(view) => select(view, false)}
-                onToggleCollapsed={() => setCollapsedOverride(!collapsed)}
-              />
-            </div>
-          )}
-          <div className="flex min-w-0 flex-1 flex-col">
+      </div>
+
+      {/* Fora do inert: o botão ☰/✕ continua operável com o drawer aberto. */}
+      <AppHeader
+        navMode={mobile ? 'drawer' : 'rail'}
+        collapsed={collapsed}
+        drawerOpen={drawerVisible}
+        onToggleNav={toggleNav}
+        navButtonRef={navButtonRef}
+        compactControls={compactControls || mobile}
+        apiStatus={apiStatus}
+        theme={theme}
+        onThemeChange={setTheme}
+      />
+
+      <div inert={drawerVisible} className="flex items-start">
+        {mobile ? null : (
+          <div
+            className="sticky top-(--app-header-h) z-30 h-[calc(100dvh-var(--app-header-h))] shrink-0 self-start"
+            style={{
+              width: collapsed
+                ? 'var(--sidebar-w-collapsed)'
+                : 'var(--sidebar-w)',
+            }}
+          >
+            <SidebarNav
+              {...sidebarProps}
+              id={SIDEBAR_ID}
+              variant="rail"
+              collapsed={collapsed}
+              onSelect={(view) => select(view, false)}
+            />
+          </div>
+        )}
+        <div className="flex min-h-[calc(100dvh-var(--app-header-h))] min-w-0 flex-1 flex-col">
+          <main
+            id="conteudo"
+            ref={mainRef}
+            tabIndex={-1}
+            className="min-w-0 flex-1"
+          >
             <RunHeader
               {...runHeader}
               viewTitle={VIEWS[activeView].title}
               titleRef={titleRef}
-              navButtonRef={navButtonRef}
-              onOpenNav={mobile ? () => setDrawerOpen(true) : undefined}
             />
-            <main
-              id="conteudo"
-              ref={mainRef}
-              tabIndex={-1}
-              className="min-w-0 flex-1 p-4 md:p-6"
-            >
+            <div className="p-4 md:p-6">
               {/* Só entra com fade: nada espera a animação para ficar disponível. */}
               <motion.div
                 key={activeView}
@@ -153,20 +175,19 @@ export function AppShell({
               >
                 {children}
               </motion.div>
-            </main>
-          </div>
+            </div>
+          </main>
         </div>
       </div>
 
-      <NavDrawer open={drawerVisible} onClose={closeDrawer}>
+      <NavDrawer open={drawerVisible} id={DRAWER_ID} onClose={closeDrawer}>
         <SidebarNav
           {...sidebarProps}
           variant="drawer"
           collapsed={false}
           onSelect={(view) => select(view, true)}
-          onClose={() => closeDrawer(true)}
         />
       </NavDrawer>
-    </>
+    </div>
   )
 }

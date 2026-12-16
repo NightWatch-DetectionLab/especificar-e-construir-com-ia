@@ -1,6 +1,5 @@
 import { Check, Moon, Sun } from 'lucide-react'
 import { useRef, type KeyboardEvent } from 'react'
-import { NavTooltip } from '@/components/ui/nav-tooltip'
 import type { Theme } from '@/lib/theme'
 import { cn } from '@/lib/utils'
 
@@ -8,9 +7,9 @@ export interface ThemeToggleProps {
   /** Tema efetivo. O estado vive em useTheme(), acima, para não divergir entre instâncias. */
   theme: Theme
   onThemeChange: (theme: Theme) => void
-  /** Sidebar recolhida: botão único que alterna o tema, com tooltip. */
-  collapsed?: boolean
-  /** `nav`: sobre a sidebar escura (tokens --nav-*). */
+  /** Cabeçalho estreito: botão de ícone único que alterna o tema. */
+  compact?: boolean
+  /** `nav`: sobre o cabeçalho orbital, sempre escuro (tokens --nav-*). */
   tone?: 'default' | 'nav'
   className?: string
 }
@@ -23,7 +22,7 @@ const OPTIONS: readonly { value: Theme; label: string }[] = [
 export function ThemeToggle({
   theme,
   onThemeChange,
-  collapsed = false,
+  compact = false,
   tone = 'default',
   className,
 }: ThemeToggleProps) {
@@ -33,21 +32,27 @@ export function ThemeToggle({
   })
   const nav = tone === 'nav'
 
-  if (collapsed) {
+  if (compact) {
     const next: Theme = theme === 'dark' ? 'light' : 'dark'
     const label = next === 'dark' ? 'Usar tema escuro' : 'Usar tema claro'
     const Icon = next === 'dark' ? Moon : Sun
     return (
-      <NavTooltip label={label} className={className}>
-        <button
-          type="button"
-          aria-label={label}
-          onClick={() => onThemeChange(next)}
-          className="grid size-10 place-items-center rounded-md text-nav-icon transition-colors duration-(--dur-fast) ease-out hover:bg-nav-hover-bg hover:text-nav-hover-text focus-visible:outline-nav-focus"
-        >
-          <Icon className="size-5" strokeWidth={1.75} aria-hidden="true" />
-        </button>
-      </NavTooltip>
+      <button
+        type="button"
+        aria-label={label}
+        title={label}
+        data-slot="theme-toggle"
+        onClick={() => onThemeChange(next)}
+        className={cn(
+          'grid size-8 place-items-center rounded-md transition-colors duration-(--dur-fast) ease-out',
+          nav
+            ? 'text-nav-icon hover:bg-nav-hover-bg hover:text-nav-hover-text focus-visible:outline-nav-focus'
+            : 'text-fg-2 hover:bg-raised hover:text-fg',
+          className,
+        )}
+      >
+        <Icon className="size-5" strokeWidth={1.75} aria-hidden="true" />
+      </button>
     )
   }
 

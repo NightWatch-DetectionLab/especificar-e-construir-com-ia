@@ -243,9 +243,6 @@ export function FoundationPage() {
             <span className="inline-flex items-center rounded-md bg-nav-bg p-3">
               <BrandMark />
             </span>
-            <span className="inline-flex items-center rounded-md bg-nav-bg p-3">
-              <BrandMark variant="symbol" />
-            </span>
           </div>
           {SHELL_STATES.map((runState) => (
             <RunHeader

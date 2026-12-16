@@ -29,19 +29,3 @@
   --muted: var(--inset);
   --input: var(--border-strong);
 }
-
-/*
-  Cabeçalho da sidebar (logo). Token novo, só para esse bloco: no claro mantém
-  o --nav-raised de sempre; no escuro usa o fundo da sidebar com divisória, para
-  não se fundir ao conteúdo (--bg #1B234C ≈ --nav-raised #1A224B). Não altera
-  nenhum outro estado de navegação.
-*/
-:root {
-  --nav-header-bg: var(--nav-raised);
-  --nav-header-edge: transparent;
-}
-
-.dark {
-  --nav-header-bg: var(--nav-bg);
-  --nav-header-edge: var(--nav-divider);
-}

@@ -23,9 +23,37 @@
   --radius-lg: 0.625rem;
   --shadow-overlay:
     0 8px 24px rgb(19 27 64 / 0.12), 0 1px 2px rgb(19 27 64 / 0.08);
+  /*
+    App Shell. Dimensões derivadas da assinatura horizontal principal (viewBox
+    7812,4 x 1960; o desenho ocupa 7322,4 x 1470; margem interna do arquivo 245;
+    área de proteção x = 700 unidades = altura das maiúsculas). Escala s =
+    desenho / 1470.
+    - Principal 34 px (s = 0,023129): elemento 180,69 x 45,33 px; margem
+      interna 5,67 px; proteção x = 16,19 px.
+    - Principal 28 px (s = 0,019048): elemento 148,81 x 37,33 px; margem 4,67
+      px; proteção x = 13,33 px.
+    - Compacta 26 px (s = 0,017687): elemento 138,18 x 34,67 px; margem 4,33
+      px; proteção x = 12,38 px.
+    - Símbolo essencial: 24 x 24 px (quadrado).
+    Cabeçalho global: 34 + 2 x 16,19 = 66,4 px, arredondado para 68 px.
+    Eixo do botão de recolher: padding 16 + 32/2 = 32 px, o mesmo centro dos
+    ícones da sidebar recolhida (64/2). Da borda do botão (48 px) até o desenho
+    da principal: 12 (folga) + 5,67 = 17,67 px >= 16,19 px (proteção).
+    Sidebar expandida: 228 px (conteúdo útil >= 1280 px: 1280 - 228 = 1052 px).
+    Cabeçalho de execução (RunHeader): 56 px fixos, dentro da área de conteúdo.
+    Altura da sidebar: 100dvh - --app-header-h.
+  */
+  --app-header-h: 68px;
   --sidebar-w: 228px;
   --sidebar-w-collapsed: 64px;
   --header-h: 56px;
+  --brand-signature-w: 180.69px;
+  --brand-signature-h: 45.33px;
+  --brand-signature-sm-w: 148.81px;
+  --brand-signature-sm-h: 37.33px;
+  --brand-compact-w: 138.18px;
+  --brand-compact-h: 34.67px;
+  --brand-symbol: 24px;
   --dur-fast: 120ms;
   --dur-base: 200ms;
   --dur-view: 240ms;

@@ -40,9 +40,9 @@ describe('ThemeToggle', () => {
     expect(onThemeChange).toHaveBeenLastCalledWith('dark')
   })
 
-  it('vira um botão único que alterna quando recolhido', () => {
+  it('vira um botão único que alterna quando compacto', () => {
     const onThemeChange = vi.fn()
-    render(<ThemeToggle theme="dark" onThemeChange={onThemeChange} collapsed />)
+    render(<ThemeToggle theme="dark" onThemeChange={onThemeChange} compact />)
 
     expect(screen.queryByRole('radiogroup')).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Usar tema claro' }))
@@ -75,21 +75,113 @@ describe('ApiStatus', () => {
     expect(onRetry).toHaveBeenCalledTimes(1)
   })
 
-  it('recolhido mantém o texto para leitores de tela e o botão de nova tentativa', () => {
-    const onRetry = vi.fn()
-    const { rerender } = render(
-      <ApiStatus status="online" version="0.1.0" onRetry={onRetry} collapsed />,
+  it('compacto é um botão que abre e fecha um painel com o texto do estado', () => {
+    render(
+      <ApiStatus
+        status="online"
+        version="0.1.0"
+        onRetry={() => undefined}
+        compact
+      />,
     )
+    const button = screen.getByRole('button', { name: /^Status da API/ })
+    // O nome já traz o estado, sem depender de abrir o painel.
+    expect(button).toHaveAccessibleName('Status da API: API conectada · v0.1.0')
+    const panel = document.querySelector<HTMLElement>(
+      '[data-slot="api-status-panel"]',
+    )!
+    expect(button).toHaveAttribute('aria-expanded', 'false')
+    expect(button).toHaveAttribute('aria-controls', panel.id)
+    expect(panel).not.toBeVisible()
+    // Com o painel fechado o estado continua anunciado por role="status".
     expect(screen.getByRole('status')).toHaveTextContent(
       'API conectada · v0.1.0',
     )
 
-    rerender(<ApiStatus status="offline" onRetry={onRetry} collapsed />)
-    fireEvent.click(
-      screen.getByRole('button', {
-        name: 'API indisponível. Tentar novamente',
-      }),
+    fireEvent.click(button)
+    expect(button).toHaveAttribute('aria-expanded', 'true')
+    expect(panel).toBeVisible()
+    expect(panel).toHaveTextContent('API conectada · v0.1.0')
+    expect(
+      screen.queryByRole('button', { name: 'Tentar novamente' }),
+    ).toBeNull()
+
+    fireEvent.click(button)
+    expect(button).toHaveAttribute('aria-expanded', 'false')
+    expect(panel).not.toBeVisible()
+  })
+
+  it('compacto: cada estado tem ícone próprio e texto no painel', () => {
+    const { rerender } = render(
+      <ApiStatus status="checking" onRetry={() => undefined} compact />,
     )
+    const icon = () =>
+      screen
+        .getByRole('button', { name: /^Status da API/ })
+        .querySelector('svg')!
+    expect(icon()).toHaveClass('lucide-loader-circle')
+    expect(
+      document.querySelector('[data-slot="api-status-panel"]'),
+    ).toHaveTextContent('Verificando API…')
+
+    rerender(<ApiStatus status="online" onRetry={() => undefined} compact />)
+    expect(icon()).toHaveClass('lucide-wifi')
+    rerender(<ApiStatus status="offline" onRetry={() => undefined} compact />)
+    expect(icon()).toHaveClass('lucide-wifi-off')
+  })
+
+  it('compacto: fecha com Esc devolvendo o foco ao botão', () => {
+    render(<ApiStatus status="offline" onRetry={() => undefined} compact />)
+    const button = screen.getByRole('button', { name: /^Status da API/ })
+    fireEvent.click(button)
+    const retry = screen.getByRole('button', { name: 'Tentar novamente' })
+    retry.focus()
+
+    fireEvent.keyDown(retry, { key: 'Escape' })
+
+    expect(button).toHaveAttribute('aria-expanded', 'false')
+    expect(button).toHaveFocus()
+  })
+
+  it('compacto: o Esc do painel não chega ao documento (drawer)', () => {
+    const onKey = vi.fn()
+    document.addEventListener('keydown', onKey)
+    render(<ApiStatus status="online" onRetry={() => undefined} compact />)
+    const button = screen.getByRole('button', { name: /^Status da API/ })
+    fireEvent.click(button)
+
+    fireEvent.keyDown(button, { key: 'Escape' })
+    expect(onKey).not.toHaveBeenCalled()
+    document.removeEventListener('keydown', onKey)
+  })
+
+  it('compacto: fecha ao clicar fora, mas não ao clicar dentro', () => {
+    render(
+      <div>
+        <ApiStatus status="online" onRetry={() => undefined} compact />
+        <p>fora</p>
+      </div>,
+    )
+    const button = screen.getByRole('button', { name: /^Status da API/ })
+    fireEvent.click(button)
+
+    fireEvent.pointerDown(
+      document.querySelector('[data-slot="api-status-panel"] p')!,
+    )
+    expect(button).toHaveAttribute('aria-expanded', 'true')
+    fireEvent.pointerDown(screen.getByText('fora'))
+    expect(button).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  it('compacto: offline oferece "Tentar novamente" no painel', () => {
+    const onRetry = vi.fn()
+    render(<ApiStatus status="offline" onRetry={onRetry} compact />)
+    fireEvent.click(screen.getByRole('button', { name: /^Status da API/ }))
+
+    expect(
+      document.querySelector('[data-slot="api-status-panel"]'),
+    ).toHaveTextContent('API indisponível')
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar novamente' }))
     expect(onRetry).toHaveBeenCalledTimes(1)
   })
 })
@@ -192,14 +284,22 @@ describe('RunHeader', () => {
     expect(document.querySelector('[data-slot="run-progress"]')).not.toBeNull()
   })
 
-  it('mostra o botão de navegação só quando onOpenNav existe', () => {
-    const onOpenNav = vi.fn()
-    const { rerender } = render(header())
-    expect(screen.queryByRole('button', { name: 'Abrir navegação' })).toBeNull()
+  it('não traz botão de navegação: o menu vive no cabeçalho global', () => {
+    render(header())
+    expect(screen.queryByRole('button', { name: /navegação/i })).toBeNull()
+    expect(screen.queryByRole('banner')).toBeNull()
+  })
 
-    rerender(header({ onOpenNav }))
-    fireEvent.click(screen.getByRole('button', { name: 'Abrir navegação' }))
-    expect(onOpenNav).toHaveBeenCalledTimes(1)
+  it('mantém "Executar análise" disponível e sem ocultar ações ao quebrar linha', () => {
+    render(header())
+    const root = document.querySelector<HTMLElement>(
+      '[data-slot="run-header"]',
+    )!
+    expect(root.className).toContain('flex-wrap')
+    expect(root.className).toContain('min-h-(--header-h)')
+    expect(
+      screen.getByRole('button', { name: 'Executar análise' }),
+    ).toBeVisible()
   })
 })
 
