@@ -1,0 +1,11 @@
+{
+  "events": [
+    {
+      "id": "E01",
+      "timestamp": "2026-12-09T15:00:00Z",
+      "source_ip": "192.0.2.10",
+      "username": "paula",
+      "status": "failure"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Lote rejeitado: 5 problema(s) de validação. Nenhuma regra foi executada.",
+    "details": [
+      {
+        "index": 1,
+        "event_id": "E02",
+        "field": "username",
+        "message": "Campo obrigatório ausente."
+      },
+      {
+        "index": 2,
+        "event_id": "E03",
+        "field": "source_ip",
+        "message": "Endereço IP inválido: informe um IPv4 ou IPv6 válido."
+      },
+      {
+        "index": 3,
+        "event_id": "E04",
+        "field": "timestamp",
+        "message": "O timestamp deve incluir hora e fuso horário (ex.: 'Z' ou '-03:00')."
+      },
+      {
+        "index": 4,
+        "event_id": "E05",
+        "field": "status",
+        "message": "Valor não permitido. Valores aceitos: 'success' ou 'failure'."
+      },
+      {
+        "index": null,
+        "event_id": null,
+        "field": "rules.auth_001.min_failures",
+        "message": "Deve ser maior ou igual a 2."
+      }
+    ]
+  }
+}
