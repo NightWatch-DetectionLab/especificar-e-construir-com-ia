@@ -42,7 +42,7 @@ As três regras rodam sempre, em toda análise.
 ### Os dados
 
 Cada evento de autenticação tem: um identificador único no lote, a data e a hora com fuso, o
-IP de origem, a conta usada e o resultado (`success` ou `failure`).
+IP de origem, a conta usada e o resultado (sucesso ou falha).
 
 Os lotes analisados são **amostras fornecidas pelo projeto**. Entre elas há amostras
 propositalmente inválidas, para demonstrar como o produto reage a dados com problema.
@@ -104,7 +104,7 @@ regras de qualidade dos dados.
 
 **CS-01 — Lote inválido é recusado por inteiro** (1.1)
 Dado um lote com um evento malformado, campo ausente, IP inválido, data sem fuso, resultado
-diferente de `success`/`failure` ou ID repetido
+que não seja sucesso nem falha, ou ID repetido
 Quando executo a análise
 Então o lote inteiro é recusado com uma mensagem que indica o evento e o campo com problema
 E nenhuma regra é executada
@@ -117,10 +117,10 @@ Então vejo 0 eventos, 0 falhas e 0 alertas, com a mensagem de que não houve al
 **CS-03 — Ordem e fuso não mudam o resultado** (1.3)
 Dado um lote com eventos fora de ordem ou com horários equivalentes em fusos diferentes
 Quando executo a análise
-Então o resultado é igual ao do mesmo lote ordenado e com todos os horários em UTC
+Então o resultado é igual ao do mesmo lote em ordem cronológica, porque horários equivalentes valem o mesmo em qualquer fuso
 
 **CS-04 — Limite de tamanho** (1.4)
-Dado um lote com mais de 10.000 eventos ou com mais de 2 MB
+Dado um lote com mais de 10.000 eventos ou acima do tamanho máximo
 Quando executo a análise
 Então ele é recusado com uma mensagem que informa o limite excedido
 
@@ -243,7 +243,7 @@ Quando executo a análise
 Então nenhum alerta AUTH-003 é gerado
 
 **CS-27 — Vale o horário da política** (4.5)
-Dado um sucesso em `2026-12-10T01:00:00Z` (22:00 do dia 09 em São Paulo)
+Dado um sucesso registrado em outro fuso à 01:00 do dia 10, que corresponde às 22:00 do dia 09 em São Paulo
 Quando executo a análise
 Então vejo um alerta AUTH-003, porque a avaliação usa o horário local do fuso da política
 

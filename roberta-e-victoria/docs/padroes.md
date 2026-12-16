@@ -1,29 +1,25 @@
-# Constituição do Projeto NightWatch
+# Padrões do projeto NightWatch
 
 | | |
 |---|---|
-| Projeto | NightWatch — Detector de Atividades Suspeitas |
 | Versão | 1.0.0 |
-| Data | 15/12/2026 |
-| Situação | Proposta, aguardando aprovação da dupla (ver Artigo 6, seção 6.4) |
+| Data | 16/12/2026 |
 | Responsáveis | Roberta e Victória |
 
-## Preâmbulo
-
-Esta Constituição define os princípios, as regras e as restrições que toda especificação,
-decisão de arquitetura, revisão de código e geração de código do NightWatch DEVE respeitar,
-seja o trabalho feito por pessoas ou por agentes de IA.
+Os princípios do projeto estão em [`constituicao.md`](constituicao.md). Este documento reúne as
+regras de engenharia que os colocam em prática: escopo, regras de domínio, arquitetura, stack,
+padrões de código e testes, segurança e o fluxo de especificações. Ele nasceu dos seis artigos da
+antiga `constitution.md`, que foi reduzida a cinco princípios.
 
 **Hierarquia dos documentos.** Em caso de conflito, vale esta ordem:
 
-1. `constitution.md` (este documento);
+1. `docs/constituicao.md` (princípios);
 2. `docs/prd.md` e `docs/spec.md` (o quê e por quê);
-3. `docs/design.md` e `docs/plano.md` (como);
+3. `docs/padroes.md` (este documento), `docs/design.md` e `docs/plano.md` (como);
 4. o código e seus comentários.
 
 Um documento de nível inferior que contrarie um de nível superior está errado e DEVE ser
-corrigido. Se a regra superior é que precisa mudar, a mudança segue o Processo de Emenda
-(Artigo 6, seção 6.4).
+corrigido.
 
 **Termos normativos**, no estilo da RFC 2119:
 
@@ -37,7 +33,7 @@ corrigido. Se a regra superior é que precisa mudar, a mudança segue o Processo
 
 ---
 
-## Artigo 1: Visão, Escopo e Invariantes do Negócio
+## 1. Escopo e regras de domínio
 
 ### 1.1 Propósito central
 
@@ -63,7 +59,7 @@ solução corporativa de segurança para produção, e roda em ambiente local ou
 | AUTH-003 | Out-of-Hours Login | Login bem-sucedido fora do horário permitido pela política |
 
 Os limiares, as janelas, os limites inclusivos e exclusivos e os valores padrão DEVEM ser
-definidos nas especificações (hoje, `docs/prd.md` e `docs/spec.md`), e não nesta Constituição.
+definidos nas especificações (hoje, `docs/prd.md` e `docs/spec.md`), e não neste documento.
 
 ### 1.3 Não-objetivos (anti-escopo)
 
@@ -79,7 +75,7 @@ Nesta versão, o NightWatch NÃO DEVE:
    infraestrutura que o MVP não exija.
 5. Executar ações de resposta, como bloquear IPs ou desativar contas.
 6. Ter cadastro, login ou controle de acesso de usuários próprios.
-7. Aceitar formatos de log diferentes do formato de evento definido no Artigo 1, seção 1.5.
+7. Aceitar formatos de log diferentes do formato de evento definido no seção 1.5.
 8. Oferecer regras além de AUTH-001, AUTH-002 e AUTH-003, ou um editor genérico de regras.
 9. Usar IA ou modelos estatísticos para classificar ameaças.
 10. Confirmar invasões ou apontar culpados.
@@ -88,7 +84,8 @@ Nesta versão, o NightWatch NÃO DEVE:
 
 ### 1.4 Invariantes de domínio
 
-Nenhuma especificação ou implementação PODE violar as regras abaixo.
+Nenhuma especificação ou implementação PODE violar as regras abaixo. Elas detalham os
+princípios 1 a 3 da constituição.
 
 | ID | Invariante |
 |---|---|
@@ -129,13 +126,13 @@ Todo evento DEVE ter exatamente estes campos:
 ```
 
 Mudar este formato (acrescentar, remover ou renomear campos, ou aceitar novos valores de
-`status`) exige emenda.
+`status`) exige mudança aprovada conforme a seção 6.4.
 
 ### 1.6 Comportamentos definidos nas especificações
 
 Os pontos abaixo já foram decididos no PRD e na spec. Eles valem como requisitos dessas
-especificações, mas NÃO são invariantes desta Constituição, e por isso PODEM mudar sem emenda,
-desde que a spec seja atualizada:
+especificações, mas NÃO são invariantes deste documento, e por isso PODEM mudar com a spec,
+sem mudar estes padrões:
 
 - os limites inclusivos e exclusivos das janelas da AUTH-001 e da AUTH-002;
 - como a sequência da AUTH-002 é encerrada e reiniciada;
@@ -146,18 +143,18 @@ desde que a spec seja atualizada:
 
 ---
 
-## Artigo 2: Princípios Arquiteturais e de Design
+## 2. Arquitetura
 
-### 2.1 Princípios
+### 2.1 Diretrizes de arquitetura
 
-**P1 — Simplicidade operacional acima de complexidade prematura.**
+**D1 — Simplicidade operacional acima de complexidade prematura.**
 O sistema DEVE processar cada lote em memória, num único processo, sem infraestrutura
 auxiliar.
 - *Benefícios:* roda com um comando, é fácil de demonstrar e não há estado para corromper.
 - *Custos:* o tamanho do lote fica limitado pela memória, não há histórico de análises e não
   há escala horizontal.
 
-**P2 — Separação de responsabilidades.**
+**D2 — Separação de responsabilidades.**
 API, modelos, validação, normalização, detecção e apresentação dos alertas DEVEM ficar em
 componentes distintos.
 - *Benefícios:* cada parte pode ser testada e revisada isoladamente, e uma mudança na API não
@@ -165,27 +162,27 @@ componentes distintos.
 - *Custos:* há mais arquivos, e um mesmo dado aparece com dois formatos: o do contrato da API e
   o modelo interno.
 
-**P3 — Independência das regras.**
+**D3 — Independência das regras.**
 Cada regra DEVE ficar num módulo próprio, com a mesma assinatura, recebendo eventos já
 normalizados e devolvendo alertas, sem conhecer HTTP nem as outras regras.
 - *Benefícios:* testes rápidos, de milissegundos, e uma regra nova não afeta as existentes.
 - *Custos:* não há compartilhamento de estado entre regras. Uma detecção que dependa de duas
   regras ao mesmo tempo exigiria uma nova spec e uma nova regra.
 
-**P4 — Determinismo e reprodutibilidade.**
+**D4 — Determinismo e reprodutibilidade.**
 O resultado DEVE depender apenas dos eventos e dos parâmetros: não pode depender de relógio do
 servidor, de aleatoriedade nem da ordem de chegada.
 - *Benefícios:* testes estáveis, resultados que podem ser comparados entre execuções e
   validação de cenário confiável.
 - *Custos:* exige ordenação explícita, desempate definido e ordenação dos próprios alertas.
 
-**P5 — Qualidade e testabilidade acima de velocidade de implementação.**
+**D5 — Qualidade e testabilidade acima de velocidade de implementação.**
 Nenhuma mudança de comportamento PODE ser integrada sem teste que a comprove.
 PREFERENCIALMENTE o teste é escrito antes do código (TDD).
 - *Benefícios:* regressões aparecem cedo, e a suíte vira a evidência de entrega.
 - *Custos:* cada mudança leva mais tempo, e os testes também precisam ser revisados.
 
-**P6 — Evidência e rastreabilidade dos alertas.**
+**D6 — Evidência e rastreabilidade dos alertas.**
 Todo alerta DEVE explicar por que existe: regra, alvo, motivo em linguagem clara e
 identificadores das evidências.
 - *Benefícios:* o usuário consegue conferir o alerta nos eventos originais, e os testes podem
@@ -215,11 +212,11 @@ A interface (frontend) é um cliente separado que consome a API. Ela NÃO DEVE c
 negócio: validação de domínio e detecção acontecem somente no backend, que é a fonte da verdade.
 
 Microsserviços, filas e arquiteturas distribuídas NÃO DEVEM ser adotados sem uma necessidade
-concreta aprovada por emenda.
+concreta aprovada conforme a seção 6.4.
 
 ---
 
-## Artigo 3: Stack Tecnológica e Dependências
+## 3. Stack Tecnológica e Dependências
 
 ### 3.1 Tecnologias
 
@@ -253,16 +250,16 @@ As versões DEVEM ser fixadas em `requirements.txt` (execução) e `requirements
    - as alternativas consideradas, incluindo não usar dependência nenhuma;
    - o impacto na manutenção e na complexidade (tamanho, dependências transitivas, frequência
      de atualização);
-   - a compatibilidade com o escopo do MVP e com o anti-escopo (Artigo 1, seção 1.3).
+   - a compatibilidade com o escopo do MVP e com o anti-escopo (seção 1.3).
 3. Uma dependência que introduza serviço externo, banco de dados ou persistência é proibida
-   pelo anti-escopo e só PODE entrar por emenda.
+   pelo anti-escopo e pelo princípio 4 da constituição, e só PODE entrar se ambos mudarem.
 4. A inclusão DEVE ser aprovada pelas duas responsáveis antes do merge.
 5. Dependências só de desenvolvimento (testes e lint) seguem a mesma política e ficam em
    `requirements-dev.txt`.
 
 ---
 
-## Artigo 4: Padrões de Código, Qualidade e Testes
+## 4. Padrões de Código, Qualidade e Testes
 
 ### 4.1 Organização dos diretórios
 
@@ -278,7 +275,7 @@ tests/                   # test_<componente>.py e test_auth_00N.py
 docs/                    # prd, spec, design, plano, api, decisões, revisão
 ```
 
-A estrutura PODE ser ajustada, desde que a separação de camadas do Artigo 2, seção 2.2, seja
+A estrutura PODE ser ajustada, desde que a separação de camadas do seção 2.2, seja
 mantida.
 
 ### 4.2 Nomenclatura
@@ -380,7 +377,7 @@ interface é verificada pelo roteiro de jornadas da spec.
 
 ---
 
-## Artigo 5: Segurança, Privacidade e Dados
+## 5. Segurança, Privacidade e Dados
 
 ### 5.1 Entrada de dados
 
@@ -405,8 +402,8 @@ autenticação. Por isso:
 - mensagens de erro DEVEM citar a posição, o `id` e o campo do evento, sem repetir o evento
   inteiro;
 - o sistema DEVE processar somente os campos necessários às regras;
-- logs, eventos e alertas NÃO DEVEM ser persistidos (Artigo 1, seção 1.3);
-- testes, exemplos e amostras DEVEM usar somente dados sintéticos (Artigo 4, seção 4.8). Logs
+- logs, eventos e alertas NÃO DEVEM ser persistidos (seção 1.3);
+- testes, exemplos e amostras DEVEM usar somente dados sintéticos (seção 4.8). Logs
   reais NÃO DEVEM ser versionados no repositório;
 - senhas, tokens e segredos NÃO DEVEM fazer parte do formato de evento nem ser registrados em
   lugar nenhum. Arquivos `.env` NÃO DEVEM ser versionados.
@@ -422,18 +419,18 @@ autenticação. Por isso:
 ### 5.4 Premissas de ambiente
 
 - `[SUPOSIÇÃO - VALIDAR]` A aplicação roda em ambiente local ou controlado de demonstração.
-- Não há cadastro, autenticação ou autorização de usuários nesta versão (Artigo 1, seção 1.3).
+- Não há cadastro, autenticação ou autorização de usuários nesta versão (seção 1.3).
 - Nenhum dado é compartilhado com serviços externos.
 
 ### 5.5 Requisitos futuros (não aplicáveis ao MVP)
 
-Se o NightWatch for implantado fora de um ambiente controlado, uma emenda DEVE avaliar, no
+Se o NightWatch for implantado fora de um ambiente controlado, uma mudança neste documento DEVE avaliar, no
 mínimo: autenticação de quem chama a API, HTTPS, limite de requisições por cliente e política de
 retenção de dados. Esses itens NÃO são exigidos nesta versão.
 
 ---
 
-## Artigo 6: Governança de Especificações
+## 6. Fluxo de especificações
 
 ### 6.1 Fluxo de trabalho
 
@@ -477,35 +474,21 @@ para o plano técnico, desde que o plano os cubra antes da implementação.
 
 Uma spec só está aprovada quando:
 
-1. está alinhada ao propósito do Artigo 1, seção 1.1;
-2. respeita todas as invariantes do Artigo 1, seção 1.4;
-3. não introduz nada do anti-escopo do Artigo 1, seção 1.3;
+1. está alinhada ao propósito do seção 1.1;
+2. respeita todas as invariantes do seção 1.4;
+3. não introduz nada do anti-escopo do seção 1.3;
 4. tem critérios de aceite objetivos e verificáveis por teste;
 5. considera os impactos sobre validação, normalização e motor de detecção;
 6. define testes suficientes para comprovar o comportamento;
-7. justifica dependências novas (Artigo 3, seção 3.2) e mudanças de arquitetura;
+7. justifica dependências novas (seção 3.2) e mudanças de arquitetura;
 8. identifica claramente as suposições e as decisões em aberto;
 9. foi aprovada pelas duas responsáveis.
 
-### 6.4 Processo de emenda
+### 6.4 Alterações neste documento
 
-Esta Constituição só PODE ser alterada por emenda. Toda emenda DEVE:
-
-1. identificar o artigo, a seção e a regra modificados;
-2. apresentar a justificativa da mudança;
-3. descrever os impactos sobre arquitetura, especificações, código e testes existentes;
-4. ser revisada e aprovada pelas duas responsáveis, em pull request próprio que altere somente
-   este documento;
-5. registrar no Histórico de alterações a data, a nova versão e a descrição.
-
-**Versionamento:**
-- MAJOR: remove ou altera uma invariante, um princípio ou um item do anti-escopo;
-- MINOR: acrescenta uma regra, um artigo ou uma seção;
-- PATCH: corrige redação sem mudar o significado.
-
-Nenhuma alteração DEVE ser feita de forma silenciosa, nem apenas para acomodar uma
-implementação que contrarie os princípios estabelecidos. Se o código contraria a Constituição,
-o código DEVE ser corrigido; a emenda só é o caminho quando a regra é que está errada.
+Este documento muda por pull request revisado e aprovado pelas duas responsáveis, com registro
+no histórico abaixo. Uma regra daqui NÃO DEVE contrariar `docs/constituicao.md`; se a mudança
+exige mudar um princípio, ela segue o processo descrito na própria constituição.
 
 ---
 
@@ -513,10 +496,10 @@ o código DEVE ser corrigido; a emenda só é o caminho quando a regra é que es
 
 | ID | Suposição | Onde |
 |---|---|---|
-| S-01 | O projeto é acadêmico e demonstrativo, sem uso em produção corporativa. | Art. 1, 1.1 |
-| S-02 | A aplicação roda em ambiente local ou controlado de demonstração. | Art. 5, 5.4 |
-| S-03 | Formato único de erro `{"error": {"code", "message", "details"}}`. | Art. 4, 4.4 |
-| S-04 | Meta de 80% de cobertura em `models/`, `services/` e `detection/`. | Art. 4, 4.8 |
+| S-01 | O projeto é acadêmico e demonstrativo, sem uso em produção corporativa. | 1.1 |
+| S-02 | A aplicação roda em ambiente local ou controlado de demonstração. | 5.4 |
+| S-03 | Formato único de erro `{"error": {"code", "message", "details"}}`. | 4.4 |
+| S-04 | Meta de 80% de cobertura em `models/`, `services/` e `detection/`. | 4.8 |
 
 ## Anexo B: Decisões em aberto
 
@@ -531,4 +514,4 @@ o código DEVE ser corrigido; a emenda só é o caminho quando a regra é que es
 
 | Versão | Data | Descrição |
 |---|---|---|
-| 1.0.0 | 15/12/2026 | Versão inicial, proposta para aprovação da dupla. |
+| 1.0.0 | 16/12/2026 | Criado com o conteúdo dos seis artigos da antiga `constitution.md` (v1.0.0), cujos princípios foram para `docs/constituicao.md`. |
