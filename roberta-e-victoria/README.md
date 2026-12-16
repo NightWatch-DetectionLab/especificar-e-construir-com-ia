@@ -104,6 +104,12 @@ A resposta traz `validation` com `missing` (esperados não detectados) e `unexpe
 **Atualizar os exemplos depois de mudar o contrato** — `python -m examples.gerar_respostas`.
 O teste `tests/test_examples.py` falha enquanto os exemplos estiverem desatualizados.
 
+**Gerar lotes sintéticos e medir o desempenho** — `python -m benchmark.gerador` recria as
+amostras de 100, 1.000, 5.000 e 10.000 eventos em `benchmark/amostras/` (use `--eventos` e
+`--seed` para outros lotes). `python -m benchmark.executar` mede a API com essas amostras e
+confere alertas, métricas e evidências; com `--url http://localhost:8000`, mede a API em
+execução. Detalhes em [`docs/benchmark.md`](docs/benchmark.md).
+
 **Acrescentar uma regra** — crie `backend/detection/auth_00X.py` com `RULE_ID`, `RULE_NAME`
 e `detect(events, params) -> list[Alert]`, adicione os parâmetros em
 `backend/models/rules.py` e registre a regra em `RULES` (`backend/detection/engine.py`).
@@ -114,6 +120,7 @@ e `detect(events, params) -> list[Alert]`, adicione os parâmetros em
 - Decisões, premissas e perguntas em aberto: [`docs/decisoes-backend.md`](docs/decisoes-backend.md)
 - Relatório de implementação e saída do pytest: [`docs/relatorio-backend.md`](docs/relatorio-backend.md)
 - Exemplos de entrada e saída: [`examples/requests/`](examples/requests) e [`examples/responses/`](examples/responses)
+- Gerador de eventos sintéticos, benchmark e resultados: [`docs/benchmark.md`](docs/benchmark.md)
 
 ### Estrutura
 
@@ -144,6 +151,7 @@ backend/
     └── auth_003.py
 tests/                   # pytest: uma suíte por componente e por regra
 examples/                # requisições de exemplo e respostas reais da API
+benchmark/               # gerador de lotes sintéticos, amostras e benchmark
 docs/                    # contrato, decisões e relatório
 ```
 
@@ -165,7 +173,7 @@ e a resposta lista todos os problemas encontrados de uma vez.
 
 **Desempenho.** Cada regra faz uma única passada sobre os eventos ordenados, com janelas
 deslizantes em `deque`. Um lote de 10.000 eventos foi analisado em cerca de 100 ms de ponta a
-ponta (medição local, ver relatório).
+ponta (medição local, ver [`docs/benchmark.md`](docs/benchmark.md)).
 
 **Limitações conhecidas.** Os limiares são didáticos. Um IP pode representar vários usuários
 legítimos (NAT), e ataques distribuídos entre muitos IPs não são detectados pela AUTH-001. A
