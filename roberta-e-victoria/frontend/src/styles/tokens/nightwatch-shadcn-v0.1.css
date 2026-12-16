@@ -1,0 +1,67 @@
+/* NightWatch · Baseline v0.1 · ponte para shadcn/ui (Tailwind v4, OKLCH) */
+:root {
+  --background: oklch(0.967 0.006 265); /* --bg */
+  --foreground: oklch(0.239 0.071 271); /* --text */
+  --card: oklch(0.997 0.001 286); /* --surface */
+  --card-foreground: oklch(0.239 0.071 271); /* --text */
+  --popover: oklch(0.978 0.005 258); /* --raised */
+  --popover-foreground: oklch(0.239 0.071 271); /* --text */
+  --primary: oklch(0.369 0.115 273); /* --accent */
+  --primary-foreground: oklch(1.000 0.000 0); /* --on-accent */
+  --secondary: oklch(0.955 0.007 269); /* --inset */
+  --secondary-foreground: oklch(0.239 0.071 271); /* --text */
+  --muted: oklch(0.955 0.007 269); /* --inset */
+  --muted-foreground: oklch(0.439 0.040 274); /* --text-2 */
+  --accent: oklch(0.940 0.030 284); /* --accent-soft */
+  --accent-foreground: oklch(0.239 0.071 271); /* --text */
+  --destructive: oklch(0.504 0.179 21); /* --err */
+  --border: oklch(0.900 0.010 267); /* --border */
+  --input: oklch(0.601 0.030 272); /* --border-strong */
+  --ring: oklch(0.587 0.212 288); /* --focus */
+  --chart-1: oklch(0.369 0.115 273); /* --d1 */
+  --chart-2: oklch(0.600 0.170 290); /* --d2 */
+  --chart-3: oklch(0.800 0.061 285); /* --d3 */
+  --chart-4: oklch(0.630 0.095 45); /* --d4 */
+  --chart-5: oklch(0.630 0.095 45); /* --warm */
+  --sidebar: oklch(0.239 0.071 271); /* --nav-bg */
+  --sidebar-foreground: oklch(0.967 0.004 271); /* --nav-text */
+  --sidebar-primary: oklch(0.369 0.115 273); /* --nav-active-bg */
+  --sidebar-primary-foreground: oklch(1.000 0.000 0); /* --nav-active-text */
+  --sidebar-accent: oklch(0.290 0.085 273); /* --nav-hover-bg */
+  --sidebar-accent-foreground: oklch(1.000 0.000 0); /* --nav-hover-text */
+  --sidebar-border: oklch(0.310 0.079 272); /* --nav-edge */
+  --sidebar-ring: oklch(0.776 0.085 293); /* --nav-focus */
+}
+.dark {
+  --background: oklch(0.239 0.071 271); /* --bg */
+  --foreground: oklch(0.967 0.004 271); /* --text */
+  --card: oklch(0.274 0.076 272); /* --surface */
+  --card-foreground: oklch(0.967 0.004 271); /* --text */
+  --popover: oklch(0.310 0.086 273); /* --raised */
+  --popover-foreground: oklch(0.967 0.004 271); /* --text */
+  --primary: oklch(0.776 0.085 293); /* --accent */
+  --primary-foreground: oklch(0.239 0.071 271); /* --on-accent */
+  --secondary: oklch(0.225 0.066 271); /* --inset */
+  --secondary-foreground: oklch(0.967 0.004 271); /* --text */
+  --muted: oklch(0.225 0.066 271); /* --inset */
+  --muted-foreground: oklch(0.831 0.029 279); /* --text-2 */
+  --accent: oklch(0.350 0.101 285); /* --accent-soft */
+  --accent-foreground: oklch(0.967 0.004 271); /* --text */
+  --destructive: oklch(0.761 0.142 21); /* --err */
+  --border: oklch(0.361 0.080 273); /* --border */
+  --input: oklch(0.561 0.079 282); /* --border-strong */
+  --ring: oklch(0.776 0.085 293); /* --focus */
+  --chart-1: oklch(0.680 0.119 270); /* --d1 */
+  --chart-2: oklch(0.642 0.164 294); /* --d2 */
+  --chart-3: oklch(0.894 0.015 264); /* --d3 */
+  --chart-4: oklch(0.832 0.063 41); /* --d4 */
+  --chart-5: oklch(0.832 0.063 41); /* --warm */
+  --sidebar: oklch(0.239 0.071 271); /* --nav-bg */
+  --sidebar-foreground: oklch(0.967 0.004 271); /* --nav-text */
+  --sidebar-primary: oklch(0.369 0.115 273); /* --nav-active-bg */
+  --sidebar-primary-foreground: oklch(1.000 0.000 0); /* --nav-active-text */
+  --sidebar-accent: oklch(0.290 0.085 273); /* --nav-hover-bg */
+  --sidebar-accent-foreground: oklch(1.000 0.000 0); /* --nav-hover-text */
+  --sidebar-border: oklch(0.420 0.089 278); /* --nav-edge */
+  --sidebar-ring: oklch(0.776 0.085 293); /* --nav-focus */
+}
