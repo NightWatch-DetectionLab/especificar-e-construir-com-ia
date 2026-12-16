@@ -4,7 +4,7 @@
 
 Entregas pedidas: `docs/spec.md` (por quê, jornadas, critérios em Dado/Quando/Então, fora do escopo e nenhuma decisão técnica) e `docs/constituicao.md` (3 a 5 princípios).
 
-A entrega está no fork `NightWatch-DetectionLab` e chega a este branch pelo **PR #6** (ainda aberto). O PR #8 foi fechado por vocês ("erro no pull request").
+A entrega foi feita no fork `NightWatch-DetectionLab` e chegou a este branch pelo **PR #6**, mergeado em 16/12. O PR #8 foi fechado por vocês ("erro no pull request").
 
 ## O que foi feito
 
@@ -22,7 +22,6 @@ A entrega está no fork `NightWatch-DetectionLab` e chega a este branch pelo **P
 1. **A constituição é grande demais.** O `constitution.md` tem 534 linhas e 6 artigos, com stack, pastas, nomenclatura e formato das respostas da API. A aula pediu **3 a 5 princípios**.
 2. **Lugar e nome do arquivo:** está na raiz de `roberta-e-victoria/` e em inglês. O pedido era `docs/constituicao.md`.
 3. **Pequenos vazamentos na spec:** "todos os horários em UTC" (CS-03), "mais de 2 MB" (CS-04) e os valores `success` e `failure`. Para quem usa, basta "horários equivalentes em qualquer fuso" e "acima do tamanho máximo".
-4. **O PR #6 precisa ser concluído** para a entrega chegar ao branch `aluno/roberta-e-victoria`.
 
 ## Recomendações didáticas
 
@@ -38,4 +37,4 @@ A entrega está no fork `NightWatch-DetectionLab` e chega a este branch pelo **P
 
 ## Resumo
 
-A spec é uma das melhores da turma: só o quê e o porquê, com jornadas e critérios verificáveis. Falta reduzir a constituição a 3 a 5 princípios e concluir o PR #6.
+A spec é uma das melhores da turma: só o quê e o porquê, com jornadas e critérios verificáveis. Falta reduzir a constituição a 3 a 5 princípios e levá-la para `docs/constituicao.md`.
