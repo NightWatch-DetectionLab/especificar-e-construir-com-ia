@@ -29,6 +29,13 @@ export interface TechValueProps {
   context: TechValueContext
   /** Botão "Copiar". Padrão: true no detalhe; na tabela só aparece se truncado ou se pedido. */
   copyable?: boolean
+  /**
+   * Quando false, o botão de copiar sai da ordem de tabulação (continua
+   * clicável e focável por script). Para tabelas densas, com navegação própria.
+   */
+  copyTabStop?: boolean
+  /** Classes extras do botão de copiar (ex.: revelar só no hover/foco). */
+  copyButtonClassName?: string
   /** Complemento em texto secundário (ex.: "UTC"). */
   suffix?: string
   className?: string
@@ -48,6 +55,8 @@ export function TechValue({
   kind,
   context,
   copyable,
+  copyTabStop = true,
+  copyButtonClassName,
   suffix,
   className,
 }: TechValueProps) {
@@ -126,8 +135,13 @@ export function TechValue({
         >
           <button
             type="button"
+            data-slot="copy-button"
+            tabIndex={copyTabStop ? undefined : -1}
             aria-label={`Copiar ${label} ${value}`}
-            className="inline-grid size-7 shrink-0 place-items-center rounded-sm text-fg-2 transition-colors duration-(--dur-fast) ease-out hover:bg-raised hover:text-fg active:bg-raised"
+            className={cn(
+              'inline-grid size-7 shrink-0 place-items-center rounded-sm text-fg-2 transition-colors duration-(--dur-fast) ease-out hover:bg-raised hover:text-fg active:bg-raised',
+              copyButtonClassName,
+            )}
             onClick={copy}
             onFocus={() => {
               setFocused(true)
