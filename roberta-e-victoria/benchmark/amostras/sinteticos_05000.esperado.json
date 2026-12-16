@@ -1,0 +1,2304 @@
+{
+  "gerador": {
+    "versao_formato": 1,
+    "seed": 2026,
+    "eventos": 5000,
+    "conjuntos_de_cenarios": 10
+  },
+  "parametros": "Padrão da API: AUTH-001 5 falhas/300 s; AUTH-002 5 falhas/600 s; AUTH-003 08:00-18:00 America/Sao_Paulo.",
+  "summary": {
+    "total_events": 5000,
+    "failed_events": 751,
+    "successful_events": 4249,
+    "total_alerts": 60,
+    "alerts_by_rule": {
+      "AUTH-001": 20,
+      "AUTH-002": 20,
+      "AUTH-003": 20
+    }
+  },
+  "alertas": [
+    {
+      "rule_id": "AUTH-001",
+      "source_ip": "2001:db8:a::1",
+      "username": null,
+      "failure_count": 5,
+      "evidence_ids": [
+        "E03802",
+        "E02987",
+        "E01190",
+        "E02960",
+        "E00666"
+      ]
+    },
+    {
+      "rule_id": "AUTH-001",
+      "source_ip": "2001:db8:a::13",
+      "username": null,
+      "failure_count": 5,
+      "evidence_ids": [
+        "E03651",
+        "E04926",
+        "E00932",
+        "E01351",
+        "E01412"
+      ]
+    },
+    {
+      "rule_id": "AUTH-001",
+      "source_ip": "2001:db8:a::19",
+      "username": null,
+      "failure_count": 5,
+      "evidence_ids": [
+        "E04280",
+        "E04964",
+        "E01541",
+        "E01853",
+        "E00945"
+      ]
+    },
+    {
+      "rule_id": "AUTH-001",
+      "source_ip": "2001:db8:a::1f",
+      "username": null,
+      "failure_count": 5,
+      "evidence_ids": [
+        "E01986",
+        "E04807",
+        "E01687",
+        "E00947",
+        "E02379"
+      ]
+    },
+    {
+      "rule_id": "AUTH-001",
+      "source_ip": "2001:db8:a::25",
+      "username": null,
+      "failure_count": 5,
+      "evidence_ids": [
+        "E03507",
+        "E00782",
+        "E00074",
+        "E01484",
+        "E01039"
+      ]
+    },
+    {
+      "rule_id": "AUTH-001",
+      "source_ip": "2001:db8:a::2b",
+      "username": null,
+      "failure_count": 5,
+      "evidence_ids": [
+        "E00767",
+        "E04050",
+        "E04028",
+        "E01774",
+        "E00413"
+      ]
+    },
+    {
+      "rule_id": "AUTH-001",
+      "source_ip": "2001:db8:a::31",
+      "username": null,
+      "failure_count": 5,
+      "evidence_ids": [
+        "E00319",
+        "E02571",
+        "E00925",
+        "E03513",
+        "E03406"
+      ]
+    },
+    {
+      "rule_id": "AUTH-001",
+      "source_ip": "2001:db8:a::37",
+      "username": null,
+      "failure_count": 5,
+      "evidence_ids": [
+        "E03590",
+        "E02986",
+        "E03133",
+        "E03811",
+        "E03273"
+      ]
+    },
+    {
+      "rule_id": "AUTH-001",
+      "source_ip": "2001:db8:a::7",
+      "username": null,
+      "failure_count": 5,
+      "evidence_ids": [
+        "E02779",
+        "E04101",
+        "E00921",
+        "E03138",
+        "E00083"
+      ]
+    },
+    {
+      "rule_id": "AUTH-001",
+      "source_ip": "2001:db8:a::d",
+      "username": null,
+      "failure_count": 5,
+      "evidence_ids": [
+        "E01290",
+        "E01330",
+        "E00010",
+        "E04900",
+        "E01989"
+      ]
+    },
+    {
+      "rule_id": "AUTH-001",
+      "source_ip": "203.0.113.1",
+      "username": null,
+      "failure_count": 5,
+      "evidence_ids": [
+        "E01915",
+        "E01379",
+        "E04433",
+        "E03715",
+        "E00070"
+      ]
+    },
+    {
+      "rule_id": "AUTH-001",
+      "source_ip": "203.0.113.13",
+      "username": null,
+      "failure_count": 5,
+      "evidence_ids": [
+        "E01098",
+        "E03896",
+        "E00721",
+        "E02226",
+        "E00513"
+      ]
+    },
+    {
+      "rule_id": "AUTH-001",
+      "source_ip": "203.0.113.19",
+      "username": null,
+      "failure_count": 5,
+      "evidence_ids": [
+        "E00518",
+        "E01855",
+        "E04742",
+        "E00545",
+        "E03414"
+      ]
+    },
+    {
+      "rule_id": "AUTH-001",
+      "source_ip": "203.0.113.25",
+      "username": null,
+      "failure_count": 5,
+      "evidence_ids": [
+        "E04986",
+        "E01540",
+        "E01949",
+        "E04104",
+        "E00632"
+      ]
+    },
+    {
+      "rule_id": "AUTH-001",
+      "source_ip": "203.0.113.31",
+      "username": null,
+      "failure_count": 5,
+      "evidence_ids": [
+        "E02264",
+        "E01619",
+        "E00173",
+        "E04988",
+        "E04107"
+      ]
+    },
+    {
+      "rule_id": "AUTH-001",
+      "source_ip": "203.0.113.37",
+      "username": null,
+      "failure_count": 5,
+      "evidence_ids": [
+        "E01904",
+        "E00972",
+        "E02244",
+        "E04673",
+        "E03990"
+      ]
+    },
+    {
+      "rule_id": "AUTH-001",
+      "source_ip": "203.0.113.43",
+      "username": null,
+      "failure_count": 5,
+      "evidence_ids": [
+        "E01034",
+        "E00183",
+        "E02255",
+        "E04832",
+        "E04053"
+      ]
+    },
+    {
+      "rule_id": "AUTH-001",
+      "source_ip": "203.0.113.49",
+      "username": null,
+      "failure_count": 5,
+      "evidence_ids": [
+        "E02247",
+        "E03525",
+        "E03945",
+        "E00652",
+        "E01343"
+      ]
+    },
+    {
+      "rule_id": "AUTH-001",
+      "source_ip": "203.0.113.55",
+      "username": null,
+      "failure_count": 5,
+      "evidence_ids": [
+        "E04429",
+        "E04723",
+        "E03084",
+        "E01115",
+        "E00883"
+      ]
+    },
+    {
+      "rule_id": "AUTH-001",
+      "source_ip": "203.0.113.7",
+      "username": null,
+      "failure_count": 5,
+      "evidence_ids": [
+        "E00991",
+        "E04402",
+        "E04103",
+        "E01323",
+        "E01490"
+      ]
+    },
+    {
+      "rule_id": "AUTH-002",
+      "source_ip": "2001:db8:a::15",
+      "username": "alvo04h",
+      "failure_count": 5,
+      "evidence_ids": [
+        "E03977",
+        "E02052",
+        "E01044",
+        "E03726",
+        "E04202",
+        "E02928"
+      ]
+    },
+    {
+      "rule_id": "AUTH-002",
+      "source_ip": "2001:db8:a::1b",
+      "username": "alvo05h",
+      "failure_count": 5,
+      "evidence_ids": [
+        "E03606",
+        "E01587",
+        "E02920",
+        "E03373",
+        "E03745",
+        "E04877"
+      ]
+    },
+    {
+      "rule_id": "AUTH-002",
+      "source_ip": "2001:db8:a::21",
+      "username": "alvo06h",
+      "failure_count": 5,
+      "evidence_ids": [
+        "E00505",
+        "E04910",
+        "E04390",
+        "E04759",
+        "E00557",
+        "E01983"
+      ]
+    },
+    {
+      "rule_id": "AUTH-002",
+      "source_ip": "2001:db8:a::27",
+      "username": "alvo07h",
+      "failure_count": 5,
+      "evidence_ids": [
+        "E02099",
+        "E00064",
+        "E00990",
+        "E03993",
+        "E00063",
+        "E00377"
+      ]
+    },
+    {
+      "rule_id": "AUTH-002",
+      "source_ip": "2001:db8:a::2d",
+      "username": "alvo08h",
+      "failure_count": 5,
+      "evidence_ids": [
+        "E02286",
+        "E01894",
+        "E02067",
+        "E04559",
+        "E04944",
+        "E01543"
+      ]
+    },
+    {
+      "rule_id": "AUTH-002",
+      "source_ip": "2001:db8:a::3",
+      "username": "alvo01h",
+      "failure_count": 5,
+      "evidence_ids": [
+        "E03695",
+        "E00435",
+        "E01660",
+        "E01361",
+        "E00669",
+        "E03147"
+      ]
+    },
+    {
+      "rule_id": "AUTH-002",
+      "source_ip": "2001:db8:a::33",
+      "username": "alvo09h",
+      "failure_count": 5,
+      "evidence_ids": [
+        "E00466",
+        "E01228",
+        "E00934",
+        "E00358",
+        "E00973",
+        "E02272"
+      ]
+    },
+    {
+      "rule_id": "AUTH-002",
+      "source_ip": "2001:db8:a::39",
+      "username": "alvo10h",
+      "failure_count": 5,
+      "evidence_ids": [
+        "E04935",
+        "E02117",
+        "E01789",
+        "E04516",
+        "E00235",
+        "E03100"
+      ]
+    },
+    {
+      "rule_id": "AUTH-002",
+      "source_ip": "2001:db8:a::9",
+      "username": "alvo02h",
+      "failure_count": 5,
+      "evidence_ids": [
+        "E04829",
+        "E04588",
+        "E03149",
+        "E03918",
+        "E01795",
+        "E01124"
+      ]
+    },
+    {
+      "rule_id": "AUTH-002",
+      "source_ip": "2001:db8:a::f",
+      "username": "alvo03h",
+      "failure_count": 5,
+      "evidence_ids": [
+        "E04116",
+        "E01755",
+        "E04427",
+        "E02898",
+        "E04923",
+        "E02292"
+      ]
+    },
+    {
+      "rule_id": "AUTH-002",
+      "source_ip": "203.0.113.15",
+      "username": "alvo03a",
+      "failure_count": 5,
+      "evidence_ids": [
+        "E04339",
+        "E04473",
+        "E02018",
+        "E02596",
+        "E02962",
+        "E01005"
+      ]
+    },
+    {
+      "rule_id": "AUTH-002",
+      "source_ip": "203.0.113.21",
+      "username": "alvo04a",
+      "failure_count": 5,
+      "evidence_ids": [
+        "E02864",
+        "E01401",
+        "E02872",
+        "E04386",
+        "E03522",
+        "E03193"
+      ]
+    },
+    {
+      "rule_id": "AUTH-002",
+      "source_ip": "203.0.113.27",
+      "username": "alvo05a",
+      "failure_count": 5,
+      "evidence_ids": [
+        "E00328",
+        "E04727",
+        "E01019",
+        "E00716",
+        "E01874",
+        "E04122"
+      ]
+    },
+    {
+      "rule_id": "AUTH-002",
+      "source_ip": "203.0.113.3",
+      "username": "alvo01a",
+      "failure_count": 6,
+      "evidence_ids": [
+        "E04328",
+        "E03262",
+        "E02598",
+        "E02249",
+        "E03592",
+        "E02589",
+        "E00341"
+      ]
+    },
+    {
+      "rule_id": "AUTH-002",
+      "source_ip": "203.0.113.33",
+      "username": "alvo06a",
+      "failure_count": 5,
+      "evidence_ids": [
+        "E00129",
+        "E01111",
+        "E01352",
+        "E02304",
+        "E04362",
+        "E04628"
+      ]
+    },
+    {
+      "rule_id": "AUTH-002",
+      "source_ip": "203.0.113.39",
+      "username": "alvo07a",
+      "failure_count": 5,
+      "evidence_ids": [
+        "E02064",
+        "E04136",
+        "E01818",
+        "E04862",
+        "E01196",
+        "E04099"
+      ]
+    },
+    {
+      "rule_id": "AUTH-002",
+      "source_ip": "203.0.113.45",
+      "username": "alvo08a",
+      "failure_count": 6,
+      "evidence_ids": [
+        "E03678",
+        "E03286",
+        "E02483",
+        "E00617",
+        "E04074",
+        "E01506",
+        "E00444"
+      ]
+    },
+    {
+      "rule_id": "AUTH-002",
+      "source_ip": "203.0.113.51",
+      "username": "alvo09a",
+      "failure_count": 5,
+      "evidence_ids": [
+        "E04298",
+        "E03646",
+        "E01610",
+        "E03552",
+        "E00612",
+        "E03852"
+      ]
+    },
+    {
+      "rule_id": "AUTH-002",
+      "source_ip": "203.0.113.57",
+      "username": "alvo10a",
+      "failure_count": 6,
+      "evidence_ids": [
+        "E03156",
+        "E02525",
+        "E02177",
+        "E02193",
+        "E01346",
+        "E01060",
+        "E01703"
+      ]
+    },
+    {
+      "rule_id": "AUTH-002",
+      "source_ip": "203.0.113.9",
+      "username": "alvo02a",
+      "failure_count": 6,
+      "evidence_ids": [
+        "E03018",
+        "E03079",
+        "E04351",
+        "E04851",
+        "E02029",
+        "E04813",
+        "E01100"
+      ]
+    },
+    {
+      "rule_id": "AUTH-003",
+      "source_ip": "2001:db8:a::11",
+      "username": "alvo03e",
+      "failure_count": null,
+      "evidence_ids": [
+        "E01568"
+      ]
+    },
+    {
+      "rule_id": "AUTH-003",
+      "source_ip": "2001:db8:a::17",
+      "username": "alvo04e",
+      "failure_count": null,
+      "evidence_ids": [
+        "E03615"
+      ]
+    },
+    {
+      "rule_id": "AUTH-003",
+      "source_ip": "2001:db8:a::1d",
+      "username": "alvo05e",
+      "failure_count": null,
+      "evidence_ids": [
+        "E03106"
+      ]
+    },
+    {
+      "rule_id": "AUTH-003",
+      "source_ip": "2001:db8:a::23",
+      "username": "alvo06e",
+      "failure_count": null,
+      "evidence_ids": [
+        "E03848"
+      ]
+    },
+    {
+      "rule_id": "AUTH-003",
+      "source_ip": "2001:db8:a::29",
+      "username": "alvo07e",
+      "failure_count": null,
+      "evidence_ids": [
+        "E04475"
+      ]
+    },
+    {
+      "rule_id": "AUTH-003",
+      "source_ip": "2001:db8:a::2f",
+      "username": "alvo08e",
+      "failure_count": null,
+      "evidence_ids": [
+        "E02853"
+      ]
+    },
+    {
+      "rule_id": "AUTH-003",
+      "source_ip": "2001:db8:a::35",
+      "username": "alvo09e",
+      "failure_count": null,
+      "evidence_ids": [
+        "E00980"
+      ]
+    },
+    {
+      "rule_id": "AUTH-003",
+      "source_ip": "2001:db8:a::3b",
+      "username": "alvo10e",
+      "failure_count": null,
+      "evidence_ids": [
+        "E04223"
+      ]
+    },
+    {
+      "rule_id": "AUTH-003",
+      "source_ip": "2001:db8:a::5",
+      "username": "alvo01e",
+      "failure_count": null,
+      "evidence_ids": [
+        "E03986"
+      ]
+    },
+    {
+      "rule_id": "AUTH-003",
+      "source_ip": "2001:db8:a::b",
+      "username": "alvo02e",
+      "failure_count": null,
+      "evidence_ids": [
+        "E02134"
+      ]
+    },
+    {
+      "rule_id": "AUTH-003",
+      "source_ip": "203.0.113.11",
+      "username": "alvo02d",
+      "failure_count": null,
+      "evidence_ids": [
+        "E01186"
+      ]
+    },
+    {
+      "rule_id": "AUTH-003",
+      "source_ip": "203.0.113.17",
+      "username": "alvo03d",
+      "failure_count": null,
+      "evidence_ids": [
+        "E00195"
+      ]
+    },
+    {
+      "rule_id": "AUTH-003",
+      "source_ip": "203.0.113.23",
+      "username": "alvo04d",
+      "failure_count": null,
+      "evidence_ids": [
+        "E01366"
+      ]
+    },
+    {
+      "rule_id": "AUTH-003",
+      "source_ip": "203.0.113.29",
+      "username": "alvo05d",
+      "failure_count": null,
+      "evidence_ids": [
+        "E01851"
+      ]
+    },
+    {
+      "rule_id": "AUTH-003",
+      "source_ip": "203.0.113.35",
+      "username": "alvo06d",
+      "failure_count": null,
+      "evidence_ids": [
+        "E03732"
+      ]
+    },
+    {
+      "rule_id": "AUTH-003",
+      "source_ip": "203.0.113.41",
+      "username": "alvo07d",
+      "failure_count": null,
+      "evidence_ids": [
+        "E04477"
+      ]
+    },
+    {
+      "rule_id": "AUTH-003",
+      "source_ip": "203.0.113.47",
+      "username": "alvo08d",
+      "failure_count": null,
+      "evidence_ids": [
+        "E03532"
+      ]
+    },
+    {
+      "rule_id": "AUTH-003",
+      "source_ip": "203.0.113.5",
+      "username": "alvo01d",
+      "failure_count": null,
+      "evidence_ids": [
+        "E02642"
+      ]
+    },
+    {
+      "rule_id": "AUTH-003",
+      "source_ip": "203.0.113.53",
+      "username": "alvo09d",
+      "failure_count": null,
+      "evidence_ids": [
+        "E04969"
+      ]
+    },
+    {
+      "rule_id": "AUTH-003",
+      "source_ip": "203.0.113.59",
+      "username": "alvo10d",
+      "failure_count": null,
+      "evidence_ids": [
+        "E04247"
+      ]
+    }
+  ],
+  "cenarios": [
+    {
+      "conjunto": 1,
+      "regra": "AUTH-001",
+      "gera_alerta": true,
+      "descricao": "5 falhas do mesmo IP, uma a cada 30 s, contra contas variadas",
+      "source_ip": "203.0.113.1",
+      "event_ids": [
+        "E01915",
+        "E01379",
+        "E04433",
+        "E03715",
+        "E00070"
+      ]
+    },
+    {
+      "conjunto": 1,
+      "regra": "AUTH-001",
+      "gera_alerta": true,
+      "descricao": "5 falhas do mesmo IP em exatamente 300 s (limite inclusivo da janela)",
+      "source_ip": "2001:db8:a::1",
+      "event_ids": [
+        "E03802",
+        "E02987",
+        "E01190",
+        "E02960",
+        "E00666"
+      ]
+    },
+    {
+      "conjunto": 1,
+      "regra": "AUTH-001",
+      "gera_alerta": false,
+      "descricao": "4 falhas do mesmo IP em 156 s (abaixo do limiar)",
+      "source_ip": "203.0.113.2",
+      "event_ids": [
+        "E04032",
+        "E03291",
+        "E01601",
+        "E04403"
+      ]
+    },
+    {
+      "conjunto": 1,
+      "regra": "AUTH-001",
+      "gera_alerta": false,
+      "descricao": "5 falhas do mesmo IP em 304 s (fora da janela de 300 s)",
+      "source_ip": "2001:db8:a::2",
+      "event_ids": [
+        "E02763",
+        "E04197",
+        "E03793",
+        "E02300",
+        "E00881"
+      ]
+    },
+    {
+      "conjunto": 1,
+      "regra": "AUTH-002",
+      "gera_alerta": true,
+      "descricao": "6 falhas e um sucesso do mesmo IP e conta em 510 s",
+      "source_ip": "203.0.113.3",
+      "event_ids": [
+        "E04328",
+        "E03262",
+        "E02598",
+        "E02249",
+        "E03592",
+        "E02589",
+        "E00341"
+      ]
+    },
+    {
+      "conjunto": 1,
+      "regra": "AUTH-002",
+      "gera_alerta": true,
+      "descricao": "5 falhas e um sucesso com exatamente 600 s entre a primeira falha e o sucesso",
+      "source_ip": "2001:db8:a::3",
+      "event_ids": [
+        "E03695",
+        "E00435",
+        "E01660",
+        "E01361",
+        "E00669",
+        "E03147"
+      ]
+    },
+    {
+      "conjunto": 1,
+      "regra": "AUTH-002",
+      "gera_alerta": false,
+      "descricao": "4 falhas e um sucesso do mesmo IP e conta (abaixo do limiar)",
+      "source_ip": "203.0.113.4",
+      "event_ids": [
+        "E03928",
+        "E01236",
+        "E01742",
+        "E03511",
+        "E01515"
+      ]
+    },
+    {
+      "conjunto": 1,
+      "regra": "AUTH-002",
+      "gera_alerta": false,
+      "descricao": "5 falhas e um sucesso, com 601 s entre a primeira falha e o sucesso",
+      "source_ip": "2001:db8:a::4",
+      "event_ids": [
+        "E00316",
+        "E00521",
+        "E02404",
+        "E03657",
+        "E02021",
+        "E01302"
+      ]
+    },
+    {
+      "conjunto": 1,
+      "regra": "AUTH-003",
+      "gera_alerta": true,
+      "descricao": "sucesso às 03:59:27 no horário de São Paulo",
+      "source_ip": "203.0.113.5",
+      "event_ids": [
+        "E02642"
+      ]
+    },
+    {
+      "conjunto": 1,
+      "regra": "AUTH-003",
+      "gera_alerta": true,
+      "descricao": "sucesso exatamente às 18:00:00 (fim exclusivo)",
+      "source_ip": "2001:db8:a::5",
+      "event_ids": [
+        "E03986"
+      ]
+    },
+    {
+      "conjunto": 1,
+      "regra": "AUTH-003",
+      "gera_alerta": false,
+      "descricao": "sucesso exatamente às 08:00:00 (início inclusivo)",
+      "source_ip": "203.0.113.6",
+      "event_ids": [
+        "E04661"
+      ]
+    },
+    {
+      "conjunto": 1,
+      "regra": "AUTH-003",
+      "gera_alerta": false,
+      "descricao": "sucesso às 17:59:59 (ainda dentro do horário)",
+      "source_ip": "2001:db8:a::6",
+      "event_ids": [
+        "E00192"
+      ]
+    },
+    {
+      "conjunto": 2,
+      "regra": "AUTH-001",
+      "gera_alerta": true,
+      "descricao": "6 falhas do mesmo IP, uma a cada 43 s, contra contas variadas",
+      "source_ip": "203.0.113.7",
+      "event_ids": [
+        "E00991",
+        "E04402",
+        "E04103",
+        "E01323",
+        "E01490",
+        "E01257"
+      ]
+    },
+    {
+      "conjunto": 2,
+      "regra": "AUTH-001",
+      "gera_alerta": true,
+      "descricao": "5 falhas do mesmo IP em exatamente 300 s (limite inclusivo da janela)",
+      "source_ip": "2001:db8:a::7",
+      "event_ids": [
+        "E02779",
+        "E04101",
+        "E00921",
+        "E03138",
+        "E00083"
+      ]
+    },
+    {
+      "conjunto": 2,
+      "regra": "AUTH-001",
+      "gera_alerta": false,
+      "descricao": "4 falhas do mesmo IP em 90 s (abaixo do limiar)",
+      "source_ip": "203.0.113.8",
+      "event_ids": [
+        "E00694",
+        "E03177",
+        "E02541",
+        "E00467"
+      ]
+    },
+    {
+      "conjunto": 2,
+      "regra": "AUTH-001",
+      "gera_alerta": false,
+      "descricao": "5 falhas do mesmo IP em 304 s (fora da janela de 300 s)",
+      "source_ip": "2001:db8:a::8",
+      "event_ids": [
+        "E00725",
+        "E04641",
+        "E04177",
+        "E00187",
+        "E03490"
+      ]
+    },
+    {
+      "conjunto": 2,
+      "regra": "AUTH-002",
+      "gera_alerta": true,
+      "descricao": "6 falhas e um sucesso do mesmo IP e conta em 510 s",
+      "source_ip": "203.0.113.9",
+      "event_ids": [
+        "E03018",
+        "E03079",
+        "E04351",
+        "E04851",
+        "E02029",
+        "E04813",
+        "E01100"
+      ]
+    },
+    {
+      "conjunto": 2,
+      "regra": "AUTH-002",
+      "gera_alerta": true,
+      "descricao": "5 falhas e um sucesso com exatamente 600 s entre a primeira falha e o sucesso",
+      "source_ip": "2001:db8:a::9",
+      "event_ids": [
+        "E04829",
+        "E04588",
+        "E03149",
+        "E03918",
+        "E01795",
+        "E01124"
+      ]
+    },
+    {
+      "conjunto": 2,
+      "regra": "AUTH-002",
+      "gera_alerta": false,
+      "descricao": "4 falhas e um sucesso do mesmo IP e conta (abaixo do limiar)",
+      "source_ip": "203.0.113.10",
+      "event_ids": [
+        "E00421",
+        "E01400",
+        "E03331",
+        "E03608",
+        "E00524"
+      ]
+    },
+    {
+      "conjunto": 2,
+      "regra": "AUTH-002",
+      "gera_alerta": false,
+      "descricao": "5 falhas e um sucesso, com 601 s entre a primeira falha e o sucesso",
+      "source_ip": "2001:db8:a::a",
+      "event_ids": [
+        "E01599",
+        "E04869",
+        "E03284",
+        "E04754",
+        "E02565",
+        "E02739"
+      ]
+    },
+    {
+      "conjunto": 2,
+      "regra": "AUTH-003",
+      "gera_alerta": true,
+      "descricao": "sucesso às 19:14:50 no horário de São Paulo",
+      "source_ip": "203.0.113.11",
+      "event_ids": [
+        "E01186"
+      ]
+    },
+    {
+      "conjunto": 2,
+      "regra": "AUTH-003",
+      "gera_alerta": true,
+      "descricao": "sucesso exatamente às 18:00:00 (fim exclusivo)",
+      "source_ip": "2001:db8:a::b",
+      "event_ids": [
+        "E02134"
+      ]
+    },
+    {
+      "conjunto": 2,
+      "regra": "AUTH-003",
+      "gera_alerta": false,
+      "descricao": "sucesso exatamente às 08:00:00 (início inclusivo)",
+      "source_ip": "203.0.113.12",
+      "event_ids": [
+        "E00131"
+      ]
+    },
+    {
+      "conjunto": 2,
+      "regra": "AUTH-003",
+      "gera_alerta": false,
+      "descricao": "sucesso às 17:59:59 (ainda dentro do horário)",
+      "source_ip": "2001:db8:a::c",
+      "event_ids": [
+        "E03009"
+      ]
+    },
+    {
+      "conjunto": 3,
+      "regra": "AUTH-001",
+      "gera_alerta": true,
+      "descricao": "6 falhas do mesmo IP, uma a cada 38 s, contra contas variadas",
+      "source_ip": "203.0.113.13",
+      "event_ids": [
+        "E01098",
+        "E03896",
+        "E00721",
+        "E02226",
+        "E00513",
+        "E00480"
+      ]
+    },
+    {
+      "conjunto": 3,
+      "regra": "AUTH-001",
+      "gera_alerta": true,
+      "descricao": "5 falhas do mesmo IP em exatamente 300 s (limite inclusivo da janela)",
+      "source_ip": "2001:db8:a::d",
+      "event_ids": [
+        "E01290",
+        "E01330",
+        "E00010",
+        "E04900",
+        "E01989"
+      ]
+    },
+    {
+      "conjunto": 3,
+      "regra": "AUTH-001",
+      "gera_alerta": false,
+      "descricao": "4 falhas do mesmo IP em 165 s (abaixo do limiar)",
+      "source_ip": "203.0.113.14",
+      "event_ids": [
+        "E03239",
+        "E04491",
+        "E02173",
+        "E04936"
+      ]
+    },
+    {
+      "conjunto": 3,
+      "regra": "AUTH-001",
+      "gera_alerta": false,
+      "descricao": "5 falhas do mesmo IP em 304 s (fora da janela de 300 s)",
+      "source_ip": "2001:db8:a::e",
+      "event_ids": [
+        "E00280",
+        "E04649",
+        "E03910",
+        "E03940",
+        "E03304"
+      ]
+    },
+    {
+      "conjunto": 3,
+      "regra": "AUTH-002",
+      "gera_alerta": true,
+      "descricao": "5 falhas e um sucesso do mesmo IP e conta em 420 s",
+      "source_ip": "203.0.113.15",
+      "event_ids": [
+        "E04339",
+        "E04473",
+        "E02018",
+        "E02596",
+        "E02962",
+        "E01005"
+      ]
+    },
+    {
+      "conjunto": 3,
+      "regra": "AUTH-002",
+      "gera_alerta": true,
+      "descricao": "5 falhas e um sucesso com exatamente 600 s entre a primeira falha e o sucesso",
+      "source_ip": "2001:db8:a::f",
+      "event_ids": [
+        "E04116",
+        "E01755",
+        "E04427",
+        "E02898",
+        "E04923",
+        "E02292"
+      ]
+    },
+    {
+      "conjunto": 3,
+      "regra": "AUTH-002",
+      "gera_alerta": false,
+      "descricao": "4 falhas e um sucesso do mesmo IP e conta (abaixo do limiar)",
+      "source_ip": "203.0.113.16",
+      "event_ids": [
+        "E01756",
+        "E02056",
+        "E04922",
+        "E01487",
+        "E04025"
+      ]
+    },
+    {
+      "conjunto": 3,
+      "regra": "AUTH-002",
+      "gera_alerta": false,
+      "descricao": "5 falhas e um sucesso, com 601 s entre a primeira falha e o sucesso",
+      "source_ip": "2001:db8:a::10",
+      "event_ids": [
+        "E00766",
+        "E01306",
+        "E01654",
+        "E01479",
+        "E02940",
+        "E02727"
+      ]
+    },
+    {
+      "conjunto": 3,
+      "regra": "AUTH-003",
+      "gera_alerta": true,
+      "descricao": "sucesso às 00:30:43 no horário de São Paulo",
+      "source_ip": "203.0.113.17",
+      "event_ids": [
+        "E00195"
+      ]
+    },
+    {
+      "conjunto": 3,
+      "regra": "AUTH-003",
+      "gera_alerta": true,
+      "descricao": "sucesso exatamente às 18:00:00 (fim exclusivo)",
+      "source_ip": "2001:db8:a::11",
+      "event_ids": [
+        "E01568"
+      ]
+    },
+    {
+      "conjunto": 3,
+      "regra": "AUTH-003",
+      "gera_alerta": false,
+      "descricao": "sucesso exatamente às 08:00:00 (início inclusivo)",
+      "source_ip": "203.0.113.18",
+      "event_ids": [
+        "E00067"
+      ]
+    },
+    {
+      "conjunto": 3,
+      "regra": "AUTH-003",
+      "gera_alerta": false,
+      "descricao": "sucesso às 17:59:59 (ainda dentro do horário)",
+      "source_ip": "2001:db8:a::12",
+      "event_ids": [
+        "E04892"
+      ]
+    },
+    {
+      "conjunto": 4,
+      "regra": "AUTH-001",
+      "gera_alerta": true,
+      "descricao": "6 falhas do mesmo IP, uma a cada 37 s, contra contas variadas",
+      "source_ip": "203.0.113.19",
+      "event_ids": [
+        "E00518",
+        "E01855",
+        "E04742",
+        "E00545",
+        "E03414",
+        "E04818"
+      ]
+    },
+    {
+      "conjunto": 4,
+      "regra": "AUTH-001",
+      "gera_alerta": true,
+      "descricao": "5 falhas do mesmo IP em exatamente 300 s (limite inclusivo da janela)",
+      "source_ip": "2001:db8:a::13",
+      "event_ids": [
+        "E03651",
+        "E04926",
+        "E00932",
+        "E01351",
+        "E01412"
+      ]
+    },
+    {
+      "conjunto": 4,
+      "regra": "AUTH-001",
+      "gera_alerta": false,
+      "descricao": "4 falhas do mesmo IP em 135 s (abaixo do limiar)",
+      "source_ip": "203.0.113.20",
+      "event_ids": [
+        "E03631",
+        "E00498",
+        "E00224",
+        "E00823"
+      ]
+    },
+    {
+      "conjunto": 4,
+      "regra": "AUTH-001",
+      "gera_alerta": false,
+      "descricao": "5 falhas do mesmo IP em 304 s (fora da janela de 300 s)",
+      "source_ip": "2001:db8:a::14",
+      "event_ids": [
+        "E03866",
+        "E01468",
+        "E02210",
+        "E02780",
+        "E02714"
+      ]
+    },
+    {
+      "conjunto": 4,
+      "regra": "AUTH-002",
+      "gera_alerta": true,
+      "descricao": "5 falhas e um sucesso do mesmo IP e conta em 420 s",
+      "source_ip": "203.0.113.21",
+      "event_ids": [
+        "E02864",
+        "E01401",
+        "E02872",
+        "E04386",
+        "E03522",
+        "E03193"
+      ]
+    },
+    {
+      "conjunto": 4,
+      "regra": "AUTH-002",
+      "gera_alerta": true,
+      "descricao": "5 falhas e um sucesso com exatamente 600 s entre a primeira falha e o sucesso",
+      "source_ip": "2001:db8:a::15",
+      "event_ids": [
+        "E03977",
+        "E02052",
+        "E01044",
+        "E03726",
+        "E04202",
+        "E02928"
+      ]
+    },
+    {
+      "conjunto": 4,
+      "regra": "AUTH-002",
+      "gera_alerta": false,
+      "descricao": "4 falhas e um sucesso do mesmo IP e conta (abaixo do limiar)",
+      "source_ip": "203.0.113.22",
+      "event_ids": [
+        "E03162",
+        "E01516",
+        "E04027",
+        "E02783",
+        "E04594"
+      ]
+    },
+    {
+      "conjunto": 4,
+      "regra": "AUTH-002",
+      "gera_alerta": false,
+      "descricao": "5 falhas e um sucesso, com 601 s entre a primeira falha e o sucesso",
+      "source_ip": "2001:db8:a::16",
+      "event_ids": [
+        "E02979",
+        "E04061",
+        "E04361",
+        "E00869",
+        "E00486",
+        "E00581"
+      ]
+    },
+    {
+      "conjunto": 4,
+      "regra": "AUTH-003",
+      "gera_alerta": true,
+      "descricao": "sucesso às 22:10:21 no horário de São Paulo",
+      "source_ip": "203.0.113.23",
+      "event_ids": [
+        "E01366"
+      ]
+    },
+    {
+      "conjunto": 4,
+      "regra": "AUTH-003",
+      "gera_alerta": true,
+      "descricao": "sucesso exatamente às 18:00:00 (fim exclusivo)",
+      "source_ip": "2001:db8:a::17",
+      "event_ids": [
+        "E03615"
+      ]
+    },
+    {
+      "conjunto": 4,
+      "regra": "AUTH-003",
+      "gera_alerta": false,
+      "descricao": "sucesso exatamente às 08:00:00 (início inclusivo)",
+      "source_ip": "203.0.113.24",
+      "event_ids": [
+        "E03302"
+      ]
+    },
+    {
+      "conjunto": 4,
+      "regra": "AUTH-003",
+      "gera_alerta": false,
+      "descricao": "sucesso às 17:59:59 (ainda dentro do horário)",
+      "source_ip": "2001:db8:a::18",
+      "event_ids": [
+        "E02579"
+      ]
+    },
+    {
+      "conjunto": 5,
+      "regra": "AUTH-001",
+      "gera_alerta": true,
+      "descricao": "5 falhas do mesmo IP, uma a cada 30 s, contra contas variadas",
+      "source_ip": "203.0.113.25",
+      "event_ids": [
+        "E04986",
+        "E01540",
+        "E01949",
+        "E04104",
+        "E00632"
+      ]
+    },
+    {
+      "conjunto": 5,
+      "regra": "AUTH-001",
+      "gera_alerta": true,
+      "descricao": "5 falhas do mesmo IP em exatamente 300 s (limite inclusivo da janela)",
+      "source_ip": "2001:db8:a::19",
+      "event_ids": [
+        "E04280",
+        "E04964",
+        "E01541",
+        "E01853",
+        "E00945"
+      ]
+    },
+    {
+      "conjunto": 5,
+      "regra": "AUTH-001",
+      "gera_alerta": false,
+      "descricao": "4 falhas do mesmo IP em 123 s (abaixo do limiar)",
+      "source_ip": "203.0.113.26",
+      "event_ids": [
+        "E01291",
+        "E03560",
+        "E01184",
+        "E04627"
+      ]
+    },
+    {
+      "conjunto": 5,
+      "regra": "AUTH-001",
+      "gera_alerta": false,
+      "descricao": "5 falhas do mesmo IP em 304 s (fora da janela de 300 s)",
+      "source_ip": "2001:db8:a::1a",
+      "event_ids": [
+        "E04602",
+        "E00607",
+        "E04199",
+        "E00037",
+        "E00757"
+      ]
+    },
+    {
+      "conjunto": 5,
+      "regra": "AUTH-002",
+      "gera_alerta": true,
+      "descricao": "5 falhas e um sucesso do mesmo IP e conta em 420 s",
+      "source_ip": "203.0.113.27",
+      "event_ids": [
+        "E00328",
+        "E04727",
+        "E01019",
+        "E00716",
+        "E01874",
+        "E04122"
+      ]
+    },
+    {
+      "conjunto": 5,
+      "regra": "AUTH-002",
+      "gera_alerta": true,
+      "descricao": "5 falhas e um sucesso com exatamente 600 s entre a primeira falha e o sucesso",
+      "source_ip": "2001:db8:a::1b",
+      "event_ids": [
+        "E03606",
+        "E01587",
+        "E02920",
+        "E03373",
+        "E03745",
+        "E04877"
+      ]
+    },
+    {
+      "conjunto": 5,
+      "regra": "AUTH-002",
+      "gera_alerta": false,
+      "descricao": "4 falhas e um sucesso do mesmo IP e conta (abaixo do limiar)",
+      "source_ip": "203.0.113.28",
+      "event_ids": [
+        "E03482",
+        "E00339",
+        "E04650",
+        "E01046",
+        "E01582"
+      ]
+    },
+    {
+      "conjunto": 5,
+      "regra": "AUTH-002",
+      "gera_alerta": false,
+      "descricao": "5 falhas e um sucesso, com 601 s entre a primeira falha e o sucesso",
+      "source_ip": "2001:db8:a::1c",
+      "event_ids": [
+        "E04253",
+        "E04761",
+        "E02534",
+        "E02242",
+        "E02384",
+        "E00026"
+      ]
+    },
+    {
+      "conjunto": 5,
+      "regra": "AUTH-003",
+      "gera_alerta": true,
+      "descricao": "sucesso às 23:23:33 no horário de São Paulo",
+      "source_ip": "203.0.113.29",
+      "event_ids": [
+        "E01851"
+      ]
+    },
+    {
+      "conjunto": 5,
+      "regra": "AUTH-003",
+      "gera_alerta": true,
+      "descricao": "sucesso exatamente às 18:00:00 (fim exclusivo)",
+      "source_ip": "2001:db8:a::1d",
+      "event_ids": [
+        "E03106"
+      ]
+    },
+    {
+      "conjunto": 5,
+      "regra": "AUTH-003",
+      "gera_alerta": false,
+      "descricao": "sucesso exatamente às 08:00:00 (início inclusivo)",
+      "source_ip": "203.0.113.30",
+      "event_ids": [
+        "E00047"
+      ]
+    },
+    {
+      "conjunto": 5,
+      "regra": "AUTH-003",
+      "gera_alerta": false,
+      "descricao": "sucesso às 17:59:59 (ainda dentro do horário)",
+      "source_ip": "2001:db8:a::1e",
+      "event_ids": [
+        "E00606"
+      ]
+    },
+    {
+      "conjunto": 6,
+      "regra": "AUTH-001",
+      "gera_alerta": true,
+      "descricao": "6 falhas do mesmo IP, uma a cada 44 s, contra contas variadas",
+      "source_ip": "203.0.113.31",
+      "event_ids": [
+        "E02264",
+        "E01619",
+        "E00173",
+        "E04988",
+        "E04107",
+        "E04295"
+      ]
+    },
+    {
+      "conjunto": 6,
+      "regra": "AUTH-001",
+      "gera_alerta": true,
+      "descricao": "5 falhas do mesmo IP em exatamente 300 s (limite inclusivo da janela)",
+      "source_ip": "2001:db8:a::1f",
+      "event_ids": [
+        "E01986",
+        "E04807",
+        "E01687",
+        "E00947",
+        "E02379"
+      ]
+    },
+    {
+      "conjunto": 6,
+      "regra": "AUTH-001",
+      "gera_alerta": false,
+      "descricao": "4 falhas do mesmo IP em 69 s (abaixo do limiar)",
+      "source_ip": "203.0.113.32",
+      "event_ids": [
+        "E01113",
+        "E03804",
+        "E02841",
+        "E01873"
+      ]
+    },
+    {
+      "conjunto": 6,
+      "regra": "AUTH-001",
+      "gera_alerta": false,
+      "descricao": "5 falhas do mesmo IP em 304 s (fora da janela de 300 s)",
+      "source_ip": "2001:db8:a::20",
+      "event_ids": [
+        "E02095",
+        "E04159",
+        "E04946",
+        "E03995",
+        "E01242"
+      ]
+    },
+    {
+      "conjunto": 6,
+      "regra": "AUTH-002",
+      "gera_alerta": true,
+      "descricao": "5 falhas e um sucesso do mesmo IP e conta em 420 s",
+      "source_ip": "203.0.113.33",
+      "event_ids": [
+        "E00129",
+        "E01111",
+        "E01352",
+        "E02304",
+        "E04362",
+        "E04628"
+      ]
+    },
+    {
+      "conjunto": 6,
+      "regra": "AUTH-002",
+      "gera_alerta": true,
+      "descricao": "5 falhas e um sucesso com exatamente 600 s entre a primeira falha e o sucesso",
+      "source_ip": "2001:db8:a::21",
+      "event_ids": [
+        "E00505",
+        "E04910",
+        "E04390",
+        "E04759",
+        "E00557",
+        "E01983"
+      ]
+    },
+    {
+      "conjunto": 6,
+      "regra": "AUTH-002",
+      "gera_alerta": false,
+      "descricao": "4 falhas e um sucesso do mesmo IP e conta (abaixo do limiar)",
+      "source_ip": "203.0.113.34",
+      "event_ids": [
+        "E00572",
+        "E00514",
+        "E03328",
+        "E00825",
+        "E00984"
+      ]
+    },
+    {
+      "conjunto": 6,
+      "regra": "AUTH-002",
+      "gera_alerta": false,
+      "descricao": "5 falhas e um sucesso, com 601 s entre a primeira falha e o sucesso",
+      "source_ip": "2001:db8:a::22",
+      "event_ids": [
+        "E03838",
+        "E02036",
+        "E04632",
+        "E01879",
+        "E02031",
+        "E02081"
+      ]
+    },
+    {
+      "conjunto": 6,
+      "regra": "AUTH-003",
+      "gera_alerta": true,
+      "descricao": "sucesso às 02:26:45 no horário de São Paulo",
+      "source_ip": "203.0.113.35",
+      "event_ids": [
+        "E03732"
+      ]
+    },
+    {
+      "conjunto": 6,
+      "regra": "AUTH-003",
+      "gera_alerta": true,
+      "descricao": "sucesso exatamente às 18:00:00 (fim exclusivo)",
+      "source_ip": "2001:db8:a::23",
+      "event_ids": [
+        "E03848"
+      ]
+    },
+    {
+      "conjunto": 6,
+      "regra": "AUTH-003",
+      "gera_alerta": false,
+      "descricao": "sucesso exatamente às 08:00:00 (início inclusivo)",
+      "source_ip": "203.0.113.36",
+      "event_ids": [
+        "E04890"
+      ]
+    },
+    {
+      "conjunto": 6,
+      "regra": "AUTH-003",
+      "gera_alerta": false,
+      "descricao": "sucesso às 17:59:59 (ainda dentro do horário)",
+      "source_ip": "2001:db8:a::24",
+      "event_ids": [
+        "E04243"
+      ]
+    },
+    {
+      "conjunto": 7,
+      "regra": "AUTH-001",
+      "gera_alerta": true,
+      "descricao": "7 falhas do mesmo IP, uma a cada 34 s, contra contas variadas",
+      "source_ip": "203.0.113.37",
+      "event_ids": [
+        "E01904",
+        "E00972",
+        "E02244",
+        "E04673",
+        "E03990",
+        "E02919",
+        "E00956"
+      ]
+    },
+    {
+      "conjunto": 7,
+      "regra": "AUTH-001",
+      "gera_alerta": true,
+      "descricao": "5 falhas do mesmo IP em exatamente 300 s (limite inclusivo da janela)",
+      "source_ip": "2001:db8:a::25",
+      "event_ids": [
+        "E03507",
+        "E00782",
+        "E00074",
+        "E01484",
+        "E01039"
+      ]
+    },
+    {
+      "conjunto": 7,
+      "regra": "AUTH-001",
+      "gera_alerta": false,
+      "descricao": "4 falhas do mesmo IP em 78 s (abaixo do limiar)",
+      "source_ip": "203.0.113.38",
+      "event_ids": [
+        "E02682",
+        "E03012",
+        "E04688",
+        "E02408"
+      ]
+    },
+    {
+      "conjunto": 7,
+      "regra": "AUTH-001",
+      "gera_alerta": false,
+      "descricao": "5 falhas do mesmo IP em 304 s (fora da janela de 300 s)",
+      "source_ip": "2001:db8:a::26",
+      "event_ids": [
+        "E03899",
+        "E02807",
+        "E03684",
+        "E04320",
+        "E01442"
+      ]
+    },
+    {
+      "conjunto": 7,
+      "regra": "AUTH-002",
+      "gera_alerta": true,
+      "descricao": "5 falhas e um sucesso do mesmo IP e conta em 420 s",
+      "source_ip": "203.0.113.39",
+      "event_ids": [
+        "E02064",
+        "E04136",
+        "E01818",
+        "E04862",
+        "E01196",
+        "E04099"
+      ]
+    },
+    {
+      "conjunto": 7,
+      "regra": "AUTH-002",
+      "gera_alerta": true,
+      "descricao": "5 falhas e um sucesso com exatamente 600 s entre a primeira falha e o sucesso",
+      "source_ip": "2001:db8:a::27",
+      "event_ids": [
+        "E02099",
+        "E00064",
+        "E00990",
+        "E03993",
+        "E00063",
+        "E00377"
+      ]
+    },
+    {
+      "conjunto": 7,
+      "regra": "AUTH-002",
+      "gera_alerta": false,
+      "descricao": "4 falhas e um sucesso do mesmo IP e conta (abaixo do limiar)",
+      "source_ip": "203.0.113.40",
+      "event_ids": [
+        "E02785",
+        "E03265",
+        "E00579",
+        "E02888",
+        "E02798"
+      ]
+    },
+    {
+      "conjunto": 7,
+      "regra": "AUTH-002",
+      "gera_alerta": false,
+      "descricao": "5 falhas e um sucesso, com 601 s entre a primeira falha e o sucesso",
+      "source_ip": "2001:db8:a::28",
+      "event_ids": [
+        "E02202",
+        "E01013",
+        "E04129",
+        "E02644",
+        "E01684",
+        "E01840"
+      ]
+    },
+    {
+      "conjunto": 7,
+      "regra": "AUTH-003",
+      "gera_alerta": true,
+      "descricao": "sucesso às 06:18:56 no horário de São Paulo",
+      "source_ip": "203.0.113.41",
+      "event_ids": [
+        "E04477"
+      ]
+    },
+    {
+      "conjunto": 7,
+      "regra": "AUTH-003",
+      "gera_alerta": true,
+      "descricao": "sucesso exatamente às 18:00:00 (fim exclusivo)",
+      "source_ip": "2001:db8:a::29",
+      "event_ids": [
+        "E04475"
+      ]
+    },
+    {
+      "conjunto": 7,
+      "regra": "AUTH-003",
+      "gera_alerta": false,
+      "descricao": "sucesso exatamente às 08:00:00 (início inclusivo)",
+      "source_ip": "203.0.113.42",
+      "event_ids": [
+        "E02397"
+      ]
+    },
+    {
+      "conjunto": 7,
+      "regra": "AUTH-003",
+      "gera_alerta": false,
+      "descricao": "sucesso às 17:59:59 (ainda dentro do horário)",
+      "source_ip": "2001:db8:a::2a",
+      "event_ids": [
+        "E04293"
+      ]
+    },
+    {
+      "conjunto": 8,
+      "regra": "AUTH-001",
+      "gera_alerta": true,
+      "descricao": "7 falhas do mesmo IP, uma a cada 26 s, contra contas variadas",
+      "source_ip": "203.0.113.43",
+      "event_ids": [
+        "E01034",
+        "E00183",
+        "E02255",
+        "E04832",
+        "E04053",
+        "E00731",
+        "E00626"
+      ]
+    },
+    {
+      "conjunto": 8,
+      "regra": "AUTH-001",
+      "gera_alerta": true,
+      "descricao": "5 falhas do mesmo IP em exatamente 300 s (limite inclusivo da janela)",
+      "source_ip": "2001:db8:a::2b",
+      "event_ids": [
+        "E00767",
+        "E04050",
+        "E04028",
+        "E01774",
+        "E00413"
+      ]
+    },
+    {
+      "conjunto": 8,
+      "regra": "AUTH-001",
+      "gera_alerta": false,
+      "descricao": "4 falhas do mesmo IP em 63 s (abaixo do limiar)",
+      "source_ip": "203.0.113.44",
+      "event_ids": [
+        "E02957",
+        "E01941",
+        "E01539",
+        "E03142"
+      ]
+    },
+    {
+      "conjunto": 8,
+      "regra": "AUTH-001",
+      "gera_alerta": false,
+      "descricao": "5 falhas do mesmo IP em 304 s (fora da janela de 300 s)",
+      "source_ip": "2001:db8:a::2c",
+      "event_ids": [
+        "E01870",
+        "E00340",
+        "E02597",
+        "E02346",
+        "E04417"
+      ]
+    },
+    {
+      "conjunto": 8,
+      "regra": "AUTH-002",
+      "gera_alerta": true,
+      "descricao": "6 falhas e um sucesso do mesmo IP e conta em 510 s",
+      "source_ip": "203.0.113.45",
+      "event_ids": [
+        "E03678",
+        "E03286",
+        "E02483",
+        "E00617",
+        "E04074",
+        "E01506",
+        "E00444"
+      ]
+    },
+    {
+      "conjunto": 8,
+      "regra": "AUTH-002",
+      "gera_alerta": true,
+      "descricao": "5 falhas e um sucesso com exatamente 600 s entre a primeira falha e o sucesso",
+      "source_ip": "2001:db8:a::2d",
+      "event_ids": [
+        "E02286",
+        "E01894",
+        "E02067",
+        "E04559",
+        "E04944",
+        "E01543"
+      ]
+    },
+    {
+      "conjunto": 8,
+      "regra": "AUTH-002",
+      "gera_alerta": false,
+      "descricao": "4 falhas e um sucesso do mesmo IP e conta (abaixo do limiar)",
+      "source_ip": "203.0.113.46",
+      "event_ids": [
+        "E04882",
+        "E04404",
+        "E01476",
+        "E01313",
+        "E01993"
+      ]
+    },
+    {
+      "conjunto": 8,
+      "regra": "AUTH-002",
+      "gera_alerta": false,
+      "descricao": "5 falhas e um sucesso, com 601 s entre a primeira falha e o sucesso",
+      "source_ip": "2001:db8:a::2e",
+      "event_ids": [
+        "E03160",
+        "E00246",
+        "E00277",
+        "E04584",
+        "E00987",
+        "E01248"
+      ]
+    },
+    {
+      "conjunto": 8,
+      "regra": "AUTH-003",
+      "gera_alerta": true,
+      "descricao": "sucesso às 22:44:09 no horário de São Paulo",
+      "source_ip": "203.0.113.47",
+      "event_ids": [
+        "E03532"
+      ]
+    },
+    {
+      "conjunto": 8,
+      "regra": "AUTH-003",
+      "gera_alerta": true,
+      "descricao": "sucesso exatamente às 18:00:00 (fim exclusivo)",
+      "source_ip": "2001:db8:a::2f",
+      "event_ids": [
+        "E02853"
+      ]
+    },
+    {
+      "conjunto": 8,
+      "regra": "AUTH-003",
+      "gera_alerta": false,
+      "descricao": "sucesso exatamente às 08:00:00 (início inclusivo)",
+      "source_ip": "203.0.113.48",
+      "event_ids": [
+        "E03659"
+      ]
+    },
+    {
+      "conjunto": 8,
+      "regra": "AUTH-003",
+      "gera_alerta": false,
+      "descricao": "sucesso às 17:59:59 (ainda dentro do horário)",
+      "source_ip": "2001:db8:a::30",
+      "event_ids": [
+        "E03664"
+      ]
+    },
+    {
+      "conjunto": 9,
+      "regra": "AUTH-001",
+      "gera_alerta": true,
+      "descricao": "8 falhas do mesmo IP, uma a cada 27 s, contra contas variadas",
+      "source_ip": "203.0.113.49",
+      "event_ids": [
+        "E02247",
+        "E03525",
+        "E03945",
+        "E00652",
+        "E01343",
+        "E04241",
+        "E04879",
+        "E03831"
+      ]
+    },
+    {
+      "conjunto": 9,
+      "regra": "AUTH-001",
+      "gera_alerta": true,
+      "descricao": "5 falhas do mesmo IP em exatamente 300 s (limite inclusivo da janela)",
+      "source_ip": "2001:db8:a::31",
+      "event_ids": [
+        "E00319",
+        "E02571",
+        "E00925",
+        "E03513",
+        "E03406"
+      ]
+    },
+    {
+      "conjunto": 9,
+      "regra": "AUTH-001",
+      "gera_alerta": false,
+      "descricao": "4 falhas do mesmo IP em 174 s (abaixo do limiar)",
+      "source_ip": "203.0.113.50",
+      "event_ids": [
+        "E00656",
+        "E01731",
+        "E02411",
+        "E00533"
+      ]
+    },
+    {
+      "conjunto": 9,
+      "regra": "AUTH-001",
+      "gera_alerta": false,
+      "descricao": "5 falhas do mesmo IP em 304 s (fora da janela de 300 s)",
+      "source_ip": "2001:db8:a::32",
+      "event_ids": [
+        "E03569",
+        "E01595",
+        "E01641",
+        "E00232",
+        "E01814"
+      ]
+    },
+    {
+      "conjunto": 9,
+      "regra": "AUTH-002",
+      "gera_alerta": true,
+      "descricao": "5 falhas e um sucesso do mesmo IP e conta em 420 s",
+      "source_ip": "203.0.113.51",
+      "event_ids": [
+        "E04298",
+        "E03646",
+        "E01610",
+        "E03552",
+        "E00612",
+        "E03852"
+      ]
+    },
+    {
+      "conjunto": 9,
+      "regra": "AUTH-002",
+      "gera_alerta": true,
+      "descricao": "5 falhas e um sucesso com exatamente 600 s entre a primeira falha e o sucesso",
+      "source_ip": "2001:db8:a::33",
+      "event_ids": [
+        "E00466",
+        "E01228",
+        "E00934",
+        "E00358",
+        "E00973",
+        "E02272"
+      ]
+    },
+    {
+      "conjunto": 9,
+      "regra": "AUTH-002",
+      "gera_alerta": false,
+      "descricao": "4 falhas e um sucesso do mesmo IP e conta (abaixo do limiar)",
+      "source_ip": "203.0.113.52",
+      "event_ids": [
+        "E01838",
+        "E03141",
+        "E04245",
+        "E03037",
+        "E01309"
+      ]
+    },
+    {
+      "conjunto": 9,
+      "regra": "AUTH-002",
+      "gera_alerta": false,
+      "descricao": "5 falhas e um sucesso, com 601 s entre a primeira falha e o sucesso",
+      "source_ip": "2001:db8:a::34",
+      "event_ids": [
+        "E00208",
+        "E04411",
+        "E00021",
+        "E00538",
+        "E00519",
+        "E04237"
+      ]
+    },
+    {
+      "conjunto": 9,
+      "regra": "AUTH-003",
+      "gera_alerta": true,
+      "descricao": "sucesso às 00:34:15 no horário de São Paulo",
+      "source_ip": "203.0.113.53",
+      "event_ids": [
+        "E04969"
+      ]
+    },
+    {
+      "conjunto": 9,
+      "regra": "AUTH-003",
+      "gera_alerta": true,
+      "descricao": "sucesso exatamente às 18:00:00 (fim exclusivo)",
+      "source_ip": "2001:db8:a::35",
+      "event_ids": [
+        "E00980"
+      ]
+    },
+    {
+      "conjunto": 9,
+      "regra": "AUTH-003",
+      "gera_alerta": false,
+      "descricao": "sucesso exatamente às 08:00:00 (início inclusivo)",
+      "source_ip": "203.0.113.54",
+      "event_ids": [
+        "E00490"
+      ]
+    },
+    {
+      "conjunto": 9,
+      "regra": "AUTH-003",
+      "gera_alerta": false,
+      "descricao": "sucesso às 17:59:59 (ainda dentro do horário)",
+      "source_ip": "2001:db8:a::36",
+      "event_ids": [
+        "E00464"
+      ]
+    },
+    {
+      "conjunto": 10,
+      "regra": "AUTH-001",
+      "gera_alerta": true,
+      "descricao": "6 falhas do mesmo IP, uma a cada 33 s, contra contas variadas",
+      "source_ip": "203.0.113.55",
+      "event_ids": [
+        "E04429",
+        "E04723",
+        "E03084",
+        "E01115",
+        "E00883",
+        "E02402"
+      ]
+    },
+    {
+      "conjunto": 10,
+      "regra": "AUTH-001",
+      "gera_alerta": true,
+      "descricao": "5 falhas do mesmo IP em exatamente 300 s (limite inclusivo da janela)",
+      "source_ip": "2001:db8:a::37",
+      "event_ids": [
+        "E03590",
+        "E02986",
+        "E03133",
+        "E03811",
+        "E03273"
+      ]
+    },
+    {
+      "conjunto": 10,
+      "regra": "AUTH-001",
+      "gera_alerta": false,
+      "descricao": "4 falhas do mesmo IP em 114 s (abaixo do limiar)",
+      "source_ip": "203.0.113.56",
+      "event_ids": [
+        "E02146",
+        "E04917",
+        "E01414",
+        "E03227"
+      ]
+    },
+    {
+      "conjunto": 10,
+      "regra": "AUTH-001",
+      "gera_alerta": false,
+      "descricao": "5 falhas do mesmo IP em 304 s (fora da janela de 300 s)",
+      "source_ip": "2001:db8:a::38",
+      "event_ids": [
+        "E00311",
+        "E04849",
+        "E00602",
+        "E04227",
+        "E03828"
+      ]
+    },
+    {
+      "conjunto": 10,
+      "regra": "AUTH-002",
+      "gera_alerta": true,
+      "descricao": "6 falhas e um sucesso do mesmo IP e conta em 510 s",
+      "source_ip": "203.0.113.57",
+      "event_ids": [
+        "E03156",
+        "E02525",
+        "E02177",
+        "E02193",
+        "E01346",
+        "E01060",
+        "E01703"
+      ]
+    },
+    {
+      "conjunto": 10,
+      "regra": "AUTH-002",
+      "gera_alerta": true,
+      "descricao": "5 falhas e um sucesso com exatamente 600 s entre a primeira falha e o sucesso",
+      "source_ip": "2001:db8:a::39",
+      "event_ids": [
+        "E04935",
+        "E02117",
+        "E01789",
+        "E04516",
+        "E00235",
+        "E03100"
+      ]
+    },
+    {
+      "conjunto": 10,
+      "regra": "AUTH-002",
+      "gera_alerta": false,
+      "descricao": "4 falhas e um sucesso do mesmo IP e conta (abaixo do limiar)",
+      "source_ip": "203.0.113.58",
+      "event_ids": [
+        "E03398",
+        "E01243",
+        "E03253",
+        "E01298",
+        "E03679"
+      ]
+    },
+    {
+      "conjunto": 10,
+      "regra": "AUTH-002",
+      "gera_alerta": false,
+      "descricao": "5 falhas e um sucesso, com 601 s entre a primeira falha e o sucesso",
+      "source_ip": "2001:db8:a::3a",
+      "event_ids": [
+        "E03445",
+        "E02273",
+        "E04893",
+        "E04073",
+        "E00914",
+        "E00399"
+      ]
+    },
+    {
+      "conjunto": 10,
+      "regra": "AUTH-003",
+      "gera_alerta": true,
+      "descricao": "sucesso às 20:14:46 no horário de São Paulo",
+      "source_ip": "203.0.113.59",
+      "event_ids": [
+        "E04247"
+      ]
+    },
+    {
+      "conjunto": 10,
+      "regra": "AUTH-003",
+      "gera_alerta": true,
+      "descricao": "sucesso exatamente às 18:00:00 (fim exclusivo)",
+      "source_ip": "2001:db8:a::3b",
+      "event_ids": [
+        "E04223"
+      ]
+    },
+    {
+      "conjunto": 10,
+      "regra": "AUTH-003",
+      "gera_alerta": false,
+      "descricao": "sucesso exatamente às 08:00:00 (início inclusivo)",
+      "source_ip": "203.0.113.60",
+      "event_ids": [
+        "E01505"
+      ]
+    },
+    {
+      "conjunto": 10,
+      "regra": "AUTH-003",
+      "gera_alerta": false,
+      "descricao": "sucesso às 17:59:59 (ainda dentro do horário)",
+      "source_ip": "2001:db8:a::3c",
+      "event_ids": [
+        "E00726"
+      ]
+    }
+  ]
+}

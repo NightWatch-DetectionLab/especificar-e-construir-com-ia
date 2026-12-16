@@ -1,0 +1,2 @@
+# As amostras sintéticas são comparadas byte a byte com o gerador: mantê-las com LF.
+benchmark/amostras/*.json text eol=lf
