@@ -236,6 +236,25 @@ Tabelas (achado 02.1: o padrão do laboratório escondia a coluna Conta entre 48
 9. **Logo:** só os SVG oficiais do manual v1.0.
 10. **Observatório em grafo:** extensão experimental, depois do fluxo principal.
 
+**Aprovadas em 16/12 (validação do App Shell, 01b):**
+11. **Paleta do tema escuro "C" (camadas).** A sidebar (`--nav-bg` `#131B40`, igual nos dois temas) é a superfície mais escura e o conteúdo fica relativamente mais claro nos dois temas. A baseline v0.1 tinha `--bg` = `--nav-bg` no escuro (decisão D03 da baseline), e a separação dependia só da borda e da sombra. Override semântico em [`frontend/src/styles/overrides.css`](../../frontend/src/styles/overrides.css), importado depois da baseline, da ponte shadcn e de `tokens.css`; os arquivos da baseline e da ponte permanecem intactos. A ponte repete as cores em oklch com outros nomes, então cada token é espelhado nos dois conjuntos. O tema claro não muda. Todas as cores vêm do repertório oficial:
+
+    | Token (escuro) | Baseline v0.1 | Alternativa C | Origem |
+    | --- | --- | --- | --- |
+    | `--bg` / `--background` | `#131B40` | `#1B234C` | `--surface` da baseline |
+    | `--sunken` | `#0C1331` | `#131B40` | `--bg` da baseline |
+    | `--surface` / `--card` | `#1B234C` | `#232B5B` | `--raised` da baseline |
+    | `--raised` / `--popover` | `#232B5B` | `#303967` | `--border` da baseline |
+    | `--inset` / `--secondary` / `--muted` | `#11183A` | `#11183A` | inalterado |
+    | `--border` | `#303967` | `#42477D` | `--nav-edge` da baseline |
+    | `--border-strong` / `--input` | `#6D6FA2` | `#8B95AF` | `dusk-500`, para manter 3:1 sobre as superfícies mais claras |
+    | `--band` (topo) | `#1A2350` | `#232B5B` | `--raised` da baseline |
+
+    Contraste medido (WCAG): texto 13,72 sobre o fundo, 12,18 sobre o card e 10,01 sobre a superfície elevada; `--text-3` 6,71, 5,95 e 4,90; foco 7,26, 6,44 e 5,30; `--border-strong` 5,04, 4,47 e 3,68 (mínimo 3:1). A separação entre camadas é de 1,11 (sidebar e fundo), 1,13 (fundo e card) e 1,22 (card e elevada); a legibilidade das camadas depende também das bordas (`--border`, 1,75 sobre o fundo).
+12. **Cabeçalho da sidebar.** Token novo `--nav-header-bg` (e `--nav-header-edge`), definido em `overrides.css`. No claro vale `--nav-raised`, como antes. No escuro vale `--nav-bg`, com divisória `--nav-divider`, porque `--nav-raised` (`#1A224B`) se fundia ao conteúdo (`#1B234C`). Nenhum outro token ou estado de navegação mudou.
+13. **ThemeToggle na sidebar.** A opção selecionada ganha ícone de verificação (`--nav-marker`) e peso 600, além do fundo `--nav-active-bg`, que tem só 1,54:1 sobre a sidebar (WCAG 1.4.11).
+14. **Assinatura da marca no App Shell.** A assinatura horizontal **principal** (4 estrelas) é a variante prioritária sempre que o espaço e a legibilidade permitirem (a partir de 48 px de desenho, conforme o manual v1.0). O App Shell usa a **compacta** (24 a 48 px), no tamanho de 26 px de desenho (elemento 138,2 × 34,67 px, proporção 7812,4 : 1960), por uma limitação de renderização e de área de proteção: o cabeçalho tem 56 px, e a proteção (x = 12,4 px) e o botão de recolher de 32 px limitam o desenho a 28,7 px. Nesse tamanho, as três estrelas secundárias da principal medem 1,2 a 1,7 px de diâmetro e se perdem em telas de densidade comum (verificado em comparação de 1×, 2× e vetorial). Sidebar recolhida: símbolo essencial de 24 px. Os SVG oficiais não são alterados. A principal fica reservada para superfícies amplas (por exemplo, uma tela de abertura, fora do escopo da 01b).
+
 **A confirmar:**
 - **A · Confirmação em bloco das seções 3 a 6:** espaçamento, raios, bordas, elevação, alturas de controle, ícones Lucide e mapa de ícones, estados interativos e durações de motion. São valores de implementação, não de identidade. Ficam centralizados em tokens e utilitários, por isso ajustes posteriores custam pouco. A proposta é aprová-los como pacote; a implementação já começa com eles.
 - **B · Entrega dos arquivos da marca ao Claude Code** antes da fatia 2: assinatura horizontal compacta e símbolo essencial (versões escuras) do `NightWatch-marca-oficial.zip`, e a estrela avulsa (`03-estrelas`, `currentColor`) do `NightWatch-universo-visual.zip`. Nenhum deles está no Project.

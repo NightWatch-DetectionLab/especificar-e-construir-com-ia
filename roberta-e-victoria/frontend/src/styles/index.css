@@ -4,6 +4,7 @@
 @import './tokens/nightwatch-shadcn-v0.1.css'; /* ponte shadcn, intocada; vem depois */
 @import './tokens.css';
 @import './typography.css';
+@import './overrides.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -77,5 +78,25 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Barra indeterminada do RunHeader (a API não informa progresso). */
+.run-indeterminate::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 35%;
+  background: var(--primary);
+  animation: nw-indeterminate 1.4s var(--ease-out-std) infinite;
+}
+
+@keyframes nw-indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
   }
 }

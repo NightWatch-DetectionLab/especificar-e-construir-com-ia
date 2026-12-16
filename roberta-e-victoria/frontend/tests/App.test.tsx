@@ -1,8 +1,17 @@
 import { fireEvent, render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { App } from '@/app/App'
 
+// A página de verificação do design system fica em `#verificacao` (só em DEV);
+// a rota padrão agora é o App Shell.
 describe('Fundação do frontend', () => {
+  beforeEach(() => {
+    window.location.hash = '#verificacao'
+  })
+  afterEach(() => {
+    window.location.hash = ''
+  })
+
   it('exibe o nome do laboratório e a confirmação de configuração', () => {
     render(<App />)
 

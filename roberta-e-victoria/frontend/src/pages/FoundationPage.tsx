@@ -1,5 +1,13 @@
 import { Gauge, Play, Square, SunMoon, Upload } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { ApiStatus } from '@/components/shared/api-status'
+import { BrandMark } from '@/components/shared/brand-mark'
+import {
+  RunHeader,
+  type RunState,
+  type RunSummary,
+} from '@/components/shared/run-header'
+import { ThemeToggle } from '@/components/shared/theme-toggle'
 import { Button } from '@/components/ui/button'
 import { EventStatusBadge } from '@/components/ui/event-status-badge'
 import { RuleBadge } from '@/components/ui/rule-badge'
@@ -33,6 +41,21 @@ const VALIDATION_DETAILS: ErrorDetail[] = [
   { index: null, event_id: null, field: null, message: 'Corpo inválido.' },
 ]
 
+const SHELL_STATES: RunState[] = [
+  'idle',
+  'ready',
+  'running',
+  'done',
+  'error',
+  'cancelled',
+]
+const SHELL_RUN: RunSummary = {
+  number: 3,
+  sourceLabel: 'Amostra 01',
+  eventCount: 12,
+  finishedAtLabel: '10:00 UTC',
+}
+
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="rounded-lg border border-border bg-card p-4">
@@ -43,7 +66,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 export function FoundationPage() {
-  const { preference, toggleTheme } = useTheme()
+  const { theme, preference, setTheme, toggleTheme } = useTheme()
 
   return (
     <main
@@ -200,6 +223,48 @@ export function FoundationPage() {
             title="Análise cancelada"
             description="Nenhum resultado foi produzido para esta execução."
           />
+        </section>
+
+        <section className="flex flex-col gap-3.5 rounded-lg border border-border bg-card p-4">
+          <h2 className="type-section-title text-fg">
+            App Shell · componentes (dados demonstrativos)
+          </h2>
+          <div className="flex flex-wrap items-center gap-3.5">
+            <ThemeToggle theme={theme} onThemeChange={setTheme} />
+            <ApiStatus status="checking" onRetry={() => undefined} />
+            <ApiStatus
+              status="online"
+              version="0.1.0"
+              onRetry={() => undefined}
+            />
+            <ApiStatus status="offline" onRetry={() => undefined} />
+          </div>
+          <div className="flex flex-wrap items-center gap-3.5">
+            <span className="inline-flex items-center rounded-md bg-nav-bg p-3">
+              <BrandMark />
+            </span>
+            <span className="inline-flex items-center rounded-md bg-nav-bg p-3">
+              <BrandMark variant="symbol" />
+            </span>
+          </div>
+          {SHELL_STATES.map((runState) => (
+            <RunHeader
+              key={runState}
+              headingLevel={2}
+              viewTitle={`RunHeader · ${runState}`}
+              runState={runState}
+              run={
+                runState === 'idle' || runState === 'ready'
+                  ? undefined
+                  : SHELL_RUN
+              }
+              draftChanged={runState === 'done'}
+              canRun={runState !== 'idle'}
+              onRun={() => undefined}
+              onCancel={() => undefined}
+              className="static rounded-lg border"
+            />
+          ))}
         </section>
       </div>
     </main>

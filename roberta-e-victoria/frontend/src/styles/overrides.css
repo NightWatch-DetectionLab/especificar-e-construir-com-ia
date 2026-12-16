@@ -1,0 +1,47 @@
+/*
+  Overrides semânticos do NightWatch · tema escuro "C" (decisão de 16/12/2026,
+  DS Essencial v0.2 · seção 9). Não altera a baseline v0.1 nem a ponte shadcn:
+  só sobrescreve valores depois delas. Todas as cores já existem no repertório
+  oficial (a coluna da direita indica a origem na baseline).
+
+  Direção: a sidebar (--nav-bg #131B40, igual nos dois temas) é a superfície
+  mais escura e o conteúdo fica relativamente mais claro nos dois temas.
+  Tema claro: sem alterações.
+
+  A ponte shadcn repete as cores em oklch com outros nomes, então cada token
+  semântico é espelhado aqui no nome da ponte.
+*/
+
+.dark {
+  --bg: #1b234c; /* surface da baseline */
+  --sunken: #131b40; /* bg da baseline */
+  --surface: #232b5b; /* raised da baseline */
+  --raised: #303967; /* border da baseline */
+  --inset: #11183a; /* inset da baseline (inalterado) */
+  --border: #42477d; /* nav-edge da baseline */
+  --border-strong: #8b95af; /* dusk-500 */
+  --band: linear-gradient(180deg, #232b5b 0%, rgba(35, 43, 91, 0) 100%);
+
+  --background: var(--bg);
+  --card: var(--surface);
+  --popover: var(--raised);
+  --secondary: var(--inset);
+  --muted: var(--inset);
+  --input: var(--border-strong);
+}
+
+/*
+  Cabeçalho da sidebar (logo). Token novo, só para esse bloco: no claro mantém
+  o --nav-raised de sempre; no escuro usa o fundo da sidebar com divisória, para
+  não se fundir ao conteúdo (--bg #1B234C ≈ --nav-raised #1A224B). Não altera
+  nenhum outro estado de navegação.
+*/
+:root {
+  --nav-header-bg: var(--nav-raised);
+  --nav-header-edge: transparent;
+}
+
+.dark {
+  --nav-header-bg: var(--nav-bg);
+  --nav-header-edge: var(--nav-divider);
+}
