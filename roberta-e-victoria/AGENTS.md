@@ -6,17 +6,38 @@ Estas instruções se aplicam a `roberta-e-victoria/` e seus subdiretórios. Tra
 
 - Escopo do MVP e sequência de trabalho em [PRD](docs/prd.md) e [plano do frontend](docs/frontend-plan.md). Consulte os status das decisões em [ADRs do frontend](docs/decisoes-frontend.md) e a organização das camadas em [arquitetura](docs/architecture.md).
 - Para integração, consulte a [API](docs/api.md), os [schemas do backend](backend/models/schemas.py), os [tipos TypeScript](frontend/src/types/), os [exemplos versionados](examples/) e os [testes do frontend](frontend/tests/). A implementação da API e seus testes definem o contrato em caso de divergência com material histórico ou demonstrativo.
+- Para o Design System da interface, use o [DS Essencial v0.2](docs/design-system/ds-essencial-v0.2.md). O handoff da primeira fatia está em [docs/handoffs/claude-code-fatia-01.md](docs/handoffs/claude-code-fatia-01.md). Em caso de dúvida, prevalecem o contrato da API e o código existente, depois as decisões aprovadas, depois o handoff.
 - Para marca, use o manual v1.0 e o pacote `marca-oficial` da NightWatch Knowledge Base v2. Para cor, use `NIGHTWATCH_COLOR_FOUNDATIONS.md` e os tokens v0.1 como baseline cromática. Consulte o índice do NightWatch Claude Context para localizar a seleção usada no Claude Projects. Propostas pendentes, demonstrações e mockups exigem validação antes de virar especificação.
 
 ## Responsabilidades e integração
 
+O Claude Code é o principal responsável pela implementação do frontend, visual e funcional. O Codex fica reservado para revisões técnicas pontuais.
+
 | Agente | Responsabilidade principal |
 | --- | --- |
-| Codex | Engenharia funcional, integração HTTP, gerenciamento de estado, lógica de domínio no frontend, importação e validação, testes e integração. |
-| Claude Code | Design System, App Shell, componentes visuais, temas, responsividade, acessibilidade, Motion Design e interfaces de análise e investigação. |
+| Claude Code (agente principal) | Coordena as tarefas, integra os resultados e implementa o frontend: Design System, App Shell, componentes, temas, responsividade, acessibilidade, Motion Design, funcionalidades, importação, integração HTTP, estado, resultados, evidências e testes. |
+| Codex | Revisões técnicas pontuais, quando solicitadas. |
 
-- A interface consome os tipos, estados e ações da camada funcional. O Codex define e testa essas fronteiras. O Claude Code valida como elas sustentam a apresentação, a interação e o feedback. Para alterações que cruzem a fronteira, registre os arquivos, estados e contratos afetados e alinhe a mudança antes de editar a área compartilhada.
-- Ambos seguem a arquitetura e os contratos, preservam alterações locais e submetem o trabalho à revisão humana. Na entrega, indiquem os arquivos afetados, as verificações realizadas e as decisões pendentes.
+### Subagentes especializados
+
+Definidos em [`.claude/agents/`](.claude/agents/). Cada um consulta somente a documentação necessária à sua tarefa.
+
+| Subagente | Responsabilidade | Modelo |
+| --- | --- | --- |
+| `design-system` | Tokens, temas, tipografia, componentes, responsividade, Motion Design e identidade visual. | Sonnet |
+| `engenharia-frontend` | Funcionalidades, importação de arquivos, regras de detecção no frontend, integração HTTP, estado, resultados e evidências. | Sonnet |
+| `qualidade` | Revisão de código, testes, acessibilidade, regressões e critérios de aceite. | Haiku (verificações simples) ou Sonnet |
+| `integracao` | Dependências entre funcionalidades, consistência dos contratos, integração de componentes e compatibilidade entre entregas. | Sonnet |
+
+### Política de colaboração
+
+- O agente principal coordena as tarefas e integra os resultados.
+- No máximo dois subagentes ativos simultaneamente.
+- Agentes diferentes não editam os mesmos arquivos ao mesmo tempo. Use isolamento por worktree quando houver risco de conflito entre implementações paralelas.
+- Preserve a arquitetura feature-based e use o modelo mais econômico que resolva a tarefa.
+- Não invente funcionalidades ausentes no contrato da API. Alterações que cruzem a fronteira entre interface e camada funcional registram os arquivos, estados e contratos afetados antes da edição.
+- Interface, documentação, branches e commits em português, com identificadores de código em inglês.
+- Preserve alterações locais. A revisão humana precede cada commit. Na entrega, indique os arquivos afetados, as verificações realizadas e as decisões pendentes.
 
 ## Convenções
 
@@ -29,5 +50,5 @@ Estas instruções se aplicam a `roberta-e-victoria/` e seus subdiretórios. Tra
 
 ## Escopo da preparação multiagente
 
-- Crie os arquivos de instruções e apresente o inventário e a estrutura visual para revisão. Aguarde aprovação humana antes de copiar ou aplicar assets.
-- Preserve `backend/`, a infraestrutura funcional do frontend e os tokens existentes. A preparação exclui implementação de componentes visuais, instalação de dependências, criação de branches, commits e push.
+- A preparação cobre a organização da documentação e as definições de agentes. Não inclui implementação de componentes visuais, alterações em `backend/`, instalação de dependências, commits nem push.
+- Preserve `backend/`, a infraestrutura funcional do frontend e os tokens existentes. A Fatia 01a só começa após aprovação humana.
