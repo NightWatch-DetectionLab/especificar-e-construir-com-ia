@@ -1,0 +1,31 @@
+/*
+  Fontes locais (variáveis, latin), sem CDN. Origem: @fontsource-variable 5.3.1,
+  arquivos e licenças OFL sem modificação (ver o LICENSE em cada pasta de src/assets/fonts).
+  A faixa de peso é a do arquivo; a interface usa só 400, 500 e 600.
+*/
+@font-face {
+  font-family: 'NW Space Grotesk';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url('../assets/fonts/space-grotesk/space-grotesk-latin-wght-normal.woff2')
+    format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'NW IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 700;
+  src: url('../assets/fonts/ibm-plex-sans/ibm-plex-sans-latin-wght-normal.woff2')
+    format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'NW JetBrains Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url('../assets/fonts/jetbrains-mono/jetbrains-mono-latin-wght-normal.woff2')
+    format('woff2-variations');
+}

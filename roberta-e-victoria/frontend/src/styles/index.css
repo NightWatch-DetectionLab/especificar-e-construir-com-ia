@@ -1,41 +1,81 @@
 @import 'tailwindcss';
+@import './fonts.css';
+@import './tokens/nightwatch-colors-v0.1.css'; /* baseline v0.1, intocada */
+@import './tokens/nightwatch-shadcn-v0.1.css'; /* ponte shadcn, intocada; vem depois */
+@import './tokens.css';
+@import './typography.css';
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-border: var(--border);
-  --color-ring: var(--ring);
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
-    color-scheme: light dark;
-    --background: light-dark(#fafafa, #171717);
-    --foreground: light-dark(#171717, #fafafa);
-    --muted-foreground: light-dark(#525252, #d4d4d4);
-    --primary: light-dark(#262626, #e5e5e5);
-    --primary-foreground: light-dark(#fafafa, #171717);
-    --accent: light-dark(#eeeeee, #303030);
-    --accent-foreground: var(--foreground);
-    --border: light-dark(#737373, #a3a3a3);
-    --ring: light-dark(#404040, #d4d4d4);
-  }
-
-  [data-theme='light'] {
     color-scheme: light;
   }
 
-  [data-theme='dark'] {
+  .dark {
     color-scheme: dark;
   }
 
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+
   body {
-    background: var(--background);
-    color: var(--foreground);
+    @apply type-body bg-background text-foreground;
+  }
+
+  /* Mono sem ligaduras em todo uso. */
+  .font-mono,
+  code,
+  kbd,
+  pre,
+  samp {
+    font-variant-ligatures: none;
+    font-feature-settings:
+      'liga' 0,
+      'calt' 0;
+  }
+
+  /* Foco: outline (funciona em alto contraste) com offset 2 px que garante >= 3:1. */
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+}
+
+/*
+  Transição de tema (--dur-theme, linear). A classe é aplicada por src/lib/theme.ts
+  só durante a troca manual e nunca com movimento reduzido. Superfícies marcadas
+  com data-theme-static (ex.: sidebar) não mudam de cor.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-transition,
+  html.theme-transition *:not([data-theme-static], [data-theme-static] *) {
+    transition-property: background-color, color, border-color, fill, stroke;
+    transition-duration: var(--dur-theme);
+    transition-timing-function: linear;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

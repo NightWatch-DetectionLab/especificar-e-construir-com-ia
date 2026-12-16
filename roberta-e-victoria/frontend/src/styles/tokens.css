@@ -1,0 +1,130 @@
+/*
+  NightWatch · tokens do design system essencial v0.2.
+  Importado depois da baseline cromática e da ponte shadcn (que ficam intocadas).
+  Contém só: P1 (foco no escuro), tokens novos e o mapeamento para o Tailwind.
+
+  Regra de nomes (colisão de --accent):
+  - ação principal = bg-primary / text-primary-foreground (--primary);
+  - seleção suave = bg-accent (shadcn, igual a --accent-soft);
+  - nunca referenciar o --accent da baseline em componentes.
+  Tokens dormentes (--sev-*, --cat-dev, --cat-app, --ocat-*, --obs-*, --d1..--d4,
+  --chart-*) não são mapeados de propósito.
+*/
+
+/* P1 · foco no escuro (único ajuste de cor aprovado) */
+.dark {
+  --focus: #9475e5;
+  --ring: oklch(0.642 0.164 294);
+}
+
+:root {
+  --radius-sm: 0.25rem;
+  --radius: 0.375rem;
+  --radius-lg: 0.625rem;
+  --shadow-overlay:
+    0 8px 24px rgb(19 27 64 / 0.12), 0 1px 2px rgb(19 27 64 / 0.08);
+  --sidebar-w: 228px;
+  --sidebar-w-collapsed: 64px;
+  --header-h: 56px;
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-view: 240ms;
+  --dur-highlight: 600ms;
+  --dur-theme: 550ms;
+  --ease-out-std: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.dark {
+  --shadow-overlay: 0 8px 24px rgb(4 7 24 / 0.5);
+}
+
+@theme inline {
+  /* shadcn */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* NightWatch · superfícies, texto e ação */
+  --color-sunken: var(--sunken);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-inset: var(--inset);
+  --color-fg: var(--text);
+  --color-fg-2: var(--text-2);
+  --color-fg-3: var(--text-3);
+  --color-border-strong: var(--border-strong);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-focus: var(--focus);
+  --color-warm: var(--warm);
+  --color-warm-soft: var(--warm-soft);
+  --color-warm-text: var(--warm-text);
+
+  /* NightWatch · estados e categorias em uso */
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-err: var(--err);
+  --color-err-bg: var(--err-bg);
+  --color-cat-user: var(--cat-user);
+  --color-cat-user-bg: var(--cat-user-bg);
+  --color-cat-ip: var(--cat-ip);
+  --color-cat-ip-bg: var(--cat-ip-bg);
+
+  /* NightWatch · navegação (19 tokens; --nav-shadow fica fora por não ser cor) */
+  --color-nav-bg: var(--nav-bg);
+  --color-nav-raised: var(--nav-raised);
+  --color-nav-edge: var(--nav-edge);
+  --color-nav-divider: var(--nav-divider);
+  --color-nav-text: var(--nav-text);
+  --color-nav-text-2: var(--nav-text-2);
+  --color-nav-icon: var(--nav-icon);
+  --color-nav-icon-active: var(--nav-icon-active);
+  --color-nav-hover-bg: var(--nav-hover-bg);
+  --color-nav-hover-text: var(--nav-hover-text);
+  --color-nav-active-bg: var(--nav-active-bg);
+  --color-nav-active-text: var(--nav-active-text);
+  --color-nav-marker: var(--nav-marker);
+  --color-nav-focus: var(--nav-focus);
+  --color-nav-disabled: var(--nav-disabled);
+  --color-nav-badge-bg: var(--nav-badge-bg);
+  --color-nav-badge-text: var(--nav-badge-text);
+  --color-nav-tooltip-bg: var(--nav-tooltip-bg);
+  --color-nav-tooltip-text: var(--nav-tooltip-text);
+
+  /* Fontes */
+  --font-display: 'NW Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'NW IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'NW JetBrains Mono', ui-monospace, monospace;
+
+  /* Raios */
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius-lg);
+}
