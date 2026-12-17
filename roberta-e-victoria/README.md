@@ -340,6 +340,9 @@ meia-noite.
 
 | Documento | Conteúdo |
 |---|---|
+| [`docs/prd.md`](docs/prd.md), [`docs/design.md`](docs/design.md) | Requisitos e decisões de produto |
+| [`docs/spec.md`](docs/spec.md), [`docs/constituicao.md`](docs/constituicao.md), [`docs/padroes.md`](docs/padroes.md), [`docs/plano.md`](docs/plano.md) | Especificação, constituição, padrões e plano |
+| [`docs/api.md`](docs/api.md), [`docs/architecture.md`](docs/architecture.md) | Contrato da API e arquitetura |
 | [`docs/conformidade-academica.md`](docs/conformidade-academica.md) | Matriz de conformidade, contradições e decisões pendentes |
 | [`docs/roteiro-demonstracao.md`](docs/roteiro-demonstracao.md) | Roteiro de 12 passos |
 | [`docs/checklist-validacao-humana.md`](docs/checklist-validacao-humana.md) | Checklist para Victória e Roberta |
