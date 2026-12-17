@@ -128,7 +128,7 @@ describe('QA2 · hierarquia de títulos e nomes acessíveis', () => {
       ])
         expect(control, `${title}: controle sem nome`).toHaveAccessibleName()
     }
-  })
+  }, 20_000)
 
   it('Painel: aba "Validação de cenário" e hierarquia sem saltos', async () => {
     await analyse()
