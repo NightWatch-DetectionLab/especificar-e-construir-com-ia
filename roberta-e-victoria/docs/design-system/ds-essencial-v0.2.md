@@ -87,7 +87,7 @@ Regras:
 ## 4. Iconografia · Em uso · confirmação em bloco (9-A)
 
 - Lucide React, `strokeWidth={1.75}`, 16 px inline/tabela, 20 px em navegação e estados vazios. Ícone decorativo com `aria-hidden`; ícone sozinho exige `aria-label` e tooltip.
-- A estrela de quatro pontas (curvatura do logo) é **grafismo da marca**, não Lucide. Dois usos apenas: marcador do nav ativo (baseline) e **marcador de evidência** do alerta selecionado.
+- A estrela de quatro pontas (curvatura do logo) é **grafismo da marca**, não Lucide. Usos: marcador do nav ativo (baseline), **marcador de evidência** do alerta selecionado e, por exceção aprovada (decisão 18), o realce do KPI "Alertas gerados" e a marcação de intervalos com evidência no gráfico temporal.
 
 | Conceito | Ícone |
 |---|---|
@@ -95,10 +95,13 @@ Regras:
 | Importar arquivo | `Upload` |
 | Parâmetros | `SlidersHorizontal` |
 | Executar / Cancelar | `Play` / `Square` |
-| Resultado | `Gauge` |
-| Alertas e evidências | `Telescope` |
+| Painel | `LayoutDashboard` |
+| Alertas | `Telescope` |
 | Eventos | `Rows3` |
-| Validação de cenário | `ClipboardCheck` |
+| Observatório | `Orbit` |
+| Regras de detecção | `SlidersHorizontal` |
+| Amostras e importação | `FileJson` |
+| Validação de cenário (aba do Painel) | `ClipboardCheck` |
 | AUTH-001 / 002 / 003 | `Layers` / `KeyRound` / `Clock` |
 | Evento sucesso / falha | `CircleCheck` / `CircleX` |
 | Validação aprovada / divergente | `CircleCheck` / `GitCompare` |
@@ -205,22 +208,23 @@ Página única, sem router. Estado `activeView` no nível da página (useState),
 
 - **Cabeçalho global (`AppHeader`, `<header>` = landmark `banner`):** largura total, 68 px (`--app-header-h`), fundo orbital `--nav-bg` (`#131B40`) nos dois temas, divisória inferior `--nav-divider`, tokens `--nav-*`; sticky no topo e independente da sidebar. Da esquerda para a direita: botão de recolher/expandir (32 px, centro em x = 32 px, o mesmo eixo dos ícones da sidebar recolhida), assinatura horizontal oficial e, à direita, `ApiStatus` e `ThemeToggle`. A assinatura é a única identificação (nome acessível "NightWatch", uma vez, no contêiner `role="img"`; não é link, pois não há rota) e permanece visível com a sidebar recolhida. Sem perfil, notificações ou qualquer elemento fictício.
 - **Variantes da marca** (só CSS, `container-type: inline-size` no cabeçalho, limiares em rem que escalam com a ampliação de texto; só uma variante fica no DOM visível, as demais com `display: none`): principal 34 px (≥ 22,5 rem = 360 px), principal 28 px (20 a 22,5 rem), compacta 26 px (18,5 a 20 rem) e símbolo essencial (< 18,5 rem). Contas no item 15 das decisões.
-- **Sidebar (`SidebarNav`):** abaixo do cabeçalho, só navegação: grupos Análise (Lote, Resultado), Investigação (Alertas e evidências, Eventos) e Verificação (Validação de cenário), com contador de alertas, estrela pêssego no item ativo, tooltips na recolhida e "Aprovada"/"Divergente" em texto. Largura expandida 228 px, recolhida 64 px; altura = viewport − cabeçalho (`sticky`, o conteúdo rola e a sidebar não; rolagem interna só se a navegação não couber). Sem marca, botão de recolher, `ApiStatus` ou `ThemeToggle`, sem perfil, sem configurações, sem "em breve".
+- **Sidebar (`SidebarNav`):** abaixo do cabeçalho, só navegação: grupos Análise (Painel, Eventos), Investigação (Alertas; Observatório só quando operacional) e Laboratório (Regras de detecção, Amostras e importação), com contador de alertas, estrela pêssego no item ativo, tooltips na recolhida e "Aprovada"/"Divergente" (validação de cenário) em texto no item Painel. Ver ADR-FE-17. Largura expandida 228 px, recolhida 64 px; altura = viewport − cabeçalho (`sticky`, o conteúdo rola e a sidebar não; rolagem interna só se a navegação não couber). Sem marca, botão de recolher, `ApiStatus` ou `ThemeToggle`, sem perfil, sem configurações, sem "em breve".
 - **Universo visual:** composição discreta (órbitas operacionais, ver item 17 das decisões) na região inferior da sidebar expandida, só em desktop.
 - Itens **não ficam desabilitados** antes da análise: abrem um `StatePanel` explicando o que falta (mantém foco e leitura por teclado).
 - **RunHeader (56 px, `--header-h`, dentro da área de conteúdo):** sticky logo abaixo do cabeçalho global (`top: var(--app-header-h)`); identidade da execução vinda do snapshot; ação principal sempre alcançável (Executar ↔ Cancelar); aviso "O lote ou os parâmetros mudaram desde a execução #n" quando o rascunho diverge do snapshot. Pode quebrar linha (`min-h`, `flex-wrap`) sem esconder ações: a 320 px, "Executar análise" passa para a segunda linha. É um `div` dentro de `<main>`, não um segundo `banner`. `X-Request-ID` em detalhe de erro, com copiar. Faixa `--band` só atrás do RunHeader. `scroll-padding-top` (`--app-header-h` + `--header-h`) evita que o foco programático fique sob os cabeçalhos sticky.
-- **Após executar com sucesso:** vai para Resultado. Com alertas, o resultado oferece "Investigar alertas".
+- **Após executar com sucesso:** vai para o Painel (aba Resumo). Com alertas, o Painel oferece "Ver alertas".
 
 **Visões:**
-1. **Lote** · amostras + importação (fatia 4) à esquerda; parâmetros das três regras à direita (≥ 1280) ou abaixo. Erros 422 aparecem aqui: eventos por índice ("Evento #3 · E03 · source_ip") e parâmetros ligados ao campo.
-2. **Resultado** · `MetricsStrip`, contagem por regra, `ApiMessage`, resumo da validação (se houver) com link.
-3. **Alertas e evidências** (núcleo da investigação), mestre-detalhe:
+1. **Painel** (visão inicial) · abas "Resumo" (métricas, gráfico temporal, alertas por regra, resumo dos alertas, dados da execução) e "Validação de cenário" (resumo geral + um card por regra). Sem lote, oferece carregar amostra ou importar arquivo.
+2. **Amostras e importação** (Laboratório) · amostras oficiais e importação de arquivo, com prévia do lote. Erros de importação e 422 da API aparecem aqui ou no Painel, conforme a origem.
+3. **Regras de detecção** (Laboratório) · parâmetros das três regras; sem habilitação individual (a API não oferece).
+4. **Alertas** (núcleo da investigação), mestre-detalhe:
    - ≥ 1280: lista de alertas (360 px, filtro por regra) | detalhe do alerta com `EvidenceTable` abaixo dos campos.
    - Cada evidência tem "Ver no lote", que abre **Eventos** na página que contém o evento, com a linha focada e destacada, e um botão "Voltar ao alerta" que restaura seleção e rolagem.
    - Navegação por teclado: setas na lista (roving tabindex), Enter abre detalhe; seleção atualiza o painel sem mover o foco.
    - < 1024: lista → detalhe em sequência, com "Voltar".
-4. **Eventos** · tabela completa do snapshot. Se houver alerta selecionado, chip persistente "Evidências de AUTH-001 · 192.0.2.45" com filtro "só evidências" e `EvidenceMarker` nas linhas.
-5. **Validação de cenário** · resumo geral + um card por regra validada; "Sem expectativas para esta regra" quando omitida.
+5. **Eventos** · tabela completa do snapshot. Se houver alerta selecionado, chip persistente "Evidências de AUTH-001 · 192.0.2.45" com filtro "só evidências" e `EvidenceMarker` nas linhas.
+6. **Observatório** (Investigação) · fora da navegação até estar operacional.
 
 Responsivo: < 768 a sidebar vira drawer; ≥ 768 recolhida por padrão até 1280; ≥ 1280 expandida (conteúdo útil de 1052 px). O recolhimento manual vale só para a sessão.
 
@@ -273,6 +277,12 @@ Tabelas (achado 02.1: o padrão do laboratório escondia a coluna Conta entre 48
     Ampliação de texto: os controles crescem com a fonte raiz e a marca (px) não, por isso os limiares em rem são calculados para 16 px e ficam conservadores com fontes maiores. Exemplo: texto a 200 % (raiz de 32 px) com viewport de 320 px dá um cabeçalho de 10 rem, que cai no símbolo (8,5 rem × 32 = 272 px + 24 px = 296 px ≤ 320 px). O modo compacto de API e tema também usa 48 rem (768 px com a fonte padrão). Impacto frente à primeira versão da 01b: o conteúdo ganha 32 px de largura (1020 → 1052 px) e perde 56 px de altura útil (68 + 56 px de cabeçalhos), mas a navegação ganha 104 px de altura por não ter mais rodapé.
 16. **Estrutura final do App Shell: cabeçalho global.** Substitui o arranjo anterior (marca, recolher, API e tema dentro da sidebar de 260 px, com `--sidebar-header-h` e `--header-h` alinhados por `@media`). Agora o cabeçalho de 68 px ocupa a largura total, acima da sidebar (só navegação) e do conteúdo; o RunHeader (56 px) vive dentro do conteúdo. A API e o tema deixam o rodapé da sidebar e passam ao cabeçalho, sem funcionalidades novas. Não há `--sidebar-header-h` nem `@media` em `--header-h`.
 17. **Universo visual na sidebar.** Composição discreta na região inferior da sidebar expandida: **só** `orbitas-operacional-escuro.svg` (acervo `03-identidade-visual/assets/universo-visual/02-trajetorias/`, copiado sem alterações para `frontend/src/assets/illustrations/`), nível operacional (linhas de 1 px, sem gradiente nem grão), órbitas a 22,5° e um único acento pêssego. Variante `-escuro` porque a sidebar é escura nos dois temas. Opacidade 0,5 por CSS (o arquivo não é editado), `aria-hidden`, `alt=""`, `pointer-events: none`, `user-select: none`, sem foco. Regras de ocultação: não existe na sidebar recolhida nem no drawer; na expandida, o bloco decorativo é um contêiner de tamanho (`flex: 1 1 0; min-height: 0; overflow: hidden`) que recebe só o espaço que sobra depois da navegação, e a imagem só é exibida com 8,75 rem (140 px) ou mais de altura útil (`@container (min-height: 8.75rem)`); nunca cria rolagem nem toca nos itens. Oculto também em `forced-colors`. Medido no Edge a 1400 px de largura: aparece com altura de janela a partir de cerca de 550 px e some abaixo disso (a navegação ocupa ≈ 317 px abaixo do cabeçalho).
+
+18. **Painel: alternativa equilibrada e Data Visualization (aprovado para revisão visual).** A composição "equilibrada" é a base definitiva do Painel (a "densa" foi descartada). **Exceção à regra da estrela:** a estrela pêssego pode realçar o KPI "Alertas gerados" (com tratamento discreto, sem borda enfatizada) e marcar, no gráfico temporal, intervalos que contêm eventos de evidência de alertas reais (derivados dos `evidence_ids` da API; nunca classificação de anomalia). Linguagem de visualização, recuperada dos mockups de baseline do PDF de demonstração (só como referência de visualização): **curva de trânsito**, com sucessos em linha contínua azul (`--d1`) e preenchimento translúcido discreto, falhas em linha lavanda tracejada (`--d2`), grade fina de instrumentação horizontal e vertical, legenda integrada ao cabeçalho do gráfico, fidelidade aos intervalos reais (sem suavização/interpolação enganosa; intervalos vazios visíveis), barras como alternativa e tabela acessível. Distribuição por regra em barras horizontais finas com cor categórica do repertório validado (`--cat-*`; a cor nunca é o único sinal), com o identificador em JetBrains Mono separado do nome descritivo em IBM Plex Sans. Os tokens `--d*` e `--cat-*` seguem dormentes no Tailwind e entram por `var()`.
+19. **Abas e tabulação do painel.** Um `tabindex=0` fixo no `tabpanel` desenhava o anel de foco (lavanda) em volta de toda a visão. Agora o painel só recebe `tabindex=0` quando não tem nenhum controle focável (conteúdo só de leitura); com controles, o foco vai direto a eles.
+20. **Gráfico temporal refinado (aprovado para revisão; pendências abaixo).** Modos "Evolução" (padrão) e "Volume"; cabeçalho e legenda estáveis ("Sucessos", "Falhas", "Evidências"); Evolução com segmentos lineares só entre pontos observados (sem suavização) e marcadores apenas em hover/foco/seleção; Volume com barras agrupadas (sucessos sólidos `--d1`, falhas com preenchimento translúcido e contorno `--d2`, sem listras; zero não desenha barra); estrela oficial numa faixa de evidências acima da plotagem, um marcador por intervalo; tooltip por mouse, teclado e toque. Distribuição por regra com cor de visualização única (`--d2`); os `--cat-*` ficam reservados às entidades. **Pendentes:** linear × degraus (a linear é padrão; `?geometria=degraus` para comparar); cor das regras (`--d2` colide semanticamente com "Falhas"; alternativa neutra `bg-fg-3`); intervalos vazios no Volume sem marca.
+
+21. **Observatório: carta celeste interativa (direção aprovada; consolidação em revisão).** Layout determinístico por constelações (sem física visível), câmera separada das entidades (sem arraste de nós; pan pelo fundo, zoom, ajustar, centralizar), legenda compacta e barra de ferramentas sobre o canvas, filtros em uma faixa, painel contextual, leitura alternativa expansível, aviso compacto com texto integral. **Decisões consolidadas:** fundo híbrido estelar + atmosférico em camada independente, com deriva ambiente lenta e parallax sutil, desligável (botão "Movimento do fundo", reduced motion); seleção em lavanda; estrela pêssego só em eventos de evidência; entidades compartilhadas únicas; relações entre agrupamentos atenuadas; órbita de seleção discreta e condicionada ao movimento. Motion e medidas em `docs/observatorio.md`. **Pendente:** posição dos nós já visíveis ao usar "Mostrar mais" (o layout do universo é recalculado).
 
 **A confirmar:**
 - **A · Confirmação em bloco das seções 3 a 6:** espaçamento, raios, bordas, elevação, alturas de controle, ícones Lucide e mapa de ícones, estados interativos e durações de motion. São valores de implementação, não de identidade. Ficam centralizados em tokens e utilitários, por isso ajustes posteriores custam pouco. A proposta é aprová-los como pacote; a implementação já começa com eles.
