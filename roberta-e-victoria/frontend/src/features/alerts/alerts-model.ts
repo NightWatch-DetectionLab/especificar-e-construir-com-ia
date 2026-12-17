@@ -50,7 +50,7 @@ export function hasActiveFilters(filters: AlertFilters): boolean {
   return normalize(filters.query) !== '' || filters.ruleId !== null
 }
 
-/** Busca textual local (IP, conta, mensagem, ID da regra) e filtro por regra. */
+/** Busca textual local (IP, conta, mensagem, regra, ID de evento de evidência) e filtro por regra. */
 export function filterAlerts(
   items: readonly AlertItem[],
   filters: AlertFilters,
@@ -60,9 +60,14 @@ export function filterAlerts(
     if (filters.ruleId !== null && alert.rule_id !== filters.ruleId)
       return false
     if (query === '') return true
-    return [alert.source_ip, alert.username, alert.message, alert.rule_id].some(
-      (field) => field !== null && normalize(field).includes(query),
-    )
+    return [
+      alert.source_ip,
+      alert.username,
+      alert.message,
+      alert.rule_id,
+      alert.rule_name,
+      ...alert.evidence_ids,
+    ].some((field) => field !== null && normalize(field).includes(query))
   })
 }
 
@@ -145,4 +150,62 @@ export function resolveAlertEvidence(
     ...evidence,
     sharedWith: Math.max(0, (usage.get(evidence.id) ?? 1) - 1),
   }))
+}
+
+export interface TimelineEntry {
+  /** Posição 1-based na trajetória; `null` quando o evento não está no lote. */
+  readonly position: number | null
+  readonly evidence: ResolvedEvidence
+}
+
+function instant(value: string): number {
+  const time = Date.parse(value)
+  return Number.isNaN(time) ? Number.POSITIVE_INFINITY : time
+}
+
+/**
+ * Trajetória temporal derivada só das evidências do alerta: eventos
+ * resolvidos ordenados por timestamp (desempate pela ordem da API); os não
+ * encontrados no lote vêm ao final, sem posição, para não inventar horário.
+ */
+export function buildEvidenceTimeline(
+  evidence: readonly ResolvedEvidence[],
+): TimelineEntry[] {
+  const resolved = evidence
+    .map((entry, order) => ({ entry, order }))
+    .filter(({ entry }) => entry.event !== null)
+    .sort((a, b) => {
+      const ta = instant(a.entry.event?.timestamp ?? '')
+      const tb = instant(b.entry.event?.timestamp ?? '')
+      return ta === tb ? a.order - b.order : ta < tb ? -1 : 1
+    })
+  const missing = evidence.filter((entry) => entry.event === null)
+  return [
+    ...resolved.map(({ entry }, index) => ({
+      position: index + 1,
+      evidence: entry,
+    })),
+    ...missing.map((entry) => ({ position: null, evidence: entry })),
+  ]
+}
+
+export interface AlertEntities {
+  readonly ips: string[]
+  readonly accounts: string[]
+}
+
+/** IPs e contas do alerta e dos eventos de evidência, sem repetições. */
+export function collectEntities(
+  alert: Alert,
+  evidence: readonly ResolvedEvidence[],
+): AlertEntities {
+  const ips = new Set<string>([alert.source_ip])
+  const accounts = new Set<string>()
+  if (alert.username !== null) accounts.add(alert.username)
+  for (const { event } of evidence) {
+    if (event === null) continue
+    ips.add(event.source_ip)
+    accounts.add(event.username)
+  }
+  return { ips: [...ips], accounts: [...accounts] }
 }

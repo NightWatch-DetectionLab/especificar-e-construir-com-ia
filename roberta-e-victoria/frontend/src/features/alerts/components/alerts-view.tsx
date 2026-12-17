@@ -1,6 +1,6 @@
 import { RotateCcw } from 'lucide-react'
 import { motion } from 'motion/react'
-import { useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
 import { RuleBadge } from '@/components/ui/rule-badge'
@@ -37,6 +37,20 @@ export interface AlertsViewProps {
   onSelectAlert: (localId: string | null) => void
   /** Emite só IDs de eventos; a página liga ao explorador de eventos. */
   onShowEvents: (selection: EvidenceSelection) => void
+  /**
+   * Preparação para o Observatório (ainda não operacional): o botão
+   * "Investigar no Observatório" só aparece quando esta prop é informada.
+   */
+  onOpenInObservatory?: (alertLocalId: string) => void
+}
+
+const WIDE_QUERY = '(min-width: 1024px)'
+
+function isWideLayout(): boolean {
+  return (
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia(WIDE_QUERY).matches
+  )
 }
 
 const RULE_IDS: readonly RuleId[] = Object.values(RULE_IDS_BY_KEY)
@@ -70,6 +84,7 @@ function AlertsWorkspace({
   selectedAlertId,
   onSelectAlert,
   onShowEvents,
+  onOpenInObservatory,
 }: Omit<AlertsViewProps, 'state'> & { result: AnalysisResult }) {
   const [filters, setFilters] = useState<AlertFilters>(EMPTY_FILTERS)
   const [sort, setSort] = useState<AlertSort>(DEFAULT_SORT)
@@ -82,111 +97,147 @@ function AlertsWorkspace({
   const selected = all.find((item) => item.localId === selectedAlertId) ?? null
   const filtered = hasActiveFilters(filters)
   const clear = () => setFilters(EMPTY_FILTERS)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const returnFocusTo = useRef<string | null>(null)
+
+  // Em telas estreitas a lista cede lugar ao detalhe: move o foco para o
+  // título do detalhe ao abrir e devolve ao item da lista ao voltar.
+  const selectedId = selected?.localId ?? null
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+    if (selectedId !== null) {
+      if (!isWideLayout()) {
+        root.querySelector<HTMLElement>('[data-detail-heading]')?.focus()
+      }
+    } else if (returnFocusTo.current !== null) {
+      const id = returnFocusTo.current
+      returnFocusTo.current = null
+      const buttons = root.querySelectorAll<HTMLElement>('[data-alert-id]')
+      for (const button of buttons) {
+        if (button.getAttribute('data-alert-id') === id) button.focus()
+      }
+    }
+  }, [selectedId])
+
+  const goBack = () => {
+    returnFocusTo.current = selectedId
+    onSelectAlert(null)
+  }
 
   return (
-    <div className="space-y-4" data-execution-id={result.snapshot.executionId}>
+    <div
+      ref={rootRef}
+      className="space-y-4"
+      data-execution-id={result.snapshot.executionId}
+    >
       <p className="type-label inline-flex items-center rounded-sm border border-border bg-inset px-2 py-0.5 text-fg">
         Execução #{result.snapshot.executionId}
       </p>
 
-      <form
-        role="search"
-        aria-label="Filtrar alertas"
-        className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
-        onSubmit={(event) => event.preventDefault()}
-      >
-        <Field label="Buscar" help="IP, conta, mensagem ou ID da regra">
-          {(control) => (
-            <TextInput
-              {...control}
-              type="search"
-              value={filters.query}
-              onChange={(event) =>
-                setFilters({ ...filters, query: event.target.value })
-              }
-            />
-          )}
-        </Field>
-        <Field label="Regra">
-          {(control) => (
-            <Select
-              id={control.id}
-              aria-describedby={control['aria-describedby']}
-              value={filters.ruleId ?? ''}
-              onChange={(event) =>
-                setFilters({
-                  ...filters,
-                  ruleId: isRuleId(event.target.value)
-                    ? event.target.value
-                    : null,
-                })
-              }
-            >
-              <option value="">Todas as regras</option>
-              {RULE_IDS.map((id) => (
-                <option key={id} value={id}>
-                  {id}
-                </option>
-              ))}
-            </Select>
-          )}
-        </Field>
-        <Field label="Ordenar por">
-          {(control) => (
-            <Select
-              id={control.id}
-              aria-describedby={control['aria-describedby']}
-              value={sort.key}
-              onChange={(event) => {
-                const option = SORT_OPTIONS.find(
-                  ({ value }) => value === event.target.value,
-                )
-                if (option) setSort({ ...sort, key: option.value })
-              }}
-            >
-              {SORT_OPTIONS.map(({ value, label }) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
-              ))}
-            </Select>
-          )}
-        </Field>
-        <Field label="Direção">
-          {(control) => (
-            <Select
-              id={control.id}
-              aria-describedby={control['aria-describedby']}
-              value={sort.direction}
-              onChange={(event) =>
-                setSort({
-                  ...sort,
-                  direction: event.target.value === 'desc' ? 'desc' : 'asc',
-                })
-              }
-            >
-              <option value="asc">Crescente</option>
-              <option value="desc">Decrescente</option>
-            </Select>
-          )}
-        </Field>
-      </form>
-
-      <div className="flex flex-wrap items-center gap-3">
-        <p role="status" className="type-helper text-fg-2">
-          {visible.length} de {all.length}{' '}
-          {all.length === 1 ? 'alerta' : 'alertas'}
-        </p>
-        {filtered && visible.length > 0 ? (
-          <Button
-            variant="ghost"
-            size="sm"
-            icon={<RotateCcw />}
-            onClick={clear}
+      <div className={cn('space-y-4', selected && 'max-lg:hidden')}>
+        <form
+          role="search"
+          aria-label="Filtrar alertas"
+          className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+          onSubmit={(event) => event.preventDefault()}
+        >
+          <Field
+            label="Buscar"
+            help="IP, conta, regra, mensagem ou ID de evento"
           >
-            Limpar filtros
-          </Button>
-        ) : null}
+            {(control) => (
+              <TextInput
+                {...control}
+                type="search"
+                value={filters.query}
+                onChange={(event) =>
+                  setFilters({ ...filters, query: event.target.value })
+                }
+              />
+            )}
+          </Field>
+          <Field label="Regra">
+            {(control) => (
+              <Select
+                id={control.id}
+                aria-describedby={control['aria-describedby']}
+                value={filters.ruleId ?? ''}
+                onChange={(event) =>
+                  setFilters({
+                    ...filters,
+                    ruleId: isRuleId(event.target.value)
+                      ? event.target.value
+                      : null,
+                  })
+                }
+              >
+                <option value="">Todas as regras</option>
+                {RULE_IDS.map((id) => (
+                  <option key={id} value={id}>
+                    {id}
+                  </option>
+                ))}
+              </Select>
+            )}
+          </Field>
+          <Field label="Ordenar por">
+            {(control) => (
+              <Select
+                id={control.id}
+                aria-describedby={control['aria-describedby']}
+                value={sort.key}
+                onChange={(event) => {
+                  const option = SORT_OPTIONS.find(
+                    ({ value }) => value === event.target.value,
+                  )
+                  if (option) setSort({ ...sort, key: option.value })
+                }}
+              >
+                {SORT_OPTIONS.map(({ value, label }) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </Select>
+            )}
+          </Field>
+          <Field label="Direção">
+            {(control) => (
+              <Select
+                id={control.id}
+                aria-describedby={control['aria-describedby']}
+                value={sort.direction}
+                onChange={(event) =>
+                  setSort({
+                    ...sort,
+                    direction: event.target.value === 'desc' ? 'desc' : 'asc',
+                  })
+                }
+              >
+                <option value="asc">Crescente</option>
+                <option value="desc">Decrescente</option>
+              </Select>
+            )}
+          </Field>
+        </form>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <p role="status" aria-live="polite" className="type-helper text-fg-2">
+            {visible.length} de {all.length}{' '}
+            {all.length === 1 ? 'alerta' : 'alertas'}
+          </p>
+          {filtered && visible.length > 0 ? (
+            <Button
+              variant="ghost"
+              size="sm"
+              icon={<RotateCcw />}
+              onClick={clear}
+            >
+              Limpar filtros
+            </Button>
+          ) : null}
+        </div>
       </div>
 
       {visible.length === 0 ? (
@@ -205,7 +256,10 @@ function AlertsWorkspace({
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-start">
         {visible.length > 0 ? (
-          <ul aria-label="Alertas" className="space-y-2">
+          <ul
+            aria-label="Alertas"
+            className={cn('space-y-2', selected && 'max-lg:hidden')}
+          >
             {visible.map(({ localId, position, alert }) => {
               const current = localId === selectedAlertId
               return (
@@ -249,6 +303,8 @@ function AlertsWorkspace({
             result={result}
             item={selected}
             onShowEvents={onShowEvents}
+            onBack={goBack}
+            onOpenInObservatory={onOpenInObservatory}
           />
         ) : visible.length > 0 ? (
           <StatePanel
@@ -298,6 +354,7 @@ export function AlertsView({
   selectedAlertId,
   onSelectAlert,
   onShowEvents,
+  onOpenInObservatory,
 }: AlertsViewProps) {
   switch (state.status) {
     case 'idle':
@@ -355,6 +412,7 @@ export function AlertsView({
             selectedAlertId={selectedAlertId}
             onSelectAlert={onSelectAlert}
             onShowEvents={onShowEvents}
+            onOpenInObservatory={onOpenInObservatory}
           />
         </Fade>
       )
