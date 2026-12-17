@@ -1,10 +1,36 @@
 import { draftFromJson } from './draft'
 import { isJsonObject } from './json-shape'
-import { MAX_EVENTS, MAX_REQUEST_BODY_BYTES } from './limits'
+import {
+  MAX_EVENTS,
+  MAX_EVENTS_LABEL,
+  MAX_REQUEST_BODY_BYTES,
+  MAX_REQUEST_BODY_LABEL,
+} from './limits'
 import type { ImportFailure, ImportResult } from './types'
 
-function fail(cause: ImportFailure['cause'], message: string): ImportResult {
-  return { ok: false, error: { cause, message } }
+function fail(
+  cause: ImportFailure['cause'],
+  message: string,
+  location?: ImportFailure['location'],
+): ImportResult {
+  return {
+    ok: false,
+    error: location ? { cause, message, location } : { cause, message },
+  }
+}
+
+/**
+ * Extrai linha e coluna (1-based, como o motor do navegador informa) da
+ * mensagem de erro do JSON.parse. Devolve undefined quando não houver.
+ */
+export function parseErrorLocation(
+  message: string,
+): ImportFailure['location'] | undefined {
+  const match = /line (\d+) column (\d+)/i.exec(message)
+  if (!match) return undefined
+  const line = Number(match[1])
+  const column = Number(match[2])
+  return line >= 1 && column >= 1 ? { line, column } : undefined
 }
 
 /**
@@ -24,10 +50,11 @@ export function importJsonText(text: string): ImportResult {
   let parsed: unknown
   try {
     parsed = JSON.parse(content)
-  } catch {
+  } catch (error) {
     return fail(
       'malformed-json',
       'O arquivo não é um JSON válido. Confira vírgulas, aspas e chaves.',
+      error instanceof Error ? parseErrorLocation(error.message) : undefined,
     )
   }
 
@@ -45,11 +72,17 @@ export function importJsonText(text: string): ImportResult {
 
   const bytes = new TextEncoder().encode(JSON.stringify(body)).byteLength
   if (bytes > MAX_REQUEST_BODY_BYTES) {
-    return fail('body-limit', 'O corpo JSON excede o limite de 2 MiB.')
+    return fail(
+      'body-limit',
+      `O corpo JSON excede o limite de ${MAX_REQUEST_BODY_LABEL}.`,
+    )
   }
   const { events } = body as { events: unknown[] }
   if (events.length > MAX_EVENTS) {
-    return fail('event-limit', 'O lote excede o limite de 10.000 eventos.')
+    return fail(
+      'event-limit',
+      `O lote excede o limite de ${MAX_EVENTS_LABEL} eventos.`,
+    )
   }
 
   return { ok: true, draft: draftFromJson(body) }

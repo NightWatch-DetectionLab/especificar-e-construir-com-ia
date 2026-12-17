@@ -24,6 +24,8 @@ export type ImportFailureCause =
 export interface ImportFailure {
   cause: ImportFailureCause
   message: string
+  /** Linha e coluna (1-based) do erro de sintaxe, quando o navegador as informa. */
+  location?: { line: number; column: number }
 }
 
 export type ImportResult =

@@ -212,3 +212,41 @@ export function restoreAllRules(draft: AnalysisDraft): AnalysisDraft {
     return next
   })
 }
+
+/** Finalidade de cada regra, fiel ao comportamento descrito em docs/api.md e docs/design.md. */
+export const RULE_PURPOSES: Record<RuleKey, string> = {
+  auth_001:
+    'Alerta quando um mesmo IP acumula o mínimo de falhas de autenticação dentro da janela de tempo. Gera no máximo um alerta por IP.',
+  auth_002:
+    'Alerta quando um login bem-sucedido vem depois do mínimo de falhas do mesmo par IP e conta dentro da janela de tempo.',
+  auth_003:
+    'Alerta em cada login bem-sucedido cujo horário local, no fuso informado, fica fora do intervalo permitido. O início é inclusivo, o fim é exclusivo, e intervalos que cruzam a meia-noite não são suportados.',
+}
+
+/** Valor padrão do parâmetro, como texto. */
+export function defaultDisplay(key: RuleKey, name: RuleParamName): string {
+  return String(defaultOf(key, name))
+}
+
+/** Verdadeiro quando todos os parâmetros exibidos são iguais aos padrões da API. */
+export function isRuleAtDefault(model: RuleModel): boolean {
+  return model.fields.every(
+    (field) => field.display === defaultDisplay(model.ruleKey, field.name),
+  )
+}
+
+/** Resumo em uma linha dos valores atuais da regra (o que será enviado). */
+export function summarizeRule(model: RuleModel): string {
+  const value = (name: RuleParamName) =>
+    model.fields.find((field) => field.name === name)?.display ?? ''
+  if (model.ruleKey === 'auth_003') {
+    return `${value('start_time')} a ${value('end_time')} (fim exclusivo), fuso ${value('timezone')}`
+  }
+  return `${value('min_failures')} falhas em até ${value('window_seconds')} s`
+}
+
+/** Quantidade de eventos do lote em memória (0 quando o corpo não tem lista `events`). */
+export function eventCountOf(draft: AnalysisDraft): number {
+  const body = bodyOf(draft)
+  return body && Array.isArray(body.events) ? body.events.length : 0
+}
