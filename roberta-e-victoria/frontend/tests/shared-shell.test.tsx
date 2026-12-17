@@ -189,7 +189,7 @@ describe('ApiStatus', () => {
 function header(overrides: Partial<RunHeaderProps> = {}) {
   return (
     <RunHeader
-      viewTitle="Resultado"
+      viewTitle="Painel"
       runState="idle"
       draftChanged={false}
       canRun
@@ -216,7 +216,7 @@ describe('RunHeader', () => {
       render(header({ runState }))
 
       expect(
-        screen.getByRole('heading', { level: 1, name: 'Resultado' }),
+        screen.getByRole('heading', { level: 1, name: 'Painel' }),
       ).toBeInTheDocument()
       expect(
         document.querySelector('[data-slot="run-state-chip"]'),

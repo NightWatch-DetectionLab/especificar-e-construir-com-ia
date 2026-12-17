@@ -27,7 +27,7 @@ const BASE: Omit<AppShellProps, 'activeView' | 'onViewChange' | 'children'> = {
 function Harness(
   props: Partial<Pick<AppShellProps, 'alertCount' | 'validationStatus'>>,
 ) {
-  const [view, setView] = useState<ViewId>('batch')
+  const [view, setView] = useState<ViewId>('panel')
   const [draft, setDraft] = useState('')
   return (
     <AppShell {...BASE} {...props} activeView={view} onViewChange={setView}>
@@ -52,7 +52,7 @@ describe('AppShell · estrutura e navegação', () => {
     expect(main).toHaveAttribute('id', 'conteudo')
     expect(main).toHaveAttribute('tabindex', '-1')
     expect(
-      screen.getByRole('heading', { level: 1, name: 'Lote' }),
+      screen.getByRole('heading', { level: 1, name: 'Painel' }),
     ).toBeInTheDocument()
 
     const skip = screen.getByRole('link', { name: 'Pular para o conteúdo' })
@@ -61,35 +61,38 @@ describe('AppShell · estrutura e navegação', () => {
     expect(main).toHaveFocus()
   })
 
-  it('tem três grupos e cinco itens, sem perfil, configurações ou "em breve"', () => {
+  it('tem três grupos e seis itens, sem perfil, configurações ou "em breve"', () => {
     render(<Harness />)
 
     const groups = within(nav()).getAllByRole('group')
     expect(groups.map((g) => g.getAttribute('aria-labelledby'))).toHaveLength(3)
     expect(within(nav()).getByText('Análise')).toBeInTheDocument()
     expect(within(nav()).getByText('Investigação')).toBeInTheDocument()
-    expect(within(nav()).getByText('Verificação')).toBeInTheDocument()
-    expect(within(nav()).getAllByRole('button')).toHaveLength(5)
+    expect(within(nav()).getByText('Laboratório')).toBeInTheDocument()
+    expect(within(nav()).getAllByRole('button')).toHaveLength(6)
+    expect(
+      within(nav()).getByRole('button', { name: 'Observatório' }),
+    ).toBeInTheDocument()
     expect(document.body).not.toHaveTextContent(/perfil|configura|em breve/i)
   })
 
   it('marca o item ativo com aria-current e a estrela oficial, e troca com foco no <h1>', () => {
     render(<Harness />)
 
-    const batch = within(nav()).getByRole('button', { name: 'Lote' })
-    expect(batch).toHaveAttribute('aria-current', 'page')
+    const panel = within(nav()).getByRole('button', { name: 'Painel' })
+    expect(panel).toHaveAttribute('aria-current', 'page')
     expect(
       within(nav()).getAllByRole('button', { current: 'page' }),
     ).toHaveLength(1)
     expect(nav().querySelectorAll('[data-slot="star-marker"]')).toHaveLength(1)
 
-    fireEvent.click(within(nav()).getByRole('button', { name: 'Resultado' }))
+    fireEvent.click(within(nav()).getByRole('button', { name: 'Eventos' }))
 
-    const title = screen.getByRole('heading', { level: 1, name: 'Resultado' })
+    const title = screen.getByRole('heading', { level: 1, name: 'Eventos' })
     expect(title).toHaveFocus()
-    expect(batch).not.toHaveAttribute('aria-current')
+    expect(panel).not.toHaveAttribute('aria-current')
     expect(
-      within(nav()).getByRole('button', { name: 'Resultado' }),
+      within(nav()).getByRole('button', { name: 'Eventos' }),
     ).toHaveAttribute('aria-current', 'page')
   })
 
@@ -110,12 +113,12 @@ describe('AppShell · estrutura e navegação', () => {
 
     expect(
       within(nav()).getByRole('button', {
-        name: 'Alertas e evidências, 3 alertas',
+        name: 'Alertas, 3 alertas',
       }),
     ).toBeInTheDocument()
     expect(
       within(nav()).getByRole('button', {
-        name: /Validação de cenário.*Divergente/,
+        name: /Painel.*cenário divergente/,
       }),
     ).toBeInTheDocument()
   })
@@ -124,7 +127,7 @@ describe('AppShell · estrutura e navegação', () => {
     render(<Harness alertCount={0} />)
     expect(
       within(nav()).getByRole('button', {
-        name: 'Alertas e evidências, 0 alertas',
+        name: 'Alertas, 0 alertas',
       }),
     ).toBeInTheDocument()
   })
@@ -180,7 +183,7 @@ describe('AppShell · cabeçalho global', () => {
     expect(
       within(sidebar).queryByRole('button', { name: /navegação/i }),
     ).toBeNull()
-    expect(within(sidebar).getAllByRole('button')).toHaveLength(5)
+    expect(within(sidebar).getAllByRole('button')).toHaveLength(6)
     expect(sidebar.children.length).toBeGreaterThanOrEqual(1)
     expect(sidebar.querySelector('nav')).toBe(nav())
   })
@@ -208,7 +211,7 @@ describe('AppShell · recolher e expandir', () => {
     })
     expect(expand).toHaveAttribute('aria-expanded', 'false')
     expect(
-      within(nav()).getByRole('button', { name: 'Alertas e evidências' }),
+      within(nav()).getByRole('button', { name: 'Alertas' }),
     ).toBeInTheDocument()
     // A marca continua no cabeçalho com a sidebar recolhida, uma única vez.
     expect(screen.getAllByRole('img', { name: 'NightWatch' })).toHaveLength(1)
@@ -305,7 +308,7 @@ describe('AppShell · drawer móvel (< 768 px)', () => {
     expect(dialog).not.toHaveAttribute('aria-modal', 'true')
     expect(header().contains(dialog)).toBe(false)
     expect(within(dialog).getByRole('navigation')).toBeInTheDocument()
-    expect(within(dialog).getByRole('button', { name: 'Lote' })).toHaveFocus()
+    expect(within(dialog).getByRole('button', { name: 'Painel' })).toHaveFocus()
     expect(
       within(dialog).queryByRole('button', { name: /navegação/i }),
     ).toBeNull()
@@ -392,7 +395,9 @@ describe('AppShell · drawer móvel (< 768 px)', () => {
     fireEvent.click(opener)
 
     fireEvent.click(
-      within(screen.getByRole('dialog')).getByRole('button', { name: 'Lote' }),
+      within(screen.getByRole('dialog')).getByRole('button', {
+        name: 'Painel',
+      }),
     )
 
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())

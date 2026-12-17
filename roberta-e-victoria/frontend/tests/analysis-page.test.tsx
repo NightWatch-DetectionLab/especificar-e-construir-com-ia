@@ -59,10 +59,36 @@ function answerBySample(init: RequestInit): Response {
   return jsonResponse(readExample('responses', match[1]))
 }
 
-const pickSample = (name: RegExp) =>
+const navTo = (name: RegExp) =>
+  fireEvent.click(
+    within(
+      screen.getByRole('navigation', { name: 'Navegação principal' }),
+    ).getByRole('button', { name }),
+  )
+const pickSample = (name: RegExp) => {
+  navTo(/^Amostras e importação/)
   fireEvent.click(screen.getByRole('radio', { name }))
-const goTo = (name: string) =>
-  fireEvent.click(screen.getByRole('button', { name: new RegExp(name) }))
+}
+const goTo = (name: string) => {
+  switch (name) {
+    case 'Lote':
+      return navTo(/^Amostras e importação/)
+    case 'Regras':
+      return navTo(/^Regras de detecção/)
+    case 'Resultado':
+      navTo(/^Painel/)
+      return fireEvent.click(screen.getByRole('tab', { name: /^Visão geral/ }))
+    case 'Alertas e evidências':
+      return navTo(/^Alertas/)
+    case 'Validação de cenário':
+      navTo(/^Painel/)
+      return fireEvent.click(
+        screen.getByRole('tab', { name: /^Validação de cenário/ }),
+      )
+    default:
+      return navTo(new RegExp(`^${name}`))
+  }
+}
 
 beforeEach(() => mockViewport(1440))
 afterEach(() => {
@@ -79,14 +105,18 @@ describe('AnalysisPage · fluxo completo', () => {
     pickSample(/Força bruta/)
     expect(await screen.findByText('Prévia do lote')).toBeInTheDocument()
 
-    fireEvent.click(screen.getByRole('button', { name: /Executar análise/ }))
+    fireEvent.click(
+      screen.getAllByRole('button', { name: /Executar análise/ })[0]!,
+    )
     expect((await screen.findAllByText(/Execução #1/)).length).toBeGreaterThan(
       0,
     )
     await waitFor(() =>
       expect(screen.queryByText('Analisando…')).not.toBeInTheDocument(),
     )
-    expect(screen.getByText('AUTH-001', { exact: false })).toBeInTheDocument()
+    expect(
+      screen.getAllByText('AUTH-001', { exact: false }).length,
+    ).toBeGreaterThan(0)
 
     goTo('Alertas e evidências')
     const alertButton = await screen.findByRole('button', {
@@ -114,7 +144,9 @@ describe('AnalysisPage · fluxo completo', () => {
     installFetch(answerBySample)
     render(<AnalysisPage />)
     pickSample(/Sem alertas/)
-    fireEvent.click(screen.getByRole('button', { name: /Executar análise/ }))
+    fireEvent.click(
+      screen.getAllByRole('button', { name: /Executar análise/ })[0]!,
+    )
     expect((await screen.findAllByText('Concluída')).length).toBeGreaterThan(0)
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
@@ -123,7 +155,9 @@ describe('AnalysisPage · fluxo completo', () => {
     installFetch(answerBySample)
     render(<AnalysisPage />)
     pickSample(/Cenário completo/)
-    fireEvent.click(screen.getByRole('button', { name: /Executar análise/ }))
+    fireEvent.click(
+      screen.getAllByRole('button', { name: /Executar análise/ })[0]!,
+    )
     await screen.findAllByText(/Execução #1/)
     goTo('Validação de cenário')
     expect(await screen.findByText(/Cenário divergente/)).toBeInTheDocument()
@@ -134,10 +168,12 @@ describe('AnalysisPage · fluxo completo', () => {
     const fetchMock = installFetch(answerBySample)
     render(<AnalysisPage />)
     pickSample(/Força bruta/)
-    fireEvent.click(screen.getByRole('button', { name: /Executar análise/ }))
+    fireEvent.click(
+      screen.getAllByRole('button', { name: /Executar análise/ })[0]!,
+    )
     await screen.findAllByText(/Execução #1/)
 
-    goTo('Lote')
+    goTo('Regras')
     const field = screen.getAllByRole('textbox')[0]!
     fireEvent.change(field, { target: { value: '7' } })
     expect(
@@ -166,7 +202,9 @@ describe('AnalysisPage · fluxo completo', () => {
     )
     render(<AnalysisPage />)
     pickSample(/Força bruta/)
-    fireEvent.click(screen.getByRole('button', { name: /Executar análise/ }))
+    fireEvent.click(
+      screen.getAllByRole('button', { name: /Executar análise/ })[0]!,
+    )
     expect(await screen.findByRole('alert')).toBeInTheDocument()
     expect(screen.getByText(/VALIDATION_ERROR/)).toBeInTheDocument()
   })
@@ -178,7 +216,9 @@ describe('AnalysisPage · fluxo completo', () => {
     )
     render(<AnalysisPage />)
     pickSample(/Força bruta/)
-    fireEvent.click(screen.getByRole('button', { name: /Executar análise/ }))
+    fireEvent.click(
+      screen.getAllByRole('button', { name: /Executar análise/ })[0]!,
+    )
     expect(await screen.findByRole('alert')).toBeInTheDocument()
   })
 })

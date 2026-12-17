@@ -42,7 +42,9 @@ describe('ResultsOverview', () => {
     expect(within(region as HTMLElement).getByRole('status')).toHaveTextContent(
       'Analisando…',
     )
-    expect(screen.getByText('Execução #5')).toBeInTheDocument()
+    // A execução fica no cabeçalho da página; aqui só o vínculo discreto.
+    expect(region).toHaveAttribute('data-execution-id', '5')
+    expect(screen.queryByText('Execução #5')).not.toBeInTheDocument()
     const skeletons = container.querySelectorAll('[data-slot="skeleton"]')
     expect(skeletons.length).toBeGreaterThan(0)
     skeletons.forEach((item) =>
@@ -54,18 +56,23 @@ describe('ResultsOverview', () => {
     const response = loadResponse('01_forca_bruta.json')
     const { container } = view(completed(response, 12))
 
-    expect(screen.getByText('Execução #12')).toBeInTheDocument()
+    // Sem a tag "Execução #N" solta nem o título "Métricas da execução #N".
+    expect(screen.queryByText('Execução #12')).not.toBeInTheDocument()
     expect(
-      screen.getByRole('heading', { name: 'Métricas da execução #12' }),
+      screen.queryByRole('heading', { name: /Métricas da execução/ }),
+    ).not.toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: 'Indicadores da análise' }),
     ).toBeInTheDocument()
+    expect(container.querySelector('[data-execution-id="12"]')).not.toBeNull()
     expect(screen.getByText(response.message)).toBeInTheDocument()
     expect(screen.getByText('req-ok-1')).toBeInTheDocument()
     const metrics = within(container.querySelector('dl') as HTMLElement)
     const { summary } = response
-    expect(metrics.getByText('Eventos').nextSibling).toHaveTextContent(
+    expect(metrics.getByText('Total de eventos').nextSibling).toHaveTextContent(
       String(summary.total_events),
     )
-    expect(metrics.getByText('Alertas').nextSibling).toHaveTextContent(
+    expect(metrics.getByText('Alertas gerados').nextSibling).toHaveTextContent(
       String(summary.total_alerts),
     )
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
@@ -150,7 +157,7 @@ describe('ResultsOverview', () => {
     expect(alert).toHaveTextContent('Endereço IP inválido.')
     expect(alert).toHaveTextContent('E01')
     expect(alert).toHaveTextContent('req-422')
-    expect(screen.getByText('Execução #7')).toBeInTheDocument()
+    expect(screen.queryByText(/Execução #/)).not.toBeInTheDocument()
     screen.getByRole('button', { name: 'Tentar novamente' }).click()
     expect(retry).toHaveBeenCalledTimes(1)
   })
@@ -244,5 +251,107 @@ describe('ResultsOverview', () => {
     expect(
       screen.getByRole('status', { name: 'Nenhuma análise executada' }),
     ).toBeInTheDocument()
+  })
+})
+
+describe('ResultsOverview: painel de investigação', () => {
+  function withPayload(events: unknown[], executionId = 9) {
+    const state = completed(loadResponse('01_forca_bruta.json'), executionId)
+    if (state.status !== 'completed') throw new Error('unreachable')
+    return {
+      ...state,
+      result: {
+        ...state.result,
+        snapshot: { executionId, payload: { events } },
+      },
+    } satisfies AnalysisState
+  }
+
+  const events = [
+    {
+      id: 'E1',
+      timestamp: '2026-03-01T08:00:00Z',
+      source_ip: '1.1.1.1',
+      username: 'a',
+      status: 'failure',
+    },
+    {
+      id: 'E2',
+      timestamp: '2026-03-01T08:07:00Z',
+      source_ip: '1.1.1.1',
+      username: 'a',
+      status: 'success',
+    },
+    { id: 'E3', timestamp: 'nope', status: 'failure' },
+  ]
+
+  it('gráfico: role img descritivo, UTC, tabela alternativa e ignorados', () => {
+    view(withPayload(events))
+    const chart = screen.getByRole('img', {
+      name: /Autenticações por intervalo/,
+    })
+    expect(chart).toHaveAccessibleName(/1 sucesso e 1 falha/)
+    expect(screen.getByText(/horário UTC/)).toBeInTheDocument()
+    expect(
+      screen.getByText('1 evento ignorado', { exact: false }),
+    ).toBeInTheDocument()
+    const table = screen.getByRole('table', { hidden: true })
+    expect(within(table).getAllByRole('row', { hidden: true })).toHaveLength(
+      1 + 8,
+    )
+    // Evolução é o padrão; a legenda é curta e igual nos dois modos.
+    const legend = screen.getByRole('list', { name: 'Legenda do gráfico' })
+    expect(within(legend).getByText('Sucessos')).toBeInTheDocument()
+    expect(within(legend).getByText('Falhas')).toBeInTheDocument()
+  })
+
+  it('payload sem eventos úteis: mensagem em vez do gráfico, sem quebrar', () => {
+    view(withPayload([null, 7]))
+    expect(screen.queryByRole('img')).not.toBeInTheDocument()
+    expect(
+      screen.getByText(/Nenhum evento com horário válido/),
+    ).toBeInTheDocument()
+  })
+
+  it('lote e execução: origem, HTTP e X-Request-ID', () => {
+    render(
+      <ResultsOverview
+        state={withPayload(events, 21)}
+        batchLabel="Amostra 01"
+      />,
+    )
+    const region = screen.getByRole('heading', { name: 'Lote e execução' })
+      .parentElement as HTMLElement
+    expect(within(region).getByText('Amostra 01')).toBeInTheDocument()
+    expect(within(region).getByText('200')).toBeInTheDocument()
+    expect(within(region).getByText('req-ok-1')).toBeInTheDocument()
+    expect(within(region).getByText('#21')).toBeInTheDocument()
+  })
+
+  it('resumo de alertas: "Ver todos os alertas" só quando há callback', () => {
+    const onOpenAlerts = vi.fn()
+    const { unmount } = view(withPayload(events))
+    expect(
+      screen.getByRole('heading', { name: /Alertas da execução.*1 alerta/ }),
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', { name: 'Ver todos os alertas' }),
+    ).not.toBeInTheDocument()
+    unmount()
+    render(
+      <ResultsOverview
+        state={withPayload(events)}
+        onOpenAlerts={onOpenAlerts}
+      />,
+    )
+    screen.getByRole('button', { name: 'Ver todos os alertas' }).click()
+    expect(onOpenAlerts).toHaveBeenCalledTimes(1)
+  })
+
+  it('sem alertas: não mostra resumo de alertas', () => {
+    view(completed(loadResponse('05_sem_alertas.json')))
+    expect(
+      screen.queryByRole('heading', { name: /Alertas da execução/ }),
+    ).not.toBeInTheDocument()
   })
 })

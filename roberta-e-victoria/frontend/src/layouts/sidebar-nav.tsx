@@ -83,9 +83,7 @@ export function SidebarNav({
                       onSelect={() => onSelect(viewId)}
                       count={viewId === 'alerts' ? alertCount : undefined}
                       countNoun={viewId === 'alerts' ? ALERT_NOUN : undefined}
-                      status={
-                        viewId === 'validation' ? validationStatus : undefined
-                      }
+                      status={viewId === 'panel' ? validationStatus : undefined}
                     />
                   </li>
                 ))}

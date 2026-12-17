@@ -13,7 +13,7 @@ function renderCollapsed() {
     <SidebarNav
       variant="rail"
       collapsed
-      activeView="batch"
+      activeView="panel"
       onSelect={() => {}}
       alertCount={3}
       validationStatus="diverged"
@@ -114,7 +114,7 @@ describe('NavTooltip · BUG-001 (rolagem horizontal na sidebar recolhida)', () =
       <SidebarNav
         variant="rail"
         collapsed={false}
-        activeView="batch"
+        activeView="panel"
         onSelect={() => {}}
       />,
     )
@@ -124,7 +124,7 @@ describe('NavTooltip · BUG-001 (rolagem horizontal na sidebar recolhida)', () =
       <SidebarNav
         variant="drawer"
         collapsed
-        activeView="batch"
+        activeView="panel"
         onSelect={() => {}}
       />,
     )

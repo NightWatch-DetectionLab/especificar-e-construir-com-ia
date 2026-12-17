@@ -1,13 +1,15 @@
 import {
-  ClipboardCheck,
   FileJson,
-  Gauge,
+  LayoutDashboard,
+  Orbit,
   Rows3,
+  SlidersHorizontal,
   Telescope,
   type LucideIcon,
 } from 'lucide-react'
 
-export type ViewId = 'batch' | 'result' | 'alerts' | 'events' | 'validation'
+export type ViewId =
+  'panel' | 'events' | 'alerts' | 'observatory' | 'rules' | 'samples'
 
 export interface ViewDefinition {
   id: ViewId
@@ -22,19 +24,39 @@ export interface NavGroupDefinition {
 }
 
 export const VIEWS: Record<ViewId, ViewDefinition> = {
-  batch: { id: 'batch', title: 'Lote', icon: FileJson },
-  result: { id: 'result', title: 'Resultado', icon: Gauge },
-  alerts: { id: 'alerts', title: 'Alertas e evidências', icon: Telescope },
+  panel: { id: 'panel', title: 'Painel', icon: LayoutDashboard },
   events: { id: 'events', title: 'Eventos', icon: Rows3 },
-  validation: {
-    id: 'validation',
-    title: 'Validação de cenário',
-    icon: ClipboardCheck,
+  alerts: { id: 'alerts', title: 'Alertas', icon: Telescope },
+  observatory: { id: 'observatory', title: 'Observatório', icon: Orbit },
+  rules: {
+    id: 'rules',
+    title: 'Regras de detecção',
+    icon: SlidersHorizontal,
   },
+  samples: { id: 'samples', title: 'Amostras e importação', icon: FileJson },
 }
 
-export const NAV_GROUPS: readonly NavGroupDefinition[] = [
-  { id: 'analysis', label: 'Análise', views: ['batch', 'result'] },
-  { id: 'investigation', label: 'Investigação', views: ['alerts', 'events'] },
-  { id: 'verification', label: 'Verificação', views: ['validation'] },
-]
+/**
+ * O Observatório só entra na navegação de produção quando estiver operacional
+ * (grafo interativo integrado e verificado). Enquanto for `false`, a visão
+ * existe no tipo, mas não aparece no menu nem pode ser ativada.
+ */
+export const OBSERVATORY_OPERATIONAL = true
+
+export function buildNavGroups(
+  observatoryOperational: boolean,
+): readonly NavGroupDefinition[] {
+  return [
+    { id: 'analysis', label: 'Análise', views: ['panel', 'events'] },
+    {
+      id: 'investigation',
+      label: 'Investigação',
+      views: observatoryOperational ? ['alerts', 'observatory'] : ['alerts'],
+    },
+    { id: 'lab', label: 'Laboratório', views: ['rules', 'samples'] },
+  ]
+}
+
+export const NAV_GROUPS: readonly NavGroupDefinition[] = buildNavGroups(
+  OBSERVATORY_OPERATIONAL,
+)

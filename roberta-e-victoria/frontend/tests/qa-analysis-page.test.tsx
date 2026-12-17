@@ -44,14 +44,43 @@ function installFetch(analyze: (init: RequestInit) => Response) {
 
 const respond01 = () => json(readExample('responses', '01_forca_bruta.json'))
 
-const pickSample = (name: RegExp) =>
+const navTo = (name: RegExp) =>
+  fireEvent.click(
+    within(
+      screen.getByRole('navigation', { name: 'Navegação principal' }),
+    ).getByRole('button', { name }),
+  )
+const pickSample = (name: RegExp) => {
+  navTo(/^Amostras e importação/)
   fireEvent.click(screen.getByRole('radio', { name }))
-const goTo = (name: string) =>
-  fireEvent.click(screen.getByRole('button', { name: new RegExp(name) }))
+}
+const goTo = (name: string) => {
+  switch (name) {
+    case 'Lote':
+      return navTo(/^Amostras e importação/)
+    case 'Regras':
+      return navTo(/^Regras de detecção/)
+    case 'Resultado':
+      navTo(/^Painel/)
+      return fireEvent.click(screen.getByRole('tab', { name: /^Visão geral/ }))
+    case 'Alertas e evidências':
+      return navTo(/^Alertas/)
+    case 'Validação de cenário':
+      navTo(/^Painel/)
+      return fireEvent.click(
+        screen.getByRole('tab', { name: /^Validação de cenário/ }),
+      )
+    default:
+      return navTo(new RegExp(`^${name}`))
+  }
+}
 const run = () =>
-  fireEvent.click(screen.getByRole('button', { name: /Executar análise/ }))
+  fireEvent.click(
+    screen.getAllByRole('button', { name: /Executar análise/ })[0]!,
+  )
 
 function chooseFile(content: string, name = 'lote.json') {
+  navTo(/^Amostras e importação/)
   fireEvent.change(screen.getByLabelText(/Importar arquivo JSON/), {
     target: {
       files: [new File([content], name, { type: 'application/json' })],
@@ -210,7 +239,7 @@ describe('QA · estados válidos não usam role="alert"', () => {
     const cancel = await screen.findByRole('button', { name: 'Cancelar' })
     fireEvent.click(cancel)
     expect(
-      await screen.findByRole('button', { name: /Executar análise/ }),
+      (await screen.findAllByRole('button', { name: /Executar análise/ }))[0]!,
     ).toBeEnabled()
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
@@ -249,7 +278,7 @@ describe('QA · lote inválido importado como arquivo (amostra 06)', () => {
       fetchMock.mock.calls.filter(([u]) => String(u).endsWith('/analyze')),
     ).toHaveLength(0)
     expect(
-      screen.getByRole('button', { name: /Executar análise/ }),
+      screen.getAllByRole('button', { name: /Executar análise/ })[0]!,
     ).toBeDisabled()
   })
 })

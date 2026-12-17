@@ -10,7 +10,11 @@ function isFoundationRequested(): boolean {
 export function App() {
   return (
     <MotionConfig reducedMotion="user">
-      {isFoundationRequested() ? <FoundationPage /> : <AnalysisPage />}
+      {isFoundationRequested() ? (
+        <FoundationPage />
+      ) : (
+        <AnalysisPage autoStartDemo />
+      )}
     </MotionConfig>
   )
 }

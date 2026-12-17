@@ -37,7 +37,12 @@ export function NavItem({
       ? undefined
       : `${count} ${count === 1 ? (countNoun?.singular ?? 'item') : (countNoun?.plural ?? 'itens')}`
   const statusText = status ? STATUS_TEXT[status] : undefined
-  const tooltip = [view.title, countText, statusText]
+  // O selo é do cenário (validação), não do Painel inteiro: o texto longo
+  // desfaz a ambiguidade para leitores de tela e para o tooltip.
+  const statusLong = statusText
+    ? `cenário ${statusText.toLowerCase()}`
+    : undefined
+  const tooltip = [view.title, countText, statusLong]
     .filter(Boolean)
     .join(' · ')
 
@@ -62,9 +67,7 @@ export function NavItem({
       <span className={cn(collapsed ? 'sr-only' : 'min-w-0 flex-1')}>
         {view.title}
         {countText ? <span className="sr-only">, {countText}</span> : null}
-        {statusText && collapsed ? (
-          <span className="sr-only">, {statusText}</span>
-        ) : null}
+        {statusLong ? <span className="sr-only">, {statusLong}</span> : null}
       </span>
 
       {!collapsed && count !== undefined ? (
@@ -76,7 +79,10 @@ export function NavItem({
         </span>
       ) : null}
       {!collapsed && statusText ? (
-        <span className="type-badge rounded-sm bg-nav-badge-bg px-1.5 text-nav-badge-text">
+        <span
+          aria-hidden="true"
+          className="type-badge rounded-sm bg-nav-badge-bg px-1.5 text-nav-badge-text"
+        >
           {statusText}
         </span>
       ) : null}
