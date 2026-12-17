@@ -226,3 +226,21 @@ describe('Prévia do lote', () => {
     expect(buildBatchPreview(expectOk('[]'), null).totalEvents).toBe(0)
   })
 })
+
+describe('Importação de JSON com aninhamento extremo (SEC-01)', () => {
+  const deepBody = (depth: number) =>
+    `{"events":[],"extra":${'['.repeat(depth)}${']'.repeat(depth)}}`
+
+  it.each([5000, 20000])(
+    'devolve falha de importação em vez de lançar com %i níveis',
+    (depth) => {
+      const error = expectFailure(deepBody(depth))
+      expect(error.cause).toBe('unsupported-shape')
+      expect(error.message).toMatch(/aninhad/i)
+    },
+  )
+
+  it('continua aceitando um aninhamento moderado', () => {
+    expectOk(deepBody(100))
+  })
+})
