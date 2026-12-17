@@ -16,7 +16,7 @@ Acesse `http://127.0.0.1:5173`. A porta 5173 é estrita para manter a origem de 
 
 Copie `.env.example` para `.env.local` (`Copy-Item .env.example .env.local`): ele define `VITE_API_BASE_URL=http://127.0.0.1:8000`. Sem essa variável o cliente HTTP não tem URL base e a interface avisa `Configure VITE_API_BASE_URL`. Variáveis `VITE_*` são públicas e podem aparecer no código entregue ao navegador. Reserve-as a valores públicos.
 
-Para usar a interface, suba a API antes (na raiz do projeto: `python -m uvicorn backend.main:app`; ver o [README do projeto](../README.md)). Ao abrir, o Painel executa uma vez a amostra oficial 04 pela API real (ADR-FE-19). Com a API parada, a interface avisa e não inventa resultados; os testes automatizados (`npm run test`) não dependem da API. O backend aceita as origens `http://localhost:5173` e `http://127.0.0.1:5173` por padrão (`NIGHTWATCH_CORS_ORIGINS`).
+Para usar a interface, suba a API antes (na raiz do projeto: `python -m uvicorn backend.main:app`; ver o [README do projeto](../README.md)). Ao abrir, o Painel executa uma vez a amostra oficial 04 pela API real (ADR-FE-19). Com a API parada, a interface avisa e não inventa resultados; os testes automatizados (`npm run test`) não dependem da API. O backend aceita por padrão as origens das portas 5173 (`npm run dev`) e 4173 (`npm run preview`), em `localhost` e `127.0.0.1` (`NIGHTWATCH_CORS_ORIGINS`).
 
 ## Scripts
 

@@ -232,6 +232,36 @@ def test_erro_inesperado_retorna_500_sem_detalhes_internos(client, monkeypatch):
     assert response.headers["access-control-allow-origin"] == "http://localhost:5173"
 
 
+def test_erro_fora_da_analise_retorna_500_com_cors_e_request_id(client, monkeypatch):
+    """Sem CORS o navegador esconde a resposta e o frontend só vê "falha de comunicação"."""
+
+    def explode():
+        raise RuntimeError("segredo interno: /srv/app/backend/x.py linha 42")
+
+    monkeypatch.setattr(routes, "perf_counter", explode)
+    response = client.post(
+        "/api/analyze",
+        json={"events": concept_sample()},
+        headers={"Origin": "http://localhost:5173"},
+    )
+
+    assert_error(response, 500, "INTERNAL_ERROR")
+    assert "segredo" not in response.text
+    assert response.headers["access-control-allow-origin"] == "http://localhost:5173"
+    assert len(response.headers["x-request-id"]) == 32
+
+
+def test_corpo_que_nao_e_utf8_retorna_400_invalid_json(client):
+    response = client.post(
+        "/api/analyze",
+        content=b'{"events": ["\xff"]}',
+        headers={"Content-Type": "application/json"},
+    )
+    error = assert_error(response, 400, "INVALID_JSON")
+    assert "Nenhuma regra foi executada" in error["message"]
+    assert "UTF-8" in error["details"][0]["message"]
+
+
 def test_rota_inexistente_retorna_404_padronizado(client):
     assert_error(client.get("/api/inexistente"), 404, "NOT_FOUND")
 
@@ -242,17 +272,27 @@ def test_metodo_nao_permitido_retorna_405_padronizado(client):
     assert response.headers["allow"] == "POST"
 
 
-def test_cors_permite_a_origem_do_frontend(client):
+@pytest.mark.parametrize(
+    "origin",
+    [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        # `npm run preview` (build do frontend) serve na porta 4173.
+        "http://localhost:4173",
+        "http://127.0.0.1:4173",
+    ],
+)
+def test_cors_permite_a_origem_do_frontend(client, origin):
     response = client.options(
         "/api/analyze",
         headers={
-            "Origin": "http://localhost:5173",
+            "Origin": origin,
             "Access-Control-Request-Method": "POST",
             "Access-Control-Request-Headers": "content-type",
         },
     )
     assert response.status_code == 200
-    assert response.headers["access-control-allow-origin"] == "http://localhost:5173"
+    assert response.headers["access-control-allow-origin"] == origin
 
 
 def test_cors_nao_libera_origens_desconhecidas(client):

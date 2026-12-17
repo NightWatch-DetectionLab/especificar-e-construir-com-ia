@@ -8,7 +8,7 @@ from uuid import uuid4
 from starlette.datastructures import Headers, MutableHeaders
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
-from backend.api.errors import payload_too_large_response
+from backend.api.errors import internal_error_response, payload_too_large_response
 
 logger = logging.getLogger("nightwatch")
 
@@ -62,7 +62,13 @@ def _replay(body: bytes, receive: Receive) -> Receive:
 
 
 class RequestLogMiddleware:
-    """Registra método, rota, status e duração. Nunca registra o corpo da requisição."""
+    """Registra método, rota, status e duração. Nunca registra o corpo da requisição.
+
+    Também converte erros inesperados em 500 `INTERNAL_ERROR`. Fazer isso aqui, e não só
+    no tratador de `Exception` do FastAPI (que roda fora de todos os middlewares), garante
+    que a resposta passe pelo CORS e leve o X-Request-ID; sem o CORS o navegador esconde
+    a resposta e o frontend só vê uma falha de comunicação.
+    """
 
     def __init__(self, app: ASGIApp) -> None:
         self.app = app
@@ -76,16 +82,25 @@ class RequestLogMiddleware:
         scope.setdefault("state", {})["request_id"] = request_id
         started = perf_counter()
         status_code = 500
+        response_started = False
 
         async def send_with_request_id(message: Message) -> None:
-            nonlocal status_code
+            nonlocal status_code, response_started
             if message["type"] == "http.response.start":
+                response_started = True
                 status_code = message["status"]
                 MutableHeaders(scope=message).append("X-Request-ID", request_id)
             await send(message)
 
         try:
             await self.app(scope, receive, send_with_request_id)
+        except Exception:
+            if response_started:
+                raise
+            logger.exception(
+                "unexpected_error request_id=%s path=%s", request_id, scope.get("path")
+            )
+            await internal_error_response()(scope, receive, send_with_request_id)
         finally:
             logger.info(
                 json.dumps(

@@ -57,16 +57,24 @@ def payload_too_large_response(max_bytes: int) -> JSONResponse:
     )
 
 
+def internal_error_response() -> JSONResponse:
+    return error_response(500, "INTERNAL_ERROR", "Erro interno inesperado. Tente novamente.")
+
+
+def _invalid_json_response(details: list[ErrorDetail]) -> JSONResponse:
+    return error_response(
+        400,
+        "INVALID_JSON",
+        "JSON malformado: o corpo da requisição não pôde ser interpretado. "
+        "Nenhuma regra foi executada.",
+        details,
+    )
+
+
 async def _handle_request_validation(request: Request, exc: RequestValidationError) -> JSONResponse:
     errors = exc.errors()
     if is_malformed_json(errors):
-        return error_response(
-            400,
-            "INVALID_JSON",
-            "JSON malformado: o corpo da requisição não pôde ser interpretado. "
-            "Nenhuma regra foi executada.",
-            describe_errors(errors, None),
-        )
+        return _invalid_json_response(describe_errors(errors, None))
     return validation_error_response(describe_errors(errors, exc.body))
 
 
@@ -89,6 +97,12 @@ async def _handle_processing_error(request: Request, exc: AnalysisProcessingErro
 
 
 async def _handle_http_exception(request: Request, exc: StarletteHTTPException) -> JSONResponse:
+    if exc.status_code == 400:
+        # O FastAPI só levanta 400 quando não consegue ler o corpo como texto
+        # (o JSON com sintaxe errada vira RequestValidationError, tratado acima).
+        return _invalid_json_response(
+            [ErrorDetail(message="Codificação inválida: envie o JSON em UTF-8.")]
+        )
     code, message = _HTTP_ERRORS.get(
         exc.status_code, ("HTTP_ERROR", "Não foi possível atender à requisição.")
     )
@@ -96,8 +110,10 @@ async def _handle_http_exception(request: Request, exc: StarletteHTTPException) 
 
 
 async def _handle_unexpected(request: Request, exc: Exception) -> JSONResponse:
+    """Última rede de proteção. Erros dentro da aplicação são tratados antes, no
+    `RequestLogMiddleware`, para que a resposta passe pelo CORS e leve o X-Request-ID."""
     logger.error("unexpected_error path=%s", request.url.path, exc_info=exc)
-    return error_response(500, "INTERNAL_ERROR", "Erro interno inesperado. Tente novamente.")
+    return internal_error_response()
 
 
 def register_exception_handlers(app: FastAPI) -> None:

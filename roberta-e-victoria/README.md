@@ -119,7 +119,7 @@ pela API real (ADR-FE-19); com a API parada, ele avisa e não inventa resultado.
 | Onde | Variável | Padrão | Uso |
 |---|---|---|---|
 | Frontend (`frontend/.env.local`, a partir de `frontend/.env.example`) | `VITE_API_BASE_URL` | exemplo: `http://127.0.0.1:8000` (sem valor padrão no código) | URL base da API. Variáveis `VITE_*` são públicas |
-| Backend | `NIGHTWATCH_CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Origens permitidas, separadas por vírgula |
+| Backend | `NIGHTWATCH_CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173` | Origens permitidas, separadas por vírgula (5173: `npm run dev`; 4173: `npm run preview`) |
 | Backend | `NIGHTWATCH_LOG_LEVEL` | `INFO` | `DEBUG`, `INFO`, `WARNING` ou `ERROR` |
 
 O backend **não tem `.env.example`**: as duas variáveis são opcionais e, se quiser defini-las,
@@ -274,7 +274,7 @@ A resposta traz `validation` com `missing` (esperados não detectados) e `unexpe
 (detectados não esperados) por regra.
 
 **Configurar o ambiente** — as variáveis são opcionais: `NIGHTWATCH_CORS_ORIGINS` (origens do
-frontend, separadas por vírgula; padrão `http://localhost:5173,http://127.0.0.1:5173`) e
+frontend, separadas por vírgula; padrão: as portas 5173 e 4173 de `localhost` e `127.0.0.1`) e
 `NIGHTWATCH_LOG_LEVEL` (padrão `INFO`). O backend lê um `.env` na pasta onde a API é iniciada,
 mas **não há `.env.example` no backend** (o texto original mandava copiá-lo; não existe). Só o
 frontend tem `frontend/.env.example`.

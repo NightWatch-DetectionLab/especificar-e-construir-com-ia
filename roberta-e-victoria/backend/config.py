@@ -36,7 +36,10 @@ class Settings(BaseSettings):
 
     model_config = SettingsConfigDict(env_prefix="NIGHTWATCH_", env_file=".env", extra="ignore")
 
-    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    # 5173: `npm run dev`; 4173: `npm run preview` (build do frontend).
+    cors_origins: str = (
+        "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173"
+    )
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
 
     @property

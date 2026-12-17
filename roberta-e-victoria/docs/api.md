@@ -209,7 +209,7 @@ Toda resposta de erro tem o mesmo formato:
 
 | HTTP | `code` | Quando |
 |---|---|---|
-| 400 | `INVALID_JSON` | O corpo não é um JSON válido |
+| 400 | `INVALID_JSON` | O corpo não é um JSON válido (sintaxe errada ou texto fora de UTF-8) |
 | 413 | `PAYLOAD_TOO_LARGE` | Corpo acima de 2 MiB (verificado antes do parse) |
 | 422 | `VALIDATION_ERROR` | Campo ausente, extra ou inválido; IP, timestamp ou status inválido; `id` repetido; mais de 10.000 eventos; parâmetro fora dos limites; corpo sem `events` |
 | 404 | `NOT_FOUND` | Rota inexistente |
