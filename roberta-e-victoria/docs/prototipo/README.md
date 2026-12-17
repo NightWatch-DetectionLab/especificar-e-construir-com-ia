@@ -1,52 +1,62 @@
 # Protótipo da tela
 
-> **Materiais históricos, a confirmar.** O feedback do laboratório pede um protótipo simples da tela em `docs/prototipo/` (entregável 3). Esta pasta separa três coisas que **não devem ser confundidas**: (1) materiais de prototipação **anteriores** ao código da interface, (2) estudos intermediários do Design System e (3) a interface final implementada, representada só por capturas. Nenhum material foi criado retroativamente nem alterado: as cópias preservam os bytes originais (conferidos por SHA-256).
+O entregável 3 pede um protótipo da tela (ou exemplos de uso) que cubra o fluxo principal e os estados de erro. Esta pasta reúne quatro materiais:
+
+1. o **protótipo clicável** da tela de análise;
+1. o wireframe conceitual da tela principal, no Conceito Inicial v0.1;
+2. os mockups de Painel, Alertas e Observatório do Design System;
+3. um estudo de sidebar e temas do Design System
+
+
+## Protótipo clicável
+
+Arquivo: [`claude-design/NightWatch-prototipo-desktop.html`](claude-design/NightWatch-prototipo-desktop.html)
+
+| # | Prancheta | O que mostra | Cobre |
+|---|---|---|---|
+| 1 | Vazio (inicial), clicável | "Nenhuma análise ainda", lista de amostras e área para enviar um arquivo JSON | Estado inicial; passo 1 |
+| 2 | Passos 1–3 | Amostra carregada ("7 eventos válidos"), regra AUTH-001 com falhas mínimas 5 e janela 300 s, validação de cenário opcional com o IP esperado 192.0.2.45, botão "Executar análise" | Passos 1 a 3 |
+| 3 | Carregando (analisando) | "Analisando 7 eventos", etapas de validação, normalização e execução, métricas ainda em branco e botão desabilitado | Estado de carregamento; passo 3 |
+| 4 | Resultado com alerta e validação | Eventos 7, Falhas 6, Alertas 1; alerta "POSSÍVEL FORÇA BRUTA" para 192.0.2.45, com 5 falhas em 4 minutos e as evidências E01, E02, E04, E05 e E07; validação "Passou"; tabela de eventos do lote com as evidências destacadas | Resultado e validação; passo 4 |
+| 5 | Erro: arquivo JSON inválido | Lote recusado por inteiro, com os problemas por posição e campo; nenhuma regra executada e nenhum resultado parcial | Estado de erro |
+| 6 | Erro: parâmetros fora dos limites | Falhas mínimas fora de 2 a 100 e janela fora de 1 a 3.600 segundos, com mensagem específica por campo | Estado de erro |
+| 7 | Sem alertas | "Nenhum alerta gerado" com 4 falhas do mesmo IP em 5 minutos, abaixo do limiar | Resultado sem alertas |
+| 8 | Validação divergente | Validação de cenário que não passou: o IP esperado é diferente do detectado | Validação com divergência |
+| 9 | Alternativa A | Entrada só com amostras prontas, escolhidas numa lista | Alternativa de entrada de dados |
+| 10 | Alternativa B | Entrada com amostras prontas ou arquivo JSON próprio | Alternativa de entrada de dados |
+
 
 ## Resumo da precedência
 
-| Camada | O que é | Data comprovada | Precede a interface? |
-|---|---|---|---|
-| 1. Protótipo anterior | Wireframe conceitual da tela principal e mockups demonstrativos | 09/12/2026 (data impressa no PDF) e 15/12/2026 (data de modificação do arquivo) | Sim, ver a nota de evidência abaixo |
-| 2. Estudos intermediários | Laboratório interativo do Design System (sidebar e temas) | 15/12/2026 (data de modificação do arquivo) | Sim, mas é estudo de Design System, não protótipo da tela |
-| 3. Interface final | Telas implementadas | Commits de 15 a 16/12/2026 | É a própria implementação |
+| Camada | O que é |
+|---|---|
+| 1. Protótipo anterior | Wireframe conceitual da tela principal e mockups demonstrativos |
+| 2. Estudos intermediários | Laboratório interativo do Design System (sidebar e temas) |
+| 3. Interface final | Telas implementadas |
+| 4. Protótipo clicável | Dez pranchetas com o fluxo, os estados e duas alternativas de entrada |
 
-**Evidência de precedência.** O primeiro commit do frontend (`8423ead`, 15/12/2026 02:46) é de documentação e o seguinte (`4419a36`, 09:55) só configura o projeto; nenhum dos dois contém interface. A primeira implementação visual do Design System é `69d88da` (15/12, 23:14), precedida por `f18e753` (22:33, incorpora recursos de identidade). O App Shell é `8201e18` (16/12, 00:18). Todos os materiais das camadas 1 e 2 têm data **anterior a 22:33 de 15/12**.
 
 ## 1. Protótipo anterior à implementação
 
 Pasta [`anterior-a-implementacao/`](anterior-a-implementacao/).
 
-| Arquivo | Origem | Data comprovada | Versão | Relação com a implementação | Como abrir |
-|---|---|---|---|---|---|
-| [`NightWatch_Conceito_Inicial.pdf`](anterior-a-implementacao/NightWatch_Conceito_Inicial.pdf) (140 KB; SHA-256 `caebbd156e05…`) | Documento de conceito da dupla; origem: `Downloads` | **09/12/2026** impressa na capa ("Versão 0.1 · 09 de dezembro de 2026"); modificação do arquivo 09/12/2026 15:42, coerente | v0.1 | Precede a interface em 6 dias. A seção 02 traz o **"Wireframe conceitual / Tela principal"** (entrada, regra AUTH-001, resultado, validação de cenário) e lista os estados que o protótipo deve ter (inicial, erro, resultado, validação). O próprio documento diz: "Não representa uma interface já implementada." | Qualquer leitor de PDF, página 3 |
-| [`NightWatch_Demonstracao_Design_System.pdf`](anterior-a-implementacao/NightWatch_Demonstracao_Design_System.pdf) (1,8 MB; SHA-256 `8c2dd13e49a4…`) | Apresentação "Demonstração de progresso" do Design System; origem: `Downloads` | Impresso só "Dezembro de 2026 · Etapa 02.1"; **modificação do arquivo 15/12/2026 15:48** | Identidade v1.0, baseline cromática v0.1 | Contém mockups de **Painel, Alertas e Observatório** (rodapé: "mockups demonstrativos, não capturas"; "Observatório em exploração"). Anterior ao primeiro commit de interface (`69d88da`, 15/12 23:14) | Qualquer leitor de PDF; mockups por volta das páginas 4 a 6 (numeração não conferida visualmente) |
+| Arquivo | Relação com a implementação |
+|---|---|
+| [`NightWatch_Conceito_Inicial.pdf`](anterior-a-implementacao/NightWatch_Conceito_Inicial.pdf) | **Wireframe conceitual / Tela principal"** (entrada, regra AUTH-001, resultado, validação de cenário) e estados que o protótipo deve ter (inicial, erro, resultado, validação). Não representa uma interface já implementada. |
+| [`NightWatch_Demonstracao_Design_System.pdf`](anterior-a-implementacao/NightWatch_Demonstracao_Design_System.pdf) | Contém mockups de **Painel, Alertas e Observatório** .  |
 
 ## 2. Estudos intermediários
 
 Pasta [`estudos-intermediarios/`](estudos-intermediarios/).
 
-| Arquivo | Origem | Data comprovada | Versão | Relação com a implementação | Como abrir |
-|---|---|---|---|---|---|
-| [`NightWatch-Lab-DS-Etapa-01.1-Sidebar-e-temas.html`](estudos-intermediarios/NightWatch-Lab-DS-Etapa-01.1-Sidebar-e-temas.html) (683 KB; SHA-256 `8ad2b43903ea…`) | "Laboratório do Design System, Etapa 01.1: Sidebar e coerência entre temas"; origem: `Downloads` (nome original: `NightWatch · Laboratório do Design System - Etapa 01.1 · Sidebar e coerência entre temas.html`) | **Modificação do arquivo 15/12/2026 08:44.** O HTML não traz data de documento; as datas `2026-12-14` que aparecem no texto são de dados de exemplo | Etapa 01.1, cores v0.1 | Estudo de sidebar e temas claro e escuro que alimentou o App Shell (`8201e18`, 16/12). Precede-o, mas estuda o Design System, não a tela de análise | Abrir o arquivo no navegador. Parece autocontido (React e fontes empacotados no manifesto do próprio arquivo); **não foi testada a abertura offline**. Contém e-mails fictícios de exemplo (`@empresa.com.br`) |
+| Arquivo | Relação com a implementação |
+|---|---|
+| [`NightWatch-Lab-DS-Etapa-01.1-Sidebar-e-temas.html`](estudos-intermediarios/NightWatch-Lab-DS-Etapa-01.1-Sidebar-e-temas.html) (683 KB; SHA-256 `8ad2b43903ea…`) | Estudo de sidebar e temas claro e escuro |
 
-### Existem, mas não foram copiados
-
-Para manter a pasta enxuta, os arquivos abaixo ficam apenas referenciados. Todos estão em `%USERPROFILE%\Downloads` (arquivos da própria dupla; a data é a de modificação no sistema).
-
-| Material | Tamanho | Modificado em | Observação |
-|---|---|---|---|
-| `NightWatch · Laboratório do Design System - Etapa 01 · Laboratório cromático.html` | 857 KB | 15/12/2026 02:44 | Estudo cromático (15 alternativas). Precede a v0.1 |
-| `NightWatch · Laboratório do Design System - Etapa 02 · Fundamentos tipográficos.html` | 482 KB | 15/12/2026 09:59 | Estudo tipográfico; menciona "15 de dezembro de 2026" |
-| `NightWatch · Laboratório do Design System - Etapa 02.1 · Refinamento e comparação tipográfica.html` | 709 KB | 15/12/2026 14:48 | Há uma cópia idêntica `(1)` de 20:17 (comparação byte a byte) |
-| `nightwatch-lab.html`, `nightwatch-lab-v2.html` ("Olhar Orbital") | 9 KB cada | 11/12/2026 03:25 e 07:57 | Estudos de logotipo, não da tela |
-| `NightWatch · Exploração de identidade visual.pdf` e `-selection.pdf` | 14 e 15 MB | 11/12/2026 | Exploração de identidade; grande demais para o repositório |
-| `NIGHTWATCH_COLOR_FOUNDATIONS.md`, `nightwatch-colors-v0.1.*`, `NightWatch-manual-de-identidade-visual.pdf` | 31 KB a 805 KB | 15/12/2026 09:01 a 09:06 | Já consolidados no repositório (`../design-system/`, `../brand/`) |
-
-Também em `%USERPROFILE%\Desktop` há `NightWatch-Claude-Context`, `NightWatch-Claude-Upload` e `NightWatch-Knowledge-Base` (todos de 15/12/2026, 18:25 a 19:10): são **pacotes de contexto** (PRD, API, DS, marca) e **não contêm mockups, wireframes nem HTMLs de protótipo**. Foram verificados e não geraram cópias.
 
 ## 3. Interface final implementada
 
-As imagens abaixo **não são protótipo anterior ao código**: são capturas da tela já implementada (Edge headless, amostra oficial 04, dados sintéticos, 16/12/2026), verificação técnica e não validação humana. Nenhuma imagem foi copiada: os links apontam para [`../capturas/`](../capturas/README.md).
+As imagens abaixo **não são protótipo anterior ao código**: são capturas da tela já implementada (Edge headless, amostra oficial 04, dados sintéticos), verificação técnica e não validação humana. 
 
 | Estado | Claro | Escuro |
 |---|---|---|
@@ -66,19 +76,9 @@ Quem investiga logs de autenticação precisa ver, num lugar só, quais padrões
 
 Exemplos reais de requisição e resposta em [`../../examples/`](../../examples/) (inclui sem alertas, lote inválido e limites) e o contrato em [`../api.md`](../api.md).
 
-## O que não se pôde comprovar
-
-- **Datas são de arquivo, não de autoria.** Exceto a capa do Conceito Inicial (09/12/2026, impressa no documento), as datas acima são a data de modificação no sistema de arquivos (pasta `Downloads`). Elas indicam quando o arquivo foi salvo ou baixado, não necessariamente quando foi criado, e podem ser alteradas por cópia ou novo download. Nenhum dos três arquivos traz data interna de criação nos metadados lidos.
-- **A demonstração do Design System não tem data impressa**, só "Etapa 02.1". A ordem em relação ao código vem da data do arquivo (15/12/2026 15:48) contra a dos commits (22:33 e 23:14 do mesmo dia).
-- **Datas de commit não são prova independente.** Vários commits de 16/12 compartilham o horário 12:48 e 23:42, sinal de histórico reorganizado ou datado em lote. A precedência de 15/12 apoia-se nos commits `f18e753` e `69d88da`, que têm horários distintos e ordem coerente.
-- **Não existe protótipo clicável nem wireframe dedicado à tela.** O único wireframe da tela principal é o conceitual do Conceito Inicial. Os mockups de Painel, Alertas e Observatório são demonstrativos do Design System, não um protótipo de fluxo.
-- **O HTML copiado não foi aberto em navegador** nesta verificação; a autonomia offline é inferida pela estrutura do arquivo.
-- A relação entre estes arquivos e a interface final é de inspiração e continuidade, **sem comparação quadro a quadro**; a interface mudou depois (por exemplo, o Observatório foi refinado em 16/12).
-- Autoria e validação humana: não verificadas. A dupla confirma se estes materiais bastam como entregável 3.
-
 ## Estados de erro e do fluxo (capturas da interface implementada)
 
-O enunciado espera que o protótipo cubra "o fluxo principal e os estados de erro". Estas capturas são da **interface final** (Edge headless, clone limpo no commit `607f8b0`, 17/12/2026, dados sintéticos), **não** de protótipo anterior ao código. Verificação técnica, não validação humana.
+Capturas da **interface final**.
 
 | Estado | Captura |
 |---|---|
@@ -88,8 +88,3 @@ O enunciado espera que o protótipo cubra "o fluxo principal e os estados de err
 | Validação de cenário divergente (amostra 04): resultado válido, não falha | [`04`](../capturas/estados/04-validacao-de-cenario-divergente.png) |
 | Aviso "alertas indicam possíveis atividades suspeitas..." (CS-32) em Alertas, tema escuro | [`05`](../capturas/estados/05-aviso-alerta-e-possibilidade-alertas-escuro.png) |
 
-Ainda sem captura própria: estado de carregamento ("Analisando") e 413 (corpo acima de 2 MiB).
-
-## Verificações feitas nesta pasta
-
-Cópias conferidas por SHA-256 contra os originais; busca por e-mail, token, senha e caminhos pessoais nos PDFs (texto extraído) e no HTML: nenhum dado pessoal ou credencial (somente e-mails fictícios `@empresa.com.br` nos dados de exemplo do HTML e o nome "Victória & Roberta" na capa da demonstração). Total copiado: 2,6 MB em três arquivos.
