@@ -89,7 +89,7 @@ export function AnalysisPage({
   const [selectedAlertId, setSelectedAlertId] = useState<string | null>(null)
   const [selection, setSelection] = useState<EvidenceSelection | null>(null)
   const { state, replaceDraft, updateDraft, run, cancel } = useAnalysis()
-  const { health, retry } = useApiHealth()
+  const { health, retry, reportOffline } = useApiHealth()
 
   // Demonstração inicial: o rascunho entra no mesmo estado de análise (única
   // fonte de verdade); a execução automática acontece no máximo uma vez, só
@@ -118,6 +118,22 @@ export function AnalysisPage({
     )
       startDemo()
   }, [health.status, state.status])
+
+  // Saúde da API coerente com a análise, sem polling: falha de transporte
+  // marca offline; resposta válida de uma API tida como indisponível a
+  // reconsulta. Erros HTTP/de contrato e cancelamento não alteram a saúde.
+  const transportFailed =
+    state.status === 'failed' && state.error.kind === 'network'
+  const completedExecutionId =
+    state.status === 'completed' ? state.result.snapshot.executionId : null
+  const syncHealth = useEffectEvent(() => {
+    if (transportFailed) reportOffline()
+    else if (completedExecutionId !== null && health.status !== 'online')
+      retry()
+  })
+  useEffect(() => {
+    syncHealth()
+  }, [transportFailed, completedExecutionId])
 
   const running = state.status === 'running'
   const completed = state.status === 'completed' ? state.result : null

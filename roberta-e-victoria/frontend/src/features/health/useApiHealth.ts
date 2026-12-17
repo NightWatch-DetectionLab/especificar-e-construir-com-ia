@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { createApiClient, type ApiClient } from '@/services/api/client'
 
 export type ApiHealth =
@@ -13,16 +13,20 @@ const defaultClient = createApiClient()
 
 /**
  * Consulta `GET /api/health` pelo cliente existente ao montar e sob demanda.
- * Só lê a disponibilidade; não toca no estado da análise.
+ * Só lê a disponibilidade; não toca no estado da análise. Sem polling:
+ * `reportOffline` deixa quem observa uma falha real de comunicação (por
+ * exemplo, a análise) marcar a API como indisponível sem nova consulta.
  */
 export function useApiHealth(
   client: Pick<ApiClient, 'health'> = defaultClient,
 ) {
   const [health, setHealth] = useState<ApiHealth>({ status: 'checking' })
   const [attempt, setAttempt] = useState(0)
+  const current = useRef<AbortController | null>(null)
 
   useEffect(() => {
     const controller = new AbortController()
+    current.current = controller
     let timedOut = false
     const timer = setTimeout(() => {
       timedOut = true
@@ -50,6 +54,7 @@ export function useApiHealth(
     return () => {
       clearTimeout(timer)
       controller.abort()
+      if (current.current === controller) current.current = null
     }
   }, [client, attempt])
 
@@ -58,5 +63,15 @@ export function useApiHealth(
     setAttempt((value) => value + 1)
   }, [])
 
-  return { health, retry }
+  /**
+   * Falha real de comunicação observada fora da verificação. Cancela a
+   * consulta em andamento (o resultado dela é mais antigo que esta
+   * observação e não pode sobrescrevê-la) e marca a API como indisponível.
+   */
+  const reportOffline = useCallback(() => {
+    current.current?.abort()
+    setHealth({ status: 'offline' })
+  }, [])
+
+  return { health, retry, reportOffline }
 }
