@@ -1,9 +1,6 @@
 # Especificação: NightWatch Detection Lab
 
-> Projeto acadêmico DiverseDev (Roberta e Victória). Todos os logs, IPs e contas são sintéticos.
-> Atualizado em 17/12/2026 por decisão da Victória (autora do frontend), **sem aprovação do professor**: o frontend importa arquivo JSON próprio e executa, ao abrir, a amostra 04 como demonstração. O histórico anterior está no Git.
-> Base: `docs/prd.md`. Esta especificação descreve **o que** o produto faz e **por quê**;
-> as decisões de implementação ficam em `docs/design.md`.
+> Projeto acadêmico DiverseDev (Roberta e Victória). Todos os logs, IPs e contas são sintéticos. Base: ``docs/prd.md``. Esta especificação descreve o que o produto faz e por quê; as decisões de implementação ficam em ``docs/design.md``.
 
 ## Por quê
 
@@ -46,8 +43,8 @@ Cada evento de autenticação tem: um identificador único no lote, a data e a h
 IP de origem, a conta usada e o resultado (sucesso ou falha).
 
 Os lotes analisados são **amostras fornecidas pelo projeto** ou **arquivos JSON próprios do usuário,
-sempre com dados sintéticos**. Entre as amostras há lotes propositalmente inválidos, para demonstrar
-como o produto reage a dados com problema. Um arquivo importado é lido no navegador, enviado só para
+sempre com dados sintéticos**. O projeto também fornece um arquivo de exemplo com eventos propositalmente
+inválidos, que o usuário pode importar para ver como o produto reage a dados com problema. Um arquivo importado é lido no navegador, enviado só para
 a análise e mantido apenas em memória: nada é gravado.
 
 ## Jornadas do usuário
@@ -98,7 +95,7 @@ se comporta como imagino.
 Como usuário, quero saber exatamente o que está errado num lote inválido, para entender as
 regras de qualidade dos dados.
 
-1. O usuário escolhe uma das amostras inválidas e executa a análise.
+1. O usuário importa o arquivo de exemplo inválido fornecido pelo projeto (Jornada 5) e executa a análise.
 2. Vê que o lote inteiro foi recusado e que nenhuma regra foi executada.
 3. Vê a lista de problemas, cada um com o evento e o campo afetados.
 
@@ -112,8 +109,8 @@ cenários.
 2. A interface confere o que consegue sem a API (JSON legível, até 10.000 eventos e 2 MiB) e mostra
    qualquer falha de leitura separada dos erros de validação da API.
 3. O usuário executa a análise e vê o mesmo resultado, evidências e erros 422 das amostras.
-4. O arquivo não é gravado nem enviado a nenhum outro serviço. Os critérios são cobertos pelos
-   testes do frontend (`frontend/tests/`); a validação das regras de negócio continua só na API.
+4. O arquivo não é gravado nem enviado a nenhum outro serviço. A validação das regras de negócio
+   continua só na API.
 
 ## Critérios de sucesso
 
