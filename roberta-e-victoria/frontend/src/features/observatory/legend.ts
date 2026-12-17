@@ -5,6 +5,8 @@ import type { EdgeKind, NodeKind, ObservatoryGraph } from './types'
 export interface LegendEntry {
   readonly kind: NodeKind
   readonly label: string
+  /** Nome curto da legenda compacta do canvas (o nome completo continua em `label`). */
+  readonly shortLabel: string
   readonly shape: 'circle' | 'square' | 'diamond' | 'triangle'
   readonly texture: 'solid' | 'dots' | 'stripes' | 'ring'
   readonly description: string
@@ -14,6 +16,7 @@ export const LEGEND: readonly LegendEntry[] = [
   {
     kind: 'alert',
     label: 'Alerta',
+    shortLabel: 'Alerta',
     shape: 'diamond',
     texture: 'solid',
     description: 'Alerta gerado pela API para uma regra de detecção.',
@@ -21,6 +24,7 @@ export const LEGEND: readonly LegendEntry[] = [
   {
     kind: 'ip',
     label: 'Endereço IP',
+    shortLabel: 'IP',
     shape: 'circle',
     texture: 'ring',
     description: 'Origem (source_ip) presente nos eventos ou alertas.',
@@ -28,6 +32,7 @@ export const LEGEND: readonly LegendEntry[] = [
   {
     kind: 'account',
     label: 'Conta',
+    shortLabel: 'Conta',
     shape: 'square',
     texture: 'dots',
     description: 'Nome de usuário presente nos eventos ou alertas.',
@@ -35,6 +40,7 @@ export const LEGEND: readonly LegendEntry[] = [
   {
     kind: 'event',
     label: 'Evento',
+    shortLabel: 'Evento',
     shape: 'triangle',
     texture: 'stripes',
     description: 'Evento de autenticação do lote enviado.',
@@ -50,6 +56,60 @@ export const EDGE_LEGEND: Readonly<
   'event-ip': { label: 'Evento originado do IP', dash: 'dotted' },
   'event-account': { label: 'Evento tentou a conta', dash: 'dotted' },
 }
+
+/* Nomes em texto de forma, textura e traço: a legenda nunca depende só de cor. */
+export const SHAPE_NAME: Readonly<Record<LegendEntry['shape'], string>> = {
+  circle: 'círculo',
+  square: 'quadrado',
+  diamond: 'losango',
+  triangle: 'triângulo',
+}
+
+export const TEXTURE_NAME: Readonly<Record<LegendEntry['texture'], string>> = {
+  solid: 'preenchimento liso',
+  dots: 'pontos',
+  stripes: 'listras',
+  ring: 'anel interno',
+}
+
+export const DASH_NAME: Readonly<
+  Record<'solid' | 'dashed' | 'dotted', string>
+> = {
+  solid: 'traço contínuo',
+  dashed: 'traço tracejado',
+  dotted: 'traço pontilhado',
+}
+
+/** `stroke-dasharray` (SVG da legenda) de cada traço. */
+export const DASH_ARRAY: Readonly<
+  Record<'solid' | 'dashed' | 'dotted', string | undefined>
+> = {
+  solid: undefined,
+  dashed: '6 4',
+  dotted: '1.5 3.5',
+}
+
+/**
+ * Os três traços da legenda compacta, com o nome curto de quem os usa. Cada
+ * traço de `EDGE_LEGEND` pertence a exatamente um grupo.
+ */
+export const EDGE_DASH_SUMMARY: readonly {
+  readonly dash: 'solid' | 'dashed' | 'dotted'
+  readonly label: string
+  readonly kinds: readonly EdgeKind[]
+}[] = [
+  { dash: 'solid', label: 'Evidência citada', kinds: ['alert-event'] },
+  {
+    dash: 'dashed',
+    label: 'Alerta e IP ou conta',
+    kinds: ['alert-ip', 'alert-account'],
+  },
+  {
+    dash: 'dotted',
+    label: 'Evento e IP ou conta',
+    kinds: ['event-ip', 'event-account'],
+  },
+]
 
 export const DISCLAIMER =
   'O Observatório investiga relações entre alertas, eventos, IPs e contas. Ele não confirma invasões: cada alerta indica um possível comportamento suspeito a ser investigado.'
