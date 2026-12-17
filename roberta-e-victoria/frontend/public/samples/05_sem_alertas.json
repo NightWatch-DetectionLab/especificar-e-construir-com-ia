@@ -1,0 +1,32 @@
+{
+  "events": [
+    {
+      "id": "E01",
+      "timestamp": "2026-12-09T12:10:00Z",
+      "source_ip": "192.0.2.50",
+      "username": "paula",
+      "status": "failure"
+    },
+    {
+      "id": "E02",
+      "timestamp": "2026-12-09T12:10:20Z",
+      "source_ip": "192.0.2.50",
+      "username": "paula",
+      "status": "failure"
+    },
+    {
+      "id": "E03",
+      "timestamp": "2026-12-09T12:10:45Z",
+      "source_ip": "192.0.2.50",
+      "username": "paula",
+      "status": "success"
+    },
+    {
+      "id": "E04",
+      "timestamp": "2026-12-09T15:30:00Z",
+      "source_ip": "2001:db8::7",
+      "username": "rafael",
+      "status": "success"
+    }
+  ]
+}

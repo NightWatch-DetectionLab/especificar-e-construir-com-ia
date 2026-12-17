@@ -1,0 +1,7 @@
+dist/
+coverage/
+package-lock.json
+# Public samples are synchronized with the backend examples.
+public/samples/*.json
+# Baseline cromática e ponte shadcn: arquivos oficiais, mantidos byte a byte.
+src/styles/tokens/nightwatch-*-v0.1.css

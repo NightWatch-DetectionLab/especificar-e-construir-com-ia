@@ -1,0 +1,2524 @@
+{
+  "$description": "NightWatch · Baseline cromática v0.1 (15 dez 2026). Claro NO-C2, escuro NO-E1, sidebar S3, marcador estrela #EDBBA9.",
+  "meta": {
+    "version": "0.1.0",
+    "status": "baseline de trabalho",
+    "light": "NO-C2 Moldura noturna",
+    "dark": "NO-E1 Noite profunda",
+    "sidebar": "S3 Orbital unificada",
+    "activeMarker": "estrela de quatro pontas #EDBBA9"
+  },
+  "primitive": {
+    "night": {
+      "50": {
+        "$type": "color",
+        "$value": "#F4F6FF",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.974 0.012 276",
+            "anchor": null,
+            "family": "Noite Orbital"
+          }
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#E9ECF8",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.944 0.016 275",
+            "anchor": null,
+            "family": "Noite Orbital"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#D8DDF0",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.899 0.027 274",
+            "anchor": null,
+            "family": "Noite Orbital"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#C0C9E9",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.839 0.046 273",
+            "anchor": null,
+            "family": "Noite Orbital"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#A1AFDE",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.760 0.069 272",
+            "anchor": null,
+            "family": "Noite Orbital"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#8192CF",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.671 0.093 272",
+            "anchor": null,
+            "family": "Noite Orbital"
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#6375BC",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.580 0.111 272",
+            "anchor": null,
+            "family": "Noite Orbital"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#494FA1",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.466 0.131 277",
+            "anchor": "Índigo",
+            "family": "Noite Orbital"
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#2D377B",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.369 0.115 273",
+            "anchor": "Azul sideral",
+            "family": "Noite Orbital"
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#1C2468",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.301 0.118 272",
+            "anchor": null,
+            "family": "Noite Orbital"
+          }
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#131B40",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.239 0.071 271",
+            "anchor": "Azul-noite",
+            "family": "Noite Orbital"
+          }
+        }
+      }
+    },
+    "violet": {
+      "50": {
+        "$type": "color",
+        "$value": "#F7F5FF",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.975 0.013 295",
+            "anchor": null,
+            "family": "Noite Orbital"
+          }
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#EDEAFF",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.946 0.028 292",
+            "anchor": null,
+            "family": "Noite Orbital"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#DED8FF",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.899 0.053 292",
+            "anchor": null,
+            "family": "Noite Orbital"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#CBC1FF",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.840 0.086 292",
+            "anchor": null,
+            "family": "Noite Orbital"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#B8ACE8",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.776 0.085 293",
+            "anchor": "Lavanda",
+            "family": "Noite Orbital"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#9475E5",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.642 0.164 294",
+            "anchor": "Violeta",
+            "family": "Noite Orbital"
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#7B5CF0",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.587 0.212 288",
+            "anchor": "Violeta vivo",
+            "family": "Noite Orbital"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#643FB9",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.480 0.182 292",
+            "anchor": null,
+            "family": "Noite Orbital"
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#4B2B90",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.391 0.157 292",
+            "anchor": null,
+            "family": "Noite Orbital"
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#321A65",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.300 0.124 292",
+            "anchor": null,
+            "family": "Noite Orbital"
+          }
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#200F44",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.230 0.094 292",
+            "anchor": null,
+            "family": "Noite Orbital"
+          }
+        }
+      }
+    },
+    "silver": {
+      "50": {
+        "$type": "color",
+        "$value": "#F3F4F7",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.967 0.004 271",
+            "anchor": "Branco lunar",
+            "family": "Noite Orbital · Crepúsculo Frio"
+          }
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#EAEDF3",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.946 0.009 265",
+            "anchor": null,
+            "family": "Noite Orbital · Crepúsculo Frio"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#D7DCE6",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.894 0.015 264",
+            "anchor": "Prata lunar",
+            "family": "Noite Orbital · Crepúsculo Frio"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#C7CBD2",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.841 0.011 262",
+            "anchor": null,
+            "family": "Noite Orbital · Crepúsculo Frio"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#ADB1BA",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.760 0.014 267",
+            "anchor": null,
+            "family": "Noite Orbital · Crepúsculo Frio"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#91959F",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.670 0.015 268",
+            "anchor": null,
+            "family": "Noite Orbital · Crepúsculo Frio"
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#767A84",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.579 0.016 268",
+            "anchor": null,
+            "family": "Noite Orbital · Crepúsculo Frio"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#5A5E66",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.481 0.014 264",
+            "anchor": null,
+            "family": "Noite Orbital · Crepúsculo Frio"
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#42454C",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.390 0.012 267",
+            "anchor": null,
+            "family": "Noite Orbital · Crepúsculo Frio"
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#2B2E33",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.300 0.010 261",
+            "anchor": null,
+            "family": "Noite Orbital · Crepúsculo Frio"
+          }
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#1B1D21",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.230 0.008 264",
+            "anchor": null,
+            "family": "Noite Orbital · Crepúsculo Frio"
+          }
+        }
+      }
+    },
+    "peach": {
+      "50": {
+        "$type": "color",
+        "$value": "#FFF4F0",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.975 0.013 41",
+            "anchor": null,
+            "family": "Luz Estelar"
+          }
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#FFE7DD",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.945 0.030 44",
+            "anchor": null,
+            "family": "Luz Estelar"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#FFD3C0",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.900 0.056 45",
+            "anchor": null,
+            "family": "Luz Estelar"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#EDBBA9",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.832 0.063 41",
+            "anchor": "Pêssego lunar",
+            "family": "Luz Estelar"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#DEA186",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.761 0.082 45",
+            "anchor": null,
+            "family": "Luz Estelar"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#CA937B",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.710 0.075 45",
+            "anchor": "Aurora",
+            "family": "Luz Estelar"
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#A16B53",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.579 0.078 45",
+            "anchor": null,
+            "family": "Luz Estelar"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#7D523E",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.481 0.066 46",
+            "anchor": null,
+            "family": "Luz Estelar"
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#5C3C2E",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.390 0.051 44",
+            "anchor": null,
+            "family": "Luz Estelar"
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#3C2820",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.299 0.033 43",
+            "anchor": null,
+            "family": "Luz Estelar"
+          }
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#251A16",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.230 0.019 41",
+            "anchor": null,
+            "family": "Luz Estelar"
+          }
+        }
+      }
+    },
+    "gold": {
+      "50": {
+        "$type": "color",
+        "$value": "#FFF5E8",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.974 0.020 75",
+            "anchor": null,
+            "family": "Luz Estelar"
+          }
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#FAEDE0",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.953 0.022 68",
+            "anchor": "Luz refletida",
+            "family": "Luz Estelar"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#F3D9B5",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.898 0.055 76",
+            "anchor": "Champanhe",
+            "family": "Luz Estelar"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#EAC38E",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.839 0.082 75",
+            "anchor": null,
+            "family": "Luz Estelar"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#D9B77E",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.796 0.084 80",
+            "anchor": "Dourado estelar",
+            "family": "Luz Estelar"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#B58D55",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.669 0.088 75",
+            "anchor": null,
+            "family": "Luz Estelar"
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#AC7954",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.619 0.082 57",
+            "anchor": "Bronze",
+            "family": "Luz Estelar"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#745831",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.480 0.066 74",
+            "anchor": null,
+            "family": "Luz Estelar"
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#554125",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.390 0.050 75",
+            "anchor": null,
+            "family": "Luz Estelar"
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#372C1C",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.301 0.031 76",
+            "anchor": null,
+            "family": "Luz Estelar"
+          }
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#211C15",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.230 0.015 76",
+            "anchor": null,
+            "family": "Luz Estelar"
+          }
+        }
+      }
+    },
+    "dusk": {
+      "50": {
+        "$type": "color",
+        "$value": "#F5F7FC",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.976 0.007 269",
+            "anchor": null,
+            "family": "Crepúsculo Frio"
+          }
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#EBEDF2",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.946 0.007 269",
+            "anchor": null,
+            "family": "Crepúsculo Frio"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#DCDEE4",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.901 0.008 271",
+            "anchor": null,
+            "family": "Crepúsculo Frio"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#C6CAD7",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.840 0.019 272",
+            "anchor": null,
+            "family": "Crepúsculo Frio"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#AAB1C5",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.761 0.030 270",
+            "anchor": null,
+            "family": "Crepúsculo Frio"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#8B95AF",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.671 0.040 269",
+            "anchor": null,
+            "family": "Crepúsculo Frio"
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#6F7999",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.580 0.051 271",
+            "anchor": null,
+            "family": "Crepúsculo Frio"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#515C7E",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.479 0.057 270",
+            "anchor": null,
+            "family": "Crepúsculo Frio"
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#3E4670",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.407 0.071 275",
+            "anchor": "Azul",
+            "family": "Crepúsculo Frio"
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#222A42",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.289 0.046 269",
+            "anchor": "Profundo",
+            "family": "Crepúsculo Frio"
+          }
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#141B35",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.230 0.051 271",
+            "anchor": null,
+            "family": "Crepúsculo Frio"
+          }
+        }
+      }
+    },
+    "mauve": {
+      "50": {
+        "$type": "color",
+        "$value": "#F7F5FF",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.975 0.013 295",
+            "anchor": null,
+            "family": "Crepúsculo Frio"
+          }
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#EDEAFF",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.946 0.028 292",
+            "anchor": null,
+            "family": "Crepúsculo Frio"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#DFD9FB",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.901 0.047 294",
+            "anchor": null,
+            "family": "Crepúsculo Frio"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#B9B4D8",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.786 0.051 292",
+            "anchor": "Lavanda",
+            "family": "Crepúsculo Frio"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#A79BD0",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.719 0.077 295",
+            "anchor": "Acento",
+            "family": "Crepúsculo Frio"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#968DBE",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.669 0.072 293",
+            "anchor": null,
+            "family": "Crepúsculo Frio"
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#6E6590",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.532 0.067 294",
+            "anchor": "Violeta",
+            "family": "Crepúsculo Frio"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#5F5681",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.480 0.069 293",
+            "anchor": null,
+            "family": "Crepúsculo Frio"
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#463F62",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.390 0.059 293",
+            "anchor": null,
+            "family": "Crepúsculo Frio"
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#2F2943",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.300 0.047 294",
+            "anchor": null,
+            "family": "Crepúsculo Frio"
+          }
+        }
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#1D1A2C",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.230 0.035 291",
+            "anchor": null,
+            "family": "Crepúsculo Frio"
+          }
+        }
+      }
+    }
+  },
+  "light": {
+    "semantic": {
+      "bg": {
+        "$type": "color",
+        "$value": "#F2F4F8",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.967 0.006 265",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "sunken": {
+        "$type": "color",
+        "$value": "#EBEDF2",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.946 0.007 269",
+            "primitive": "color.dusk.100"
+          }
+        }
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "#FEFEFF",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.997 0.001 286",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "raised": {
+        "$type": "color",
+        "$value": "#F6F8FB",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.978 0.005 258",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "inset": {
+        "$type": "color",
+        "$value": "#EEF0F5",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.955 0.007 269",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "#DBDEE5",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.900 0.010 267",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "border-strong": {
+        "$type": "color",
+        "$value": "#7A8093",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.601 0.030 272",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#131B40",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.239 0.071 271",
+            "primitive": "color.night.950"
+          }
+        }
+      },
+      "text-2": {
+        "$type": "color",
+        "$value": "#4B5169",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.439 0.040 274",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "text-3": {
+        "$type": "color",
+        "$value": "#5F657A",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.509 0.034 273",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "#2D377B",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.369 0.115 273",
+            "primitive": "color.night.800"
+          }
+        }
+      },
+      "accent-hover": {
+        "$type": "color",
+        "$value": "#202962",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.309 0.101 272",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "1.000 0.000 0",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "accent-soft": {
+        "$type": "color",
+        "$value": "#E8E9FF",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.940 0.030 284",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "accent-text": {
+        "$type": "color",
+        "$value": "#40438D",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.421 0.120 278",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "#7B5CF0",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.587 0.212 288",
+            "primitive": "color.violet.600"
+          }
+        }
+      },
+      "warm": {
+        "$type": "color",
+        "$value": "#B97658",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.630 0.095 45",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "warm-soft": {
+        "$type": "color",
+        "$value": "#FDEDE0",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.955 0.025 62",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "warm-text": {
+        "$type": "color",
+        "$value": "#8A5435",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.500 0.085 50",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "grid": {
+        "$type": "color",
+        "$value": "#DBDEE6",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.901 0.011 270",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "orbit": {
+        "$type": "color",
+        "$value": "#BABADD",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.800 0.049 285",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "star": {
+        "$type": "color",
+        "$value": "#494FA1",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.466 0.131 277",
+            "primitive": "color.night.700"
+          }
+        }
+      },
+      "d1": {
+        "$type": "color",
+        "$value": "#2D377B",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.369 0.115 273",
+            "primitive": "color.night.800"
+          }
+        }
+      },
+      "d2": {
+        "$type": "color",
+        "$value": "#8169DD",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.600 0.170 290",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "d3": {
+        "$type": "color",
+        "$value": "#B9B9E4",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.800 0.061 285",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "d4": {
+        "$type": "color",
+        "$value": "#B97658",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.630 0.095 45",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "obs-bg": {
+        "$type": "color",
+        "$value": "#131B40",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.239 0.071 271",
+            "primitive": "color.night.950"
+          }
+        }
+      },
+      "obs-grid": {
+        "$type": "color",
+        "$value": "#273056",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.321 0.069 272",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "obs-text": {
+        "$type": "color",
+        "$value": "#C7C7E4",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.839 0.040 286",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "obs-edge": {
+        "$type": "color",
+        "$value": "#5A5E90",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.500 0.080 280",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "band": {
+        "$type": "gradient",
+        "$value": "linear-gradient(180deg, #E6E8F2 0%, rgba(230,232,242,0) 100%)"
+      },
+      "sev-crit": {
+        "$type": "color",
+        "$value": "#B42335",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.504 0.179 21",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "sev-high": {
+        "$type": "color",
+        "$value": "#A54C07",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.521 0.136 49",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "sev-med": {
+        "$type": "color",
+        "$value": "#7F6200",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.511 0.104 88",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "sev-low": {
+        "$type": "color",
+        "$value": "#55606E",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.485 0.026 255",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "ok": {
+        "$type": "color",
+        "$value": "#2D6E4E",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.487 0.085 159",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "warn": {
+        "$type": "color",
+        "$value": "#7F6200",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.511 0.104 88",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "err": {
+        "$type": "color",
+        "$value": "#B42335",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.504 0.179 21",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "cat-user": {
+        "$type": "color",
+        "$value": "#2F5FC4",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.510 0.167 263",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "cat-ip": {
+        "$type": "color",
+        "$value": "#0B7871",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.517 0.088 188",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "cat-dev": {
+        "$type": "color",
+        "$value": "#5B7A14",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.536 0.128 126",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "cat-app": {
+        "$type": "color",
+        "$value": "#A13A84",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.518 0.160 340",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "sev-crit-bg": {
+        "$type": "color",
+        "$value": "#FBEEEF",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.960 0.014 12",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "sev-high-bg": {
+        "$type": "color",
+        "$value": "#F8F0ED",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.961 0.010 42",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "sev-med-bg": {
+        "$type": "color",
+        "$value": "#F4F2ED",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.961 0.007 89",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "sev-low-bg": {
+        "$type": "color",
+        "$value": "#F0F1F3",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.958 0.003 265",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "ok-bg": {
+        "$type": "color",
+        "$value": "#EEF3F1",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.960 0.006 170",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "warn-bg": {
+        "$type": "color",
+        "$value": "#F4F2ED",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.961 0.007 89",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "err-bg": {
+        "$type": "color",
+        "$value": "#FBEEEF",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.960 0.014 12",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "ocat-user": {
+        "$type": "color",
+        "$value": "#8DB1F7",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.761 0.109 263",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "ocat-ip": {
+        "$type": "color",
+        "$value": "#4FD1C5",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.786 0.114 187",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "ocat-dev": {
+        "$type": "color",
+        "$value": "#B5D96E",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.836 0.141 125",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "ocat-app": {
+        "$type": "color",
+        "$value": "#F28CCF",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.769 0.147 341",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "cat-user-bg": {
+        "$type": "color",
+        "$value": "#E8EEFA",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.948 0.017 264",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "cat-ip-bg": {
+        "$type": "color",
+        "$value": "#E8F0F0",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.949 0.009 197",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "cat-dev-bg": {
+        "$type": "color",
+        "$value": "#ECF0E8",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.950 0.011 129",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "cat-app-bg": {
+        "$type": "color",
+        "$value": "#F6EAF2",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.949 0.017 338",
+            "primitive": "derivado"
+          }
+        }
+      }
+    },
+    "navigation": {
+      "nav-bg": {
+        "$type": "color",
+        "$value": "#131B40",
+        "$description": "Fundo",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.239 0.071 271",
+            "primitive": "color.night.950"
+          }
+        }
+      },
+      "nav-raised": {
+        "$type": "color",
+        "$value": "#1A224B",
+        "$description": "Fundo elevado (perfil, cabeçalho)",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.270 0.076 272",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "nav-edge": {
+        "$type": "color",
+        "$value": "#232C58",
+        "$description": "Separação nav × conteúdo",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.310 0.079 272",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "nav-divider": {
+        "$type": "color",
+        "$value": "#232C58",
+        "$description": "Divisor de grupos",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.310 0.079 272",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "nav-text": {
+        "$type": "color",
+        "$value": "#F3F4F7",
+        "$description": "Texto padrão",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.967 0.004 271",
+            "primitive": "color.silver.50"
+          }
+        }
+      },
+      "nav-text-2": {
+        "$type": "color",
+        "$value": "#B8ACE8",
+        "$description": "Rótulo de grupo / secundário",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.776 0.085 293",
+            "primitive": "color.violet.400"
+          }
+        }
+      },
+      "nav-icon": {
+        "$type": "color",
+        "$value": "#B8BBDB",
+        "$description": "Ícone padrão",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.800 0.045 281",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "nav-icon-active": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$description": "Ícone ativo",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "1.000 0.000 0",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "nav-hover-bg": {
+        "$type": "color",
+        "$value": "#1E2655",
+        "$description": "Hover · fundo",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.290 0.085 273",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "nav-hover-text": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$description": "Hover · texto",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "1.000 0.000 0",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "nav-active-bg": {
+        "$type": "color",
+        "$value": "#2D377B",
+        "$description": "Ativo · fundo",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.369 0.115 273",
+            "primitive": "color.night.800"
+          }
+        }
+      },
+      "nav-active-text": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$description": "Ativo · texto",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "1.000 0.000 0",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "nav-marker": {
+        "$type": "color",
+        "$value": "#EDBBA9",
+        "$description": "Marcador ativo (pêssego)",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.832 0.063 41",
+            "primitive": "color.peach.300"
+          }
+        }
+      },
+      "nav-focus": {
+        "$type": "color",
+        "$value": "#B8ACE8",
+        "$description": "Anel de foco da navegação",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.776 0.085 293",
+            "primitive": "color.violet.400"
+          }
+        }
+      },
+      "nav-disabled": {
+        "$type": "color",
+        "$value": "#747895",
+        "$description": "Desabilitado",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.580 0.045 279",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "nav-badge-bg": {
+        "$type": "color",
+        "$value": "#393A76",
+        "$description": "Contador · fundo",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.380 0.100 280",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "nav-badge-text": {
+        "$type": "color",
+        "$value": "#F3F4F7",
+        "$description": "Contador · texto",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.967 0.004 271",
+            "primitive": "color.silver.50"
+          }
+        }
+      },
+      "nav-tooltip-bg": {
+        "$type": "color",
+        "$value": "#F3F4F7",
+        "$description": "Tooltip (recolhida) · fundo",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.967 0.004 271",
+            "primitive": "color.silver.50"
+          }
+        }
+      },
+      "nav-tooltip-text": {
+        "$type": "color",
+        "$value": "#131B40",
+        "$description": "Tooltip · texto",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.239 0.071 271",
+            "primitive": "color.night.950"
+          }
+        }
+      },
+      "nav-shadow": {
+        "$type": "shadow",
+        "$value": "none"
+      }
+    }
+  },
+  "dark": {
+    "semantic": {
+      "bg": {
+        "$type": "color",
+        "$value": "#131B40",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.239 0.071 271",
+            "primitive": "color.night.950"
+          }
+        }
+      },
+      "sunken": {
+        "$type": "color",
+        "$value": "#0C1331",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.200 0.060 270",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "#1B234C",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.274 0.076 272",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "raised": {
+        "$type": "color",
+        "$value": "#232B5B",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.310 0.086 273",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "inset": {
+        "$type": "color",
+        "$value": "#11183A",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.225 0.066 271",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "#303967",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.361 0.080 273",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "border-strong": {
+        "$type": "color",
+        "$value": "#6D6FA2",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.561 0.079 282",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#F3F4F7",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.967 0.004 271",
+            "primitive": "color.silver.50"
+          }
+        }
+      },
+      "text-2": {
+        "$type": "color",
+        "$value": "#C3C6DB",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.831 0.029 279",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "text-3": {
+        "$type": "color",
+        "$value": "#A9ABC7",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.749 0.040 282",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "#B8ACE8",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.776 0.085 293",
+            "primitive": "color.violet.400"
+          }
+        }
+      },
+      "accent-hover": {
+        "$type": "color",
+        "$value": "#D2CAF9",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.861 0.065 293",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "#131B40",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.239 0.071 271",
+            "primitive": "color.night.950"
+          }
+        }
+      },
+      "accent-soft": {
+        "$type": "color",
+        "$value": "#37306C",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.350 0.101 285",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "accent-text": {
+        "$type": "color",
+        "$value": "#B8ACE8",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.776 0.085 293",
+            "primitive": "color.violet.400"
+          }
+        }
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "#B8ACE8",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.776 0.085 293",
+            "primitive": "color.violet.400"
+          }
+        }
+      },
+      "warm": {
+        "$type": "color",
+        "$value": "#EDBBA9",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.832 0.063 41",
+            "primitive": "color.peach.300"
+          }
+        }
+      },
+      "warm-soft": {
+        "$type": "color",
+        "$value": "#472E26",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.329 0.040 38",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "warm-text": {
+        "$type": "color",
+        "$value": "#EDBBA9",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.832 0.063 41",
+            "primitive": "color.peach.300"
+          }
+        }
+      },
+      "grid": {
+        "$type": "color",
+        "$value": "#232B4C",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.299 0.061 272",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "orbit": {
+        "$type": "color",
+        "$value": "#514D85",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.450 0.090 285",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "star": {
+        "$type": "color",
+        "$value": "#D7DCE6",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.894 0.015 264",
+            "primitive": "color.silver.200"
+          }
+        }
+      },
+      "d1": {
+        "$type": "color",
+        "$value": "#7B94E2",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.680 0.119 270",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "d2": {
+        "$type": "color",
+        "$value": "#9475E5",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.642 0.164 294",
+            "primitive": "color.violet.500"
+          }
+        }
+      },
+      "d3": {
+        "$type": "color",
+        "$value": "#D7DCE6",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.894 0.015 264",
+            "primitive": "color.silver.200"
+          }
+        }
+      },
+      "d4": {
+        "$type": "color",
+        "$value": "#EDBBA9",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.832 0.063 41",
+            "primitive": "color.peach.300"
+          }
+        }
+      },
+      "obs-bg": {
+        "$type": "color",
+        "$value": "#080E2C",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.180 0.061 270",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "obs-grid": {
+        "$type": "color",
+        "$value": "#1C2346",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.270 0.065 273",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "obs-text": {
+        "$type": "color",
+        "$value": "#C3C6DB",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.831 0.029 279",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "obs-edge": {
+        "$type": "color",
+        "$value": "#56588A",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.481 0.080 281",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "band": {
+        "$type": "gradient",
+        "$value": "linear-gradient(180deg, #1A2350 0%, rgba(26,35,80,0) 100%)"
+      },
+      "sev-crit": {
+        "$type": "color",
+        "$value": "#FF8A8A",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.761 0.142 21",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "sev-high": {
+        "$type": "color",
+        "$value": "#F59E5B",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.774 0.133 57",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "sev-med": {
+        "$type": "color",
+        "$value": "#E8C552",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.833 0.138 92",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "sev-low": {
+        "$type": "color",
+        "$value": "#A9B4C2",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.766 0.024 254",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "ok": {
+        "$type": "color",
+        "$value": "#6FCF97",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.781 0.123 156",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "warn": {
+        "$type": "color",
+        "$value": "#E8C552",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.833 0.138 92",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "err": {
+        "$type": "color",
+        "$value": "#FF8A8A",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.761 0.142 21",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "cat-user": {
+        "$type": "color",
+        "$value": "#8DB1F7",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.761 0.109 263",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "cat-ip": {
+        "$type": "color",
+        "$value": "#4FD1C5",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.786 0.114 187",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "cat-dev": {
+        "$type": "color",
+        "$value": "#B5D96E",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.836 0.141 125",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "cat-app": {
+        "$type": "color",
+        "$value": "#F28CCF",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.769 0.147 341",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "sev-crit-bg": {
+        "$type": "color",
+        "$value": "#3A3457",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.348 0.060 291",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "sev-high-bg": {
+        "$type": "color",
+        "$value": "#383653",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.348 0.050 287",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "sev-med-bg": {
+        "$type": "color",
+        "$value": "#343B54",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.357 0.045 272",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "sev-low-bg": {
+        "$type": "color",
+        "$value": "#2D375D",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.347 0.068 271",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "ok-bg": {
+        "$type": "color",
+        "$value": "#253B59",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.349 0.060 256",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "warn-bg": {
+        "$type": "color",
+        "$value": "#343B54",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.357 0.045 272",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "err-bg": {
+        "$type": "color",
+        "$value": "#3A3457",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.348 0.060 291",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "ocat-user": {
+        "$type": "color",
+        "$value": "#8DB1F7",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.761 0.109 263",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "ocat-ip": {
+        "$type": "color",
+        "$value": "#4FD1C5",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.786 0.114 187",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "ocat-dev": {
+        "$type": "color",
+        "$value": "#B5D96E",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.836 0.141 125",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "ocat-app": {
+        "$type": "color",
+        "$value": "#F28CCF",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.769 0.147 341",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "cat-user-bg": {
+        "$type": "color",
+        "$value": "#2D3A68",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.361 0.081 270",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "cat-ip-bg": {
+        "$type": "color",
+        "$value": "#254061",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.366 0.066 254",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "cat-dev-bg": {
+        "$type": "color",
+        "$value": "#314258",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.374 0.044 255",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "cat-app-bg": {
+        "$type": "color",
+        "$value": "#3E3662",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.363 0.075 291",
+            "primitive": "derivado"
+          }
+        }
+      }
+    },
+    "navigation": {
+      "nav-bg": {
+        "$type": "color",
+        "$value": "#131B40",
+        "$description": "Fundo",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.239 0.071 271",
+            "primitive": "color.night.950"
+          }
+        }
+      },
+      "nav-raised": {
+        "$type": "color",
+        "$value": "#1A224B",
+        "$description": "Fundo elevado (perfil, cabeçalho)",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.270 0.076 272",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "nav-edge": {
+        "$type": "color",
+        "$value": "#42477D",
+        "$description": "Separação nav × conteúdo",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.420 0.089 278",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "nav-divider": {
+        "$type": "color",
+        "$value": "#232C58",
+        "$description": "Divisor de grupos",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.310 0.079 272",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "nav-text": {
+        "$type": "color",
+        "$value": "#F3F4F7",
+        "$description": "Texto padrão",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.967 0.004 271",
+            "primitive": "color.silver.50"
+          }
+        }
+      },
+      "nav-text-2": {
+        "$type": "color",
+        "$value": "#B8ACE8",
+        "$description": "Rótulo de grupo / secundário",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.776 0.085 293",
+            "primitive": "color.violet.400"
+          }
+        }
+      },
+      "nav-icon": {
+        "$type": "color",
+        "$value": "#B8BBDB",
+        "$description": "Ícone padrão",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.800 0.045 281",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "nav-icon-active": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$description": "Ícone ativo",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "1.000 0.000 0",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "nav-hover-bg": {
+        "$type": "color",
+        "$value": "#1E2655",
+        "$description": "Hover · fundo",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.290 0.085 273",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "nav-hover-text": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$description": "Hover · texto",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "1.000 0.000 0",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "nav-active-bg": {
+        "$type": "color",
+        "$value": "#2D377B",
+        "$description": "Ativo · fundo",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.369 0.115 273",
+            "primitive": "color.night.800"
+          }
+        }
+      },
+      "nav-active-text": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$description": "Ativo · texto",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "1.000 0.000 0",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "nav-marker": {
+        "$type": "color",
+        "$value": "#EDBBA9",
+        "$description": "Marcador ativo (pêssego)",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.832 0.063 41",
+            "primitive": "color.peach.300"
+          }
+        }
+      },
+      "nav-focus": {
+        "$type": "color",
+        "$value": "#B8ACE8",
+        "$description": "Anel de foco da navegação",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.776 0.085 293",
+            "primitive": "color.violet.400"
+          }
+        }
+      },
+      "nav-disabled": {
+        "$type": "color",
+        "$value": "#747895",
+        "$description": "Desabilitado",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.580 0.045 279",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "nav-badge-bg": {
+        "$type": "color",
+        "$value": "#393A76",
+        "$description": "Contador · fundo",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.380 0.100 280",
+            "primitive": "derivado"
+          }
+        }
+      },
+      "nav-badge-text": {
+        "$type": "color",
+        "$value": "#F3F4F7",
+        "$description": "Contador · texto",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.967 0.004 271",
+            "primitive": "color.silver.50"
+          }
+        }
+      },
+      "nav-tooltip-bg": {
+        "$type": "color",
+        "$value": "#F3F4F7",
+        "$description": "Tooltip (recolhida) · fundo",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.967 0.004 271",
+            "primitive": "color.silver.50"
+          }
+        }
+      },
+      "nav-tooltip-text": {
+        "$type": "color",
+        "$value": "#131B40",
+        "$description": "Tooltip · texto",
+        "$extensions": {
+          "nightwatch": {
+            "oklch": "0.239 0.071 271",
+            "primitive": "color.night.950"
+          }
+        }
+      },
+      "nav-shadow": {
+        "$type": "shadow",
+        "$value": "1px 0 0 rgba(184,172,232,.18), 10px 0 28px rgba(4,7,24,.45)"
+      }
+    }
+  },
+  "pendingProposals": [
+    {
+      "id": "P1",
+      "title": "Foco violeta no tema escuro",
+      "appliedInBaseline": false,
+      "tokens": {
+        "dark": {
+          "focus": "#9475E5"
+        }
+      },
+      "rationale": "Com a ação principal em lavanda #B8ACE8, o foco também lavanda deixa de se distinguir da ação. O refinamento propõe violeta #9475E5 (4,7:1 sobre #131B40)."
+    },
+    {
+      "id": "P2",
+      "title": "Seleção suave mais violeta",
+      "appliedInBaseline": false,
+      "tokens": {
+        "light": {
+          "accentSoft": "#EAE8FF"
+        },
+        "dark": {
+          "accentSoft": "#392F6B"
+        }
+      },
+      "rationale": "Alinha a seleção ao foco violeta nos dois temas."
+    },
+    {
+      "id": "P3",
+      "title": "Texto de ação mais claro no escuro",
+      "appliedInBaseline": false,
+      "tokens": {
+        "dark": {
+          "accentText": "#C9BFF5"
+        }
+      },
+      "rationale": "Diferencia o link (#C9BFF5) do fundo do botão principal (#B8ACE8)."
+    },
+    {
+      "id": "P4",
+      "title": "Arestas do Observatório a 3:1",
+      "appliedInBaseline": false,
+      "tokens": {
+        "light": {
+          "obsEdge": "#7F83AA",
+          "obsText": "#CECEE8"
+        },
+        "dark": {
+          "obsEdge": "#787CAA",
+          "obsBg": "#0C1331"
+        }
+      },
+      "rationale": "As arestas da baseline ficam em 2,7:1 (claro) e 2,9:1 (escuro), abaixo do critério 1.4.11 para elementos gráficos essenciais. No escuro, o fundo do grafo passaria a #0C1331."
+    },
+    {
+      "id": "P5",
+      "title": "Série 2 do claro mais saturada",
+      "appliedInBaseline": false,
+      "tokens": {
+        "light": {
+          "d2": "#7454D6"
+        }
+      },
+      "rationale": "Aproxima a série 2 do claro da série 2 do escuro em matiz e croma."
+    },
+    {
+      "id": "P6",
+      "title": "Severidades Alta e Média escurecidas no claro",
+      "appliedInBaseline": true,
+      "tokens": {
+        "light": {
+          "sev-high": "#A54C07",
+          "sev-med": "#7F6200"
+        }
+      },
+      "rationale": "Os valores do brief (#B4530A e #8A6A00) ficam entre 4,1:1 e 4,2:1 dentro do badge tingido. A baseline usa os derivados #A54C07 e #7F6200; a validação específica das cores funcionais continua pendente."
+    },
+    {
+      "id": "P7",
+      "title": "Escalas funcionais propostas",
+      "appliedInBaseline": true,
+      "tokens": {},
+      "rationale": "Informativo sem cor, resultados de eventos (sucesso, falha, bloqueado, desafio MFA), estados de execução (na fila, em execução, concluída, falhou, cancelada) e categorias de entidades (usuário, IP, dispositivo, aplicação, localização). Usados na baseline como proposta, sem validação específica."
+    }
+  ]
+}
