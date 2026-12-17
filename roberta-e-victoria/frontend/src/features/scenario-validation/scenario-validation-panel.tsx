@@ -173,6 +173,9 @@ function ValidationResult({
   const { passed } = validation
   const Icon = passed ? CircleCheck : TriangleAlert
   const byRule = new Map(validation.rules.map((rule) => [rule.rule_id, rule]))
+  const matching = validation.rules.filter((rule) => rule.passed).length
+  const diverging = validation.rules.length - matching
+  const notEvaluated = RULE_ORDER.length - byRule.size
 
   return (
     <div className="space-y-4" data-execution-id={executionId}>
@@ -205,6 +208,15 @@ function ValidationResult({
             {passed
               ? 'Os alvos detectados coincidem com os esperados nas regras avaliadas.'
               : 'Os alvos detectados diferem dos esperados. A divergência é um resultado válido da análise, não uma falha de execução.'}
+          </p>
+          <p
+            data-slot="validation-counts"
+            className="type-helper mt-2 text-fg-2 tabular-nums"
+          >
+            {matching} {matching === 1 ? 'regra confere' : 'regras conferem'} ·{' '}
+            {diverging} {diverging === 1 ? 'diverge' : 'divergem'} ·{' '}
+            {notEvaluated}{' '}
+            {notEvaluated === 1 ? 'não avaliada' : 'não avaliadas'}
           </p>
         </div>
       </section>

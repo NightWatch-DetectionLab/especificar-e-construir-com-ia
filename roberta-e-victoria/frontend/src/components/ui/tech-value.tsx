@@ -36,6 +36,11 @@ export interface TechValueProps {
   copyTabStop?: boolean
   /** Classes extras do botão de copiar (ex.: revelar só no hover/foco). */
   copyButtonClassName?: string
+  /**
+   * Rótulo contextual opcional que substitui o tipo genérico nos nomes
+   * acessíveis e no tooltip (ex.: "ID da requisição" em vez de "parâmetro").
+   */
+  accessibleLabel?: string
   /** Complemento em texto secundário (ex.: "UTC"). */
   suffix?: string
   className?: string
@@ -57,6 +62,7 @@ export function TechValue({
   copyable,
   copyTabStop = true,
   copyButtonClassName,
+  accessibleLabel,
   suffix,
   className,
 }: TechValueProps) {
@@ -71,13 +77,15 @@ export function TechValue({
 
   const truncated = context === 'table' && value.length > TABLE_MAX_LENGTH
   const showButton = truncated || (copyable ?? context === 'detail')
-  const label = KIND_LABELS[kind]
+  const label = accessibleLabel?.trim() || KIND_LABELS[kind]
   // Falha: o tooltip permanece aberto para o valor poder ser selecionado à mão.
   const tooltipVisible =
     (hovered || focused || status === 'failed') && !dismissed
 
   async function copy() {
     clearTimeout(timer.current)
+    // Reinicia o estado para que copiar de novo seja anunciado outra vez.
+    setStatus('idle')
     try {
       await navigator.clipboard.writeText(value)
       setStatus('copied')
@@ -90,9 +98,9 @@ export function TechValue({
 
   const announcement =
     status === 'copied'
-      ? 'Valor copiado'
+      ? `Valor copiado: ${label}`
       : status === 'failed'
-        ? 'Não foi possível copiar'
+        ? `Não foi possível copiar ${label}`
         : ''
 
   return (

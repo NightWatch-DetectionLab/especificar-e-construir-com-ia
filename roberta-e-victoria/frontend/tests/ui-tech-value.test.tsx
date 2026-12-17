@@ -156,3 +156,23 @@ describe('TechValue', () => {
     expect(screen.getByRole('status')).toBeEmptyDOMElement()
   })
 })
+
+describe('TechValue · rótulo acessível contextual', () => {
+  it('usa o rótulo contextual no botão e no anúncio, sem alterar o padrão', () => {
+    const { rerender } = render(
+      <TechValue
+        value="abc-123"
+        kind="param"
+        context="detail"
+        accessibleLabel="ID da requisição"
+      />,
+    )
+    expect(
+      screen.getByRole('button', { name: 'Copiar ID da requisição abc-123' }),
+    ).toBeInTheDocument()
+    rerender(<TechValue value="abc-123" kind="param" context="detail" />)
+    expect(
+      screen.getByRole('button', { name: 'Copiar parâmetro abc-123' }),
+    ).toBeInTheDocument()
+  })
+})
