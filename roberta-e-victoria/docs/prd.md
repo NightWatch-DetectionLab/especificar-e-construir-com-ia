@@ -7,7 +7,7 @@
 |                |                                                                                            |
 | -------------- | ------------------------------------------------------------------------------------------ |
 | Participantes  | Roberta e Victória |
-| Situação       | Implementado, em revisão final                                                             |
+| Situação       | Implementado                                                             |
 | Entrega-alvo   | 18/12/2026                                                                                 |
 | Design técnico | `docs/design.md`                                                              |
 | Especificação  | `docs/spec.md`                                                                             |
