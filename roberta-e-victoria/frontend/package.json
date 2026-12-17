@@ -13,8 +13,8 @@
     "preview": "vite preview",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc --noEmit",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
+    "format": "prettier --write . --end-of-line auto",
+    "format:check": "prettier --check . --end-of-line auto",
     "test": "vitest run",
     "test:watch": "vitest watch"
   },
