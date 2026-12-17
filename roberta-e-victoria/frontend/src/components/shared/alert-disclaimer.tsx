@@ -6,9 +6,10 @@ export interface AlertDisclaimerProps {
 }
 
 /**
- * Aviso exigido pela constituição (princípio 1) e por CS-32: um alerta é um
- * possível comportamento suspeito, não uma invasão confirmada. Texto fixo,
- * sem dados da execução; mostrado onde há alertas (Painel e Alertas).
+ * Aviso exigido pela constituição (princípio 1) e por CS-32: um alerta é uma
+ * possível atividade suspeita, não um incidente confirmado. Texto fixo, sem
+ * dados da execução. Fica no App Shell, presente nas seis visões; as telas
+ * não repetem este aviso.
  */
 export function AlertDisclaimer({ className }: AlertDisclaimerProps) {
   return (
@@ -26,11 +27,8 @@ export function AlertDisclaimer({ className }: AlertDisclaimerProps) {
         aria-hidden="true"
       />
       <span>
-        <strong className="font-semibold text-fg">
-          Um alerta indica um possível comportamento suspeito, não uma invasão
-          confirmada.
-        </strong>{' '}
-        A conclusão depende da investigação humana.
+        Alertas indicam possíveis atividades suspeitas e não confirmam,
+        isoladamente, um incidente de segurança.
       </span>
     </p>
   )

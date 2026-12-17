@@ -4,7 +4,6 @@ import { motion } from 'motion/react'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { StatePanel } from '@/components/ui/state-panel'
-import { AlertDisclaimer } from '@/components/shared/alert-disclaimer'
 import {
   summarizeResult,
   type AnalysisResult,
@@ -110,8 +109,6 @@ function CompletedResult({
       data-execution-id={metrics.executionId}
     >
       <MetricsRow result={result} />
-
-      {alerts === 'with-alerts' ? <AlertDisclaimer /> : null}
 
       {alerts === 'empty-batch' ? null : (
         <div className="grid items-stretch gap-5 lg:grid-cols-3">

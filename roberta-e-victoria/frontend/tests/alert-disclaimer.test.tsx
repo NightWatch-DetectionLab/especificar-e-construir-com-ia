@@ -1,49 +1,91 @@
-import { cleanup, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { AlertDisclaimer } from '@/components/shared/alert-disclaimer'
 import { AlertsView } from '@/features/alerts'
 import { ResultsOverview } from '@/features/analysis/components'
-import { completedState, resultFromSample, withAlerts } from './alerts-helpers'
+import { VIEWS } from '@/layouts/views'
+import { AnalysisPage } from '@/pages/AnalysisPage'
+import { completedState, resultFromSample } from './alerts-helpers'
+import { mockViewport, registerShellCleanup } from './shell-helpers'
 
+vi.hoisted(() => {
+  vi.stubEnv('VITE_API_BASE_URL', 'http://localhost:8000')
+})
+registerShellCleanup()
 afterEach(cleanup)
 
-const NOTE = /possível comportamento suspeito, não uma invasão confirmada/
+const NOTE =
+  /Alertas indicam possíveis atividades suspeitas e não confirmam, isoladamente, um incidente de segurança\./
 
-// CS-32 e princípio 1 da constituição: o aviso aparece onde há alertas.
+const sharedNotes = () =>
+  screen
+    .queryAllByRole('note')
+    .filter((note) => NOTE.test(note.textContent ?? ''))
+
+// CS-32 e princípio 1 da constituição: o aviso é do App Shell, comum às seis
+// visões, e as telas não o repetem.
 describe('Aviso "alerta é uma possibilidade" (CS-32)', () => {
-  it('é uma nota com texto fixo, sem depender de cor', () => {
+  it('é uma nota discreta com texto fixo, sem depender de cor', () => {
     render(<AlertDisclaimer />)
-    expect(screen.getByRole('note')).toHaveTextContent(NOTE)
-    expect(screen.getByRole('note')).toHaveTextContent(
-      'A conclusão depende da investigação humana.',
-    )
+    const note = screen.getByRole('note')
+    expect(note).toHaveTextContent(NOTE)
+    expect(note).toHaveClass('type-helper')
   })
 
-  it('aparece no Painel quando há alertas', () => {
-    render(
-      <ResultsOverview state={completedState(resultFromSample('01', 1))} />,
-    )
-    expect(
-      screen.getAllByRole('note').some((n) => NOTE.test(n.textContent ?? '')),
-    ).toBe(true)
-  })
+  it.each(['01', '05'] as const)(
+    'o Painel (amostra %s) e Alertas não repetem o aviso do shell',
+    (sample) => {
+      const state = completedState(resultFromSample(sample, 1))
+      render(<ResultsOverview state={state} />)
+      render(
+        <AlertsView
+          state={state}
+          selectedAlertId={null}
+          onSelectAlert={() => undefined}
+          onShowEvents={() => undefined}
+        />,
+      )
+      expect(sharedNotes()).toHaveLength(0)
+    },
+  )
 
-  it('não aparece no Painel sem alertas (resultado válido)', () => {
-    const base = resultFromSample('01', 1)
-    const empty = withAlerts(base, [], { events: [] })
-    render(<ResultsOverview state={completedState(empty)} />)
-    expect(screen.queryByText(NOTE)).toBeNull()
-  })
-
-  it('aparece em Alertas', () => {
-    render(
-      <AlertsView
-        state={completedState(resultFromSample('01', 1))}
-        selectedAlertId={null}
-        onSelectAlert={() => undefined}
-        onShowEvents={() => undefined}
-      />,
-    )
-    expect(screen.getByText(NOTE)).toBeInTheDocument()
-  })
+  it.each([1440, 375, 320])(
+    'aparece uma vez em cada uma das seis visões a %s px',
+    (width) => {
+      mockViewport(width)
+      render(<AnalysisPage />)
+      const nav =
+        width >= 768
+          ? within(
+              screen.getByRole('navigation', { name: 'Navegação principal' }),
+            )
+          : null
+      for (const view of Object.values(VIEWS)) {
+        if (nav) {
+          fireEvent.click(nav.getByRole('button', { name: view.title }))
+        } else {
+          fireEvent.click(
+            screen.getByRole('button', { name: 'Abrir navegação' }),
+          )
+          fireEvent.click(
+            within(screen.getByRole('dialog')).getByRole('button', {
+              name: view.title,
+            }),
+          )
+        }
+        expect(
+          screen.getByRole('heading', { level: 1, name: view.title }),
+        ).toBeInTheDocument()
+        expect(sharedNotes()).toHaveLength(1)
+        // Dentro da região principal, depois do conteúdo da visão.
+        expect(screen.getByRole('main')).toContainElement(sharedNotes()[0]!)
+      }
+    },
+  )
 })

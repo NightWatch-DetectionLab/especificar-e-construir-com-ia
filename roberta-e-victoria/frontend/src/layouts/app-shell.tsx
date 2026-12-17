@@ -7,6 +7,7 @@ import {
   type MouseEvent,
   type ReactNode,
 } from 'react'
+import { AlertDisclaimer } from '@/components/shared/alert-disclaimer'
 import type { ApiStatusProps } from '@/components/shared/api-status'
 import { RunHeader, type RunHeaderProps } from '@/components/shared/run-header'
 import { useTheme } from '@/lib/theme'
@@ -175,6 +176,10 @@ export function AppShell({
               >
                 {children}
               </motion.div>
+            </div>
+            {/* Aviso CS-32 comum às seis visões; no fim do conteúdo, sem altura extra no cabeçalho. */}
+            <div className="px-4 pb-4 md:px-6 md:pb-6">
+              <AlertDisclaimer />
             </div>
           </main>
         </div>
