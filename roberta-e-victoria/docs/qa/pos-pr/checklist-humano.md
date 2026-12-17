@@ -1,6 +1,6 @@
 # Checklist de validação humana (pós-PR)
 
-Para a Victória, em ordem de valor. Complementa [`../../checklist-validacao-humana.md`](../../checklist-validacao-humana.md). Nenhum item abaixo foi feito pela auditoria: ela não usou leitor de tela, dispositivo móvel real nem o Firefox/Safari. Marque só o que **você** verificou.
+Para a Victória, em ordem de valor. Complementa a revisão humana registrada pela dupla em `docs/revisao.md`. Nenhum item abaixo foi feito pela auditoria: ela não usou leitor de tela, dispositivo móvel real nem o Firefox/Safari. Marque só o que **você** verificou.
 
 ## Antes de tudo
 
