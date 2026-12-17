@@ -1,6 +1,7 @@
 # Especificação: NightWatch Detection Lab
 
 > Projeto acadêmico DiverseDev (Roberta e Victória). Todos os logs, IPs e contas são sintéticos.
+> Atualizado em 17/12/2026 por decisão da Victória (autora do frontend), **sem aprovação do professor**: o frontend importa arquivo JSON próprio e executa, ao abrir, a amostra 04 como demonstração. O histórico anterior está no Git.
 > Base: `docs/prd.md`. Esta especificação descreve **o que** o produto faz e **por quê**;
 > as decisões de implementação ficam em `docs/design.md`.
 
@@ -44,8 +45,10 @@ As três regras rodam sempre, em toda análise.
 Cada evento de autenticação tem: um identificador único no lote, a data e a hora com fuso, o
 IP de origem, a conta usada e o resultado (sucesso ou falha).
 
-Os lotes analisados são **amostras fornecidas pelo projeto**. Entre elas há amostras
-propositalmente inválidas, para demonstrar como o produto reage a dados com problema.
+Os lotes analisados são **amostras fornecidas pelo projeto** ou **arquivos JSON próprios do usuário,
+sempre com dados sintéticos**. Entre as amostras há lotes propositalmente inválidos, para demonstrar
+como o produto reage a dados com problema. Um arquivo importado é lido no navegador, enviado só para
+a análise e mantido apenas em memória: nada é gravado.
 
 ## Jornadas do usuário
 
@@ -54,8 +57,11 @@ propositalmente inválidas, para demonstrar como o produto reage a dados com pro
 Como analista SOC iniciante, quero analisar um lote de logs e ver os alertas com as evidências,
 para entender que comportamento suspeito existe ali.
 
-1. O usuário abre a tela principal e vê a instrução para escolher uma amostra.
-2. Escolhe uma amostra da lista e vê quantos eventos ela tem.
+1. O usuário abre a tela principal. Quando a API responde, o Painel já mostra a análise de
+   demonstração da amostra 04 (rotulada como dados sintéticos de demonstração, executada uma única
+   vez); a execução manual continua disponível a qualquer momento.
+2. Escolhe outra amostra da lista, ou importa um arquivo JSON próprio (Jornada 5), e vê quantos
+   eventos o lote tem.
 3. Executa a análise com os parâmetros padrão.
 4. Vê o total de eventos, de falhas e de alertas.
 5. Para cada alerta, vê a regra, o alvo (IP e/ou conta), uma explicação do motivo e os IDs dos
@@ -95,6 +101,19 @@ regras de qualidade dos dados.
 1. O usuário escolhe uma das amostras inválidas e executa a análise.
 2. Vê que o lote inteiro foi recusado e que nenhuma regra foi executada.
 3. Vê a lista de problemas, cada um com o evento e o campo afetados.
+
+### Jornada 5 — Importar um lote próprio
+
+Como usuário, quero analisar um arquivo JSON sintético meu, para testar as regras com outros
+cenários.
+
+1. Em "Amostras e importação", o usuário escolhe um arquivo `.json` (um array de eventos ou um
+   objeto com `events`, e opcionalmente `rules` e `expected_targets`).
+2. A interface confere o que consegue sem a API (JSON legível, até 10.000 eventos e 2 MiB) e mostra
+   qualquer falha de leitura separada dos erros de validação da API.
+3. O usuário executa a análise e vê o mesmo resultado, evidências e erros 422 das amostras.
+4. O arquivo não é gravado nem enviado a nenhum outro serviço. Os critérios são cobertos pelos
+   testes do frontend (`frontend/tests/`); a validação das regras de negócio continua só na API.
 
 ## Critérios de sucesso
 
@@ -307,7 +326,8 @@ Então os dois são tratados como o mesmo alvo e a validação passa
 
 ## Fora do escopo
 
-- Envio de arquivos de log próprios do usuário: só as amostras do projeto são analisadas.
+- Guardar ou enviar a terceiros arquivos de log do usuário: a importação é local, em memória, e só
+  aceita dados sintéticos.
 - Ligar e desligar regras individualmente: as três regras rodam sempre.
 - Regras além de AUTH-001, AUTH-002 e AUTH-003, e um editor genérico de regras.
 - Formatos de log diferentes do formato definido para o projeto.

@@ -276,12 +276,12 @@ Então a validação dessa regra falha, e os alvos detectados aparecem como ines
 Uma tela principal com o fluxo importar JSON → configurar regras → executar
 análise → inspecionar resultado. A tela tem quatro estados: inicial, erro,
 resultado e validação. O wireframe conceitual está no Conceito Inicial v0.1;
-o protótipo dos estados será produzido em `docs/prototipo/`.
+os materiais de protótipo, históricos, estão em `docs/prototipo/` (ver o índice).
 
 ## Perguntas em aberto
 
 - Quais campos cada alerta terá, além de regra, IP, conta e evidências? Entram mensagem, severidade, início/fim e contagem? Como os alertas são identificados e ordenados?
-- O usuário poderá enviar arquivos JSON próprios ou só usar as amostras do projeto? (O estado inicial previsto fala em "amostra ou arquivo".)
+- ~~O usuário poderá enviar arquivos JSON próprios ou só usar as amostras do projeto?~~ **Resolvida em 17/12/2026 (decisão da Victória, sem aprovação do professor):** o frontend importa arquivo JSON sintético, local e em memória (`docs/spec.md`, Jornada 5).
 - As regras podem ser ligadas e desligadas individualmente, ou as três rodam sempre?
 - Qual é o alvo da validação de cenário na AUTH-003: a conta, o par IP + conta ou o ID do evento?
 - Quais são os campos exatos da requisição e da resposta de `POST /api/analyze`, incluindo o formato de erro e os códigos HTTP?

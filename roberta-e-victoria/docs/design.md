@@ -46,7 +46,7 @@ frontend/src/                  # página única; amostras em public/samples/*.js
 
 **Erros.** Erros de validação retornam 422, com uma lista de itens `{indice, id, campo, mensagem}`. Um corpo acima de 2 MB retorna 413 antes do parse. O formato final do erro depende do contrato aberto no PRD.
 
-**Frontend.** A interface é uma máquina de estados explícita: `inicial → carregando → erro | resultado`. O arquivo é lido com `FileReader`, e `JSON.parse` dá um retorno rápido quando o JSON está malformado. Mesmo assim, toda a validação de regras de negócio fica no servidor, que é a fonte da verdade. Os tipos TypeScript espelham os schemas Pydantic.
+**Frontend.** A interface é uma máquina de estados explícita: `inicial → carregando → erro | resultado`. O arquivo é lido com `FileReader`, e `JSON.parse` dá um retorno rápido quando o JSON está malformado. Mesmo assim, toda a validação de regras de negócio fica no servidor, que é a fonte da verdade. Os tipos TypeScript espelham os schemas Pydantic. O frontend (Variação B do plano) mantém as cinco amostras em `frontend/public/samples/` e também importa arquivo JSON próprio, só no navegador e em memória (ADR-FE-05). Ao abrir, o Painel executa uma única vez a amostra 04 como demonstração, quando a API responde (ADR-FE-19); a execução manual continua. Decisões da Victória em 17/12/2026, sem aprovação do professor.
 
 ## Alternativas consideradas
 - **Aplicação única em Python (CLI ou Streamlit).**

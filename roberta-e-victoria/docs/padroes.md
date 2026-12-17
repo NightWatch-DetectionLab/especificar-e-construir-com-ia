@@ -66,11 +66,12 @@ definidos nas especificações (hoje, `docs/prd.md` e `docs/spec.md`), e não ne
 Nesta versão, o NightWatch NÃO DEVE:
 
 1. Monitorar eventos em tempo real ou de forma contínua. A análise acontece sob demanda, um
-   lote por vez.
+   lote por vez. Única exceção, de demonstração: o Painel executa a amostra 04 uma vez ao abrir,
+   quando a API responde (ADR-FE-19); as demais execuções são manuais.
 2. Integrar-se com SIEM, EDR ou qualquer serviço externo de monitoramento ou segurança.
 3. Persistir logs, eventos, alertas ou resultados de análise, seja em banco de dados ou em
    arquivo. Arquivos JSON PODEM existir apenas como **amostras do projeto, somente para
-   leitura**.
+   leitura**. Arquivos importados pelo usuário também não são gravados: ficam em memória.
 4. Usar microsserviços, filas, cache distribuído, processamento assíncrono ou qualquer
    infraestrutura que o MVP não exija.
 5. Executar ações de resposta, como bloquear IPs ou desativar contas.
@@ -79,8 +80,9 @@ Nesta versão, o NightWatch NÃO DEVE:
 8. Oferecer regras além de AUTH-001, AUTH-002 e AUTH-003, ou um editor genérico de regras.
 9. Usar IA ou modelos estatísticos para classificar ameaças.
 10. Confirmar invasões ou apontar culpados.
-11. Receber arquivos de log próprios pela interface: a interface analisa somente as amostras
-    do projeto (decisão registrada em `docs/spec.md`).
+11. Gravar ou enviar a terceiros arquivos de log próprios. A interface PODE importar um arquivo
+    JSON sintético local, analisado em memória (decisão de 17/12/2026, ADR-FE-05 e `docs/spec.md`,
+    Jornada 5; não aprovada pelo professor).
 
 ### 1.4 Invariantes de domínio
 
@@ -101,7 +103,7 @@ princípios 1 a 3 da constituição.
 | INV-10 | Nenhum alerta DEVE ser emitido sem uma condição de detecção satisfeita e sem evidências que a sustentem. |
 | INV-11 | O sistema DEVE apresentar os alertas como indício de um **possível** comportamento suspeito, nunca como invasão confirmada. |
 | INV-12 | As regras de detecção NÃO DEVEM depender da camada HTTP: DEVEM poder ser executadas e testadas sem a API. |
-| INV-13 | A análise DEVE ocorrer sob demanda, em memória, e o lote DEVE ser descartado ao fim da análise. |
+| INV-13 | A análise DEVE ocorrer sob demanda, em memória, e o lote DEVE ser descartado ao fim da análise. Exceção: a demonstração inicial do Painel (uma execução da amostra 04 ao abrir, ADR-FE-19). |
 
 ### 1.5 Formato do evento
 
