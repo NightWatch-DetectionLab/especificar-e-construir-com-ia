@@ -1,5 +1,7 @@
 # Matriz de achados
 
+> **Atualização de contexto (17/12/2026, tarde):** esta auditoria foi escrita com a PR #10 em revisão. Desde então a PR foi **mesclada pelo professor** em `aluno/roberta-e-victoria` (`06c6ac9`) e a Roberta acrescentou commits (backend, documentos e `revisao.md`); o estado integrado está descrito na seção 16 do [relatório](relatorio-auditoria.md). O texto abaixo preserva o que era verdade em `8aedcf6`.
+
 Auditoria pós-PR · base `8aedcf6` · 17/12/2026 · **atualizada após a sprint corretiva** (coluna Situação e seção "Correções aplicadas"). Prioridades: **P0** compromete entrega, segurança ou integridade dos resultados · **P1** corrigir antes da entrega definitiva · **P2** recomendado, sem bloquear · **P3** evolução ou refinamento. Classificação: Confirmado · Potencial · Melhoria de qualidade · Falso positivo · Não aplicável.
 
 **Nenhum achado P0. Um P1, dois P2, quatorze P3 e um informativo (18 no total).** Os ids `SEC-` vêm da auditoria de segurança e robustez; os `QA-`, do QA exploratório. O antigo SEC-12 virou QA-07 depois que o agente principal o reproduziu. Evidências em `scratchpad\qa-out\` (ver [relatório](relatorio-auditoria.md#evidências)).
@@ -15,7 +17,7 @@ Auditoria pós-PR · base `8aedcf6` · 17/12/2026 · **atualizada após a sprint
 | SEC-03 | Frontend ignora timestamps ISO que o backend aceita | Contrato | Potencial | P3 | Roberta (formato) / Victória (aviso) | Aberto (P3, fora desta sprint)
 | SEC-04 | Controle/bidi aceitos em `username` e `id`, sem neutralização | Spoofing visual | Potencial | P3 | Victória (exibição) / Roberta (regra) | Aberto (P3, fora desta sprint)
 | SEC-05 | Mensagem 422 do Pydantic em inglês (surrogate isolado) | Contrato/i18n | Melhoria de qualidade | P3 | Roberta | Aberto (P3, fora desta sprint)
-| SEC-06 | 400 `HTTP_ERROR` genérico para UTF-8 inválido e aninhamento extremo | Contrato | Melhoria de qualidade | P3 | Roberta | Aberto (P3, fora desta sprint)
+| SEC-06 | 400 `HTTP_ERROR` genérico para UTF-8 inválido e aninhamento extremo | Contrato | Melhoria de qualidade | P3 | Roberta | **Resolvido pela Roberta** (`939d062`; reverificado em 17/12)
 | SEC-07 | `@radix-ui/react-slot` sem uso | Dependências | Melhoria de qualidade | P3 | Victória | Aberto (P3, fora desta sprint)
 | SEC-08 | Sem CSP; script de tema inline | Hardening | Melhoria de qualidade | P3 | Victória | Aberto (P3, fora desta sprint)
 | SEC-09 | Guards não conferem coerência interna da resposta | Robustez | Potencial | P3 | Victória | Aberto (P3, fora desta sprint)
@@ -68,7 +70,7 @@ Auditoria pós-PR · base `8aedcf6` · 17/12/2026 · **atualizada após a sprint
 ### SEC-04 · Controle/bidi em `username` e `id` (P3, Potencial)
 API devolve 200 para NUL, BEL, RLO e ZWSP; `" ​"` passa como "não vazio". React escapa HTML (sem XSS), mas a ordem visual pode ser invertida. Reprodução: `qa-out\seg\ingest.py`. Recomendação: frontend com `<bdi>`/`unicode-bidi: isolate` e caracteres de controle visíveis; backend rejeitar Cc/Cf só se a Roberta decidir (muda contrato).
 
-### SEC-05 e SEC-06 · Mensagens de erro do backend (P3, Roberta)
+### SEC-05 e SEC-06 · Mensagens de erro do backend (P3, Roberta; SEC-06 resolvido em `939d062`)
 - SEC-05: `backend/services/validator.py:~100-115`; `{"username":"\ud800"}` → 422 com texto em inglês ("Input should be a valid string…"). Mapear `string_unicode` em `_MESSAGES`.
 - SEC-06: `backend/api/errors.py:~85`; UTF-8 inválido e aninhamento extremo → 400 `HTTP_ERROR` genérico. Mapear para `INVALID_JSON` e documentar `HTTP_ERROR` em `docs/api.md`.
 

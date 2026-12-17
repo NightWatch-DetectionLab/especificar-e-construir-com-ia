@@ -1,5 +1,7 @@
 # Relatório de auditoria pós-PR: segurança, QA e engenharia
 
+> **Atualização de contexto (17/12/2026, tarde):** esta auditoria foi escrita com a PR #10 em revisão. Desde então a PR foi **mesclada pelo professor** em `aluno/roberta-e-victoria` (`06c6ac9`) e a Roberta acrescentou commits (backend, documentos e `revisao.md`); o estado integrado está descrito na seção 16 do [relatório](relatorio-auditoria.md). O texto abaixo preserva o que era verdade em `8aedcf6`.
+
 Base: `integracao/entrega-academica` @ `8aedcf6700b13cbd78fa2098c97f96ab6f642736` (PR acadêmica #10, em revisão) · branch local `qa/pos-pr`, em worktree isolada · 17/12/2026 · fase 1: auditoria, sem alteração no produto; fase 2 (sprint corretiva, seções 14 e 15): correção local de três achados, **sem publicação**.
 
 Documentos irmãos: [threat model](threat-model.md) · [matriz de achados](matriz-achados.md) · [plano de correções](plano-correcoes.md) · [checklist humano](checklist-humano.md). Relatórios anteriores, não repetidos aqui: [`../../revisao.md`](../../revisao.md), [`../../relatorio-frontend.md`](../../relatorio-frontend.md), [`../../relatorio-backend.md`](../../relatorio-backend.md).
@@ -252,3 +254,52 @@ Também: `npm run lint` (0 avisos), `npm run typecheck`, `npm run format:check` 
 Capturas: `qa-out\fix\*.png` (temporárias, não versionadas). **Não repetidos** nesta sprint, por não terem relação com as mudanças: demonstração automática (coberta por `demo-start` e `analysis-page` na suíte), navegação pelas seis visões e alternância de temas, benchmarks e auditoria de acessibilidade.
 
 **Limites desta validação:** o estouro de pilha do SEC-01 só foi reproduzido em Node/jsdom; no navegador o caminho de erro foi exercitado por simulação do `RangeError`, não por um arquivo real que o provocasse. Nenhuma validação humana foi feita.
+
+## 16. Integração após o merge da PR #10
+
+Em 17/12/2026, depois das seções anteriores, a PR #10 foi mesclada pelo professor (`06c6ac9`, em `aluno/roberta-e-victoria` do repositório dele) e o feedback do laboratório foi atualizado. O fork e o repositório do professor estão na mesma ponta (`b7549e2`); não há divergência. As correções foram incorporadas à branch local `integracao/correcoes-finais`, criada a partir de `b7549e2`, **sem publicação**.
+
+### Estado das branches (conferido com `git fetch` e `git ls-remote`)
+
+| Referência | Commit | Observação |
+| --- | --- | --- |
+| `aluno/roberta-e-victoria` (professor) | `b7549e2` | ponta atual |
+| `aluno/roberta-e-victoria` (fork) | `b7549e2` | igual à do professor |
+| `integracao/entrega-academica` (fork) | `8aedcf6` | cabeça da PR #10; ancestral de `b7549e2`; inalterada |
+| `integracao/correcoes-finais` (local) | ver `git log` | `b7549e2` + 4 commits desta sprint |
+| `fix/pos-auditoria`, `qa/pos-pr` (locais) | `3cdf93f`, `8aedcf6` | preservadas |
+
+### Commits da Roberta depois do merge (`06c6ac9`..`b7549e2`, preservados)
+
+`4cc1c7d` limite do corpo em MiB · `939d062` erro 500 com CORS e `X-Request-ID`, CORS para o preview (porta 4173) e `INVALID_JSON` para corpo fora de UTF-8 · `e1c7297`/`8b5e745`/`a0399c0` `revisao.md` consolidada em 23 itens · `c48b5b4` e `b7549e2` atualização de spec, padrões, PRD, design e plano. O professor acrescentou `9d4a061` e `c3d8f1f` (`feedback-laboratorio.md`). Alterações fora de `docs/`: `backend/api/{errors,middleware,routes}.py`, `backend/config.py`, `tests/test_api.py`, um exemplo de resposta e o teste `frontend/tests/api-examples.test.ts` (texto "MiB"). Nenhum arquivo dessa lista foi tocado pela integração.
+
+### Efeito sobre os achados
+
+- **SEC-06 (400 `HTTP_ERROR` genérico):** **resolvido pela Roberta** em `939d062`. Reverificado em 17/12 contra o backend integrado (API real, porta própria): UTF-8 inválido e aninhamento de 100.000 níveis retornam 400 `INVALID_JSON`.
+- **SEC-05 (mensagem 422 em inglês para surrogate isolado):** **continua aberto** (o 422 de `{"username":"\ud800"}` ainda traz "Input should be…").
+- **QA-01:** o 500 do backend agora passa pelo CORS (`939d062`), de modo que o navegador o lê como erro HTTP (cabeçalho continua conectado) e não como falha de comunicação. Isso é coerente com a correção do QA-01.
+- **Preview (porta 4173):** a origem do `vite preview` agora é aceita por padrão; os testes desta auditoria usaram `NIGHTWATCH_CORS_ORIGINS` explícito e não são afetados.
+
+### Validação do estado integrado (`integracao/correcoes-finais`, números reais desta execução)
+
+| Verificação | Resultado |
+| --- | --- |
+| `pytest -q` (backend) | **213 passed** (4,48 s) |
+| `ruff check` / `ruff format --check` | limpos / 85 arquivos formatados |
+| `npm run lint`, `typecheck`, `format:check` | saída 0 |
+| `npm test`, sem flags (3 rodadas consecutivas) | 69 arquivos, **1.129 testes**, 0 falhas; 80,24 s, 80,08 s, 78,36 s |
+| `npm run build` | saída 0 |
+| Escopo do diff sobre `b7549e2` | só `frontend/` (8 arquivos) e `docs/qa/pos-pr/`; nada em `backend/`, `examples/`, contratos, `feedback-laboratorio.md` ou `revisao.md` |
+
+As rodadas levaram ~80 s, contra ~59 s na worktree anterior; a diferença é compatível com carga residual da máquina e não afetou o resultado (0 falhas). Não foram refeitas as verificações de navegador desta sprint: o código das três correções é idêntico ao validado (cherry-pick sem conflitos), e nada nas mudanças da Roberta toca o frontend além de um texto de teste.
+
+### Totais de testes em documentos existentes
+
+Os documentos acadêmicos citam totais de épocas diferentes: 208 (pytest) e 1.114 (Vitest) para `607f8b0`/`8aedcf6`, e 213 em `docs/revisao.md` e `docs/plano.md` (backend em `b7549e2`). São **evidências históricas e não foram alteradas**. Totais do estado integrado: **213 e 1.129**. O `feedback-laboratorio.md` do professor diz expressamente que ele não executou os testes e lê os números dos registros.
+
+### Registro separado
+
+**Novas evidências técnicas:** seção 16 acima; números das três rodadas e do backend; reverificação de SEC-06.
+**Correções pós-auditoria:** QA-07, SEC-01, QA-01 (ver matriz).
+**Pendências acadêmicas que exigem participação humana** (não resolvidas por agentes, conforme o feedback do professor): a revisão crítica (`docs/revisao.md`) precisa ser lida, respondida nos marcadores "⚠ CONFIRMAR", ter ao menos 3 decisões de discordância do agente escolhidas, e ser assinada pelas autoras; autoavaliações; ensaio da apresentação (4 min + 1 min) com saída dos testes ao vivo; escolha do fluxo da demonstração; conferir se a tela de análise aparece no protótipo (item 3 do feedback).
+**Alinhamento com a Roberta:** confirmações do backend (R1, C1–C3, A3, A4); SEC-03 (formato de data), SEC-04 (caracteres de controle), SEC-05 (mensagem 422); se `docs/revisao.md` deve citar os totais 213/1.129 depois que ela terminar de editá-lo (arquivo dela, não alterado aqui); `docs/decisoes-backend.md` e `docs/api.md` já foram atualizados por ela para `INVALID_JSON`.
