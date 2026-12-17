@@ -162,3 +162,19 @@ describe('App Shell · universo visual (assets)', () => {
     expect(sidebar).toContain('overflow-hidden')
   })
 })
+
+describe('Observatório · universo visual (assets)', () => {
+  it('usa só o ornamento de órbitas já oficial, sem rótulos de fontes de dados', () => {
+    const empty = read(
+      'src/features/observatory/components/observatory-empty.tsx',
+    )
+    expect(empty).toContain('orbitas-operacional-escuro.svg')
+    expect(empty).toMatch(/alt=""/)
+    expect(empty).toMatch(/aria-hidden="true"/)
+    // A arte de correlação traz rótulos (auth, vpn, idp, endpoint) que o
+    // contrato da API não tem: não deve ser versionada nem usada.
+    expect(
+      existsSync('src/assets/illustrations/correlacao-operacional-escuro.svg'),
+    ).toBe(false)
+  })
+})
