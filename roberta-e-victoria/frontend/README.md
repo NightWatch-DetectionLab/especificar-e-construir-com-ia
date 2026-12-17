@@ -32,4 +32,4 @@ Para usar a interface, suba a API antes (na raiz do projeto: `python -m uvicorn 
 | `npm run test`         | Executar os testes uma vez                           |
 | `npm run test:watch`   | Acompanhar alterações e executar testes              |
 
-As amostras estão descritas em [`SAMPLES.md`](SAMPLES.md). A suíte tem cerca de 1.029 testes em 65 arquivos (contagem da última verificação).
+As amostras estão descritas em [`SAMPLES.md`](SAMPLES.md). A contagem de testes da última verificação está em [`../docs/revisao.md`](../docs/revisao.md) (seção Evidência).

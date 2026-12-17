@@ -13,8 +13,15 @@ interface web (React + TypeScript) que a consome.
 | AUTH-002 | Success After Failures | N ou mais falhas de um par IP + conta seguidas de sucesso | 5 falhas em 600 s |
 | AUTH-003 | Out-of-Hours Login | Login bem-sucedido fora do horário permitido | 08:00–18:00, America/Sao_Paulo |
 
+## Para quem vai avaliar
+
+- **Onde está cada entregável, com estado e pendências:** [`docs/entregaveis.md`](docs/entregaveis.md).
+- **Documentos acadêmicos:** [PRD](docs/prd.md), [Design](docs/design.md), [Spec](docs/spec.md), [Constituição](docs/constituicao.md), [Padrões](docs/padroes.md), [Plano](docs/plano.md); revisão crítica em [`docs/revisao.md`](docs/revisao.md) (rascunho a ser assinado pela dupla); conformidade e decisões pendentes em [`docs/conformidade-academica.md`](docs/conformidade-academica.md).
+- **Ver funcionando em 4 minutos:** [`docs/roteiro-demonstracao.md`](docs/roteiro-demonstracao.md); protótipo e capturas: [`docs/prototipo/README.md`](docs/prototipo/README.md).
+
 ## Sumário
 
+0. [Integrantes e contribuições](#integrantes-e-contribuições)
 1. [Escopo](#escopo)
 2. [Arquitetura](#arquitetura)
 3. [Pré-requisitos](#pré-requisitos)
@@ -26,6 +33,21 @@ interface web (React + TypeScript) que a consome.
 9. [Limitações](#limitações)
 10. [Backend](#backend) (tutorial, guias, estrutura, explicação)
 11. [Documentação](#documentação)
+
+## Integrantes e contribuições
+
+Somente o que está documentado em commits e documentos:
+
+| Integrante | Contribuição |
+|---|---|
+| **Roberta Tambasco** | Backend (API FastAPI, as três regras, validação, testes), gerador de eventos sintéticos e benchmark, exemplos de requisição e resposta, PRD, design, spec, constituição, padrões e plano |
+| **Victória Maciel** | Frontend (React + TypeScript): Design System, interface, integração com a API, testes do frontend, documentação do frontend e da integração |
+
+O frontend foi desenvolvido com **Claude Code** (agente principal) e subagentes especializados, descritos em [`AGENTS.md`](AGENTS.md) e [`CLAUDE.md`](CLAUDE.md); a revisão humana precede cada commit, mas **nenhuma validação humana foi registrada até agora** (ver [`docs/revisao.md`](docs/revisao.md) e o checklist em [`docs/checklist-validacao-humana.md`](docs/checklist-validacao-humana.md)).
+
+## Tecnologias
+
+Backend: Python 3.11+, FastAPI, Pydantic, pytest, Ruff. Frontend: React, TypeScript (strict), Vite, Tailwind CSS, shadcn/ui, Vitest e React Testing Library. Versões exatas em `requirements*.txt` e `frontend/package.json`.
 
 ## Escopo
 
@@ -106,7 +128,7 @@ crie você mesmo um `.env` na pasta onde inicia a API (ou use variáveis do ambi
 Backend (raiz do projeto, venv ativo):
 
 ```bash
-python -m pytest                       # 208 testes na última verificação
+python -m pytest -q                    # contagem: ver docs/revisao.md (seção Evidência)
 python -m ruff check backend tests     # lint
 python -m ruff format --check .        # formatação
 ```
@@ -117,7 +139,7 @@ Frontend (`frontend/`):
 npm run lint
 npm run typecheck
 npm run format:check
-npm run test        # Vitest: 1.029 testes em 65 arquivos na última verificação
+npm run test        # Vitest; contagem: ver docs/revisao.md (seção Evidência)
 npm run build
 ```
 
@@ -340,12 +362,15 @@ meia-noite.
 
 | Documento | Conteúdo |
 |---|---|
+| [`docs/entregaveis.md`](docs/entregaveis.md) | Índice dos entregáveis, estado e pendências |
 | [`docs/prd.md`](docs/prd.md), [`docs/design.md`](docs/design.md) | Requisitos e decisões de produto |
 | [`docs/spec.md`](docs/spec.md), [`docs/constituicao.md`](docs/constituicao.md), [`docs/padroes.md`](docs/padroes.md), [`docs/plano.md`](docs/plano.md) | Especificação, constituição, padrões e plano |
 | [`docs/api.md`](docs/api.md), [`docs/architecture.md`](docs/architecture.md) | Contrato da API e arquitetura |
 | [`docs/conformidade-academica.md`](docs/conformidade-academica.md) | Matriz de conformidade, contradições e decisões pendentes |
-| [`docs/roteiro-demonstracao.md`](docs/roteiro-demonstracao.md) | Roteiro de 12 passos |
-| [`docs/checklist-validacao-humana.md`](docs/checklist-validacao-humana.md) | Checklist para Victória e Roberta |
+| [`docs/roteiro-demonstracao.md`](docs/roteiro-demonstracao.md) | Roteiro de 4 minutos e roteiro estendido |
+| [`docs/revisao.md`](docs/revisao.md) | Revisão crítica (rascunho a assinar) |
+| [`docs/prototipo/README.md`](docs/prototipo/README.md) | Protótipo: índice das capturas da tela |
+| [`docs/checklist-validacao-humana.md`](docs/checklist-validacao-humana.md) | Checklist de 10 a 15 min antes da PR |
 | [`docs/gerador-e-amostras.md`](docs/gerador-e-amostras.md) | Gerador e amostras |
 | [`docs/decisoes-frontend.md`](docs/decisoes-frontend.md), [`docs/relatorio-frontend.md`](docs/relatorio-frontend.md) | ADRs e relatório do frontend |
 | [`docs/pr-rascunho.md`](docs/pr-rascunho.md) | Rascunho (não publicado) do PR |

@@ -7,11 +7,12 @@ Matriz de conformidade da entrega (branch `integracao/entrega-academica`) com as
 | Sigla | Fonte | Natureza |
 |---|---|---|
 | FB | `feedback-aula-04.md` (revisão de 12/12, atualização de 15/12) | Do professor |
+| FB07, FBL | `feedback-aula-07.md` e `feedback-laboratorio.md` (16/12), na branch do professor; chegam com o merge dela. O FBL lista os 8 entregáveis do laboratório; ver [`entregaveis.md`](entregaveis.md) | Do professor |
 | README da turma | `README.md` da `main` do repositório da disciplina | Do professor |
 | SPEC, PAD, CONST, PLANO | `docs/spec.md`, `docs/padroes.md`, `docs/constituicao.md` (v2.0.0), `docs/plano.md` | Da dupla (Roberta) |
 | PRD, ADR-FE | `docs/prd.md`, `docs/decisoes-frontend.md` | Da dupla |
 
-Não há enunciado, rubrica ou critérios de avaliação do professor no repositório. Exigências além das listadas podem existir (**não verificado**). Só FB e o README da turma são do professor; o restante são compromissos da própria dupla.
+Não há enunciado do laboratório (`10_Laboratorio_miniaplicacao.md`), rubrica ou critérios completos de avaliação no repositório; só o que o feedback do laboratório resume. Exigências além das listadas podem existir (**não verificado**). Só FB e o README da turma são do professor; o restante são compromissos da própria dupla.
 
 ## Verificações executadas na integração
 
@@ -56,7 +57,7 @@ Não há enunciado, rubrica ou critérios de avaliação do professor no reposit
 | Protótipo visual / interface | FB 12/12 (condicional) | Frontend completo; capturas em `docs/capturas/` | `docs/capturas/README.md` | Ver capturas | Atendido | Capturas são verificação técnica de 16/12, não validação humana; não incluem a tela após o aviso CS-32 |
 | README completo (tutorial do zero) | PLANO C.1/D.2 (plano) | `README.md` reestruturado, `frontend/README.md` atualizado | Comandos do backend verificados (ver `relatorio-frontend.md`, seção 17); `npm ci`/`npm run dev` conferidos só nos scripts de `package.json` | Clone limpo | Parcialmente atendido | Teste de clone limpo não feito; Linux/macOS não verificados |
 | Atualizar `docs/design.md` (ainda descreve `FileReader` e upload) | PLANO C.2/D.1 | Não alterado: documento histórico da Roberta | `grep FileReader docs/design.md` | | Não atendido | Depende da decisão sobre importação |
-| `docs/revisao.md` com >= 3 decisões da IA, roteiro manual e saída do pytest | PAD 6.1 item 4; PLANO C.3/D.3 | Não existe. `relatorio-frontend.md` e `decisoes-frontend.md` cobrem parte | `ls docs` | Criar pelas autoras | Não atendido | Pode usar o relatório como insumo |
+| `docs/revisao.md` com >= 3 decisões da IA, roteiro manual e saída do pytest (vale 20% da nota, segundo `feedback-laboratorio.md`) | PAD 6.1 item 4; PLANO C.3/D.3; feedback do laboratório | [`revisao.md`](revisao.md): **rascunho** reorganizado a partir dos relatórios e ADRs | Fontes citadas por item | Autoras revisam e assinam; orquestrador cola a saída real dos testes | Parcialmente atendido | Sem assinatura; autoria de cada decisão a confirmar; evidência é marcador |
 | Commits em Conventional Commits, em português | PLANO C.4; AGENTS.md | 13 commits do frontend + merge + commit do aviso seguem o padrão | `git log --oneline` | | Atendido | Os 3 commits antigos fora do padrão são da `main`/Aula 03 |
 | CI com Ruff e pytest | PLANO C.5; PAD D-02 | Inexistente | Sem `.github/workflows` | | Não aplicável | Opcional; depende de autorização do professor |
 | Constituição v2.0.0, padrões, SPEC e PLANO presentes na branch de entrega | CONST, PAD | Presentes na branch de integração (merge na ponta da `aluno/roberta-e-victoria`) | `ls docs` | | Atendido | Conflito do `.gitattributes` resolvido na integração |
@@ -69,6 +70,29 @@ Não há enunciado, rubrica ou critérios de avaliação do professor no reposit
 4. **Documentos históricos defasados.** `docs/design.md` (cita `FileReader`) e `docs/plano.md` (afirma que a tela não tem testes) descrevem um estado anterior e não foram alterados.
 5. **Unidade do limite.** API: "2 MB" na mensagem de 413; interface e código: 2 MiB (2.097.152 bytes).
 
+## Importação de arquivo próprio: investigação
+
+**Pergunta:** o professor ou a disciplina exigem, permitem ou proíbem a interface receber um arquivo JSON do usuário?
+
+| Fonte | Data do commit | Autoria | O que diz |
+|---|---|---|---|
+| `docs/prd.md` (Interação) | 10/12 (`5aed13c`, `2729c7d`) | Roberta | "importar JSON -> configurar regras -> executar -> inspecionar". Em "Perguntas em aberto": "O usuário poderá enviar arquivos JSON próprios ou só usar as amostras do projeto?" (**não respondida** no PRD) |
+| `docs/spec.md` | 15/12 (`0bcdce3`), editada em 16/12 (`7f11b94`) | Roberta | Fora do escopo: "Envio de arquivos de log próprios do usuário: só as amostras do projeto são analisadas" |
+| `docs/padroes.md` 1.3 item 11 | 15/12 (`f5c5084`, como `constitution.md`), 16/12 (`7f11b94`) | Roberta | "Receber arquivos de log próprios pela interface" fora; cita "decisão registrada em `docs/spec.md`" |
+| `docs/decisoes-frontend.md` ADR-FE-05 | 15/12 02:46 (`8423ead`), antes da spec (15/12 16:07) | Victória | "Aceitar arquivo JSON próprio sintético ou amostra" |
+| `feedback-aula-04.md`, `feedback-aula-07.md`, `feedback-laboratorio.md` | 12/12 a 16/12 | Professor | **Não mencionam** importação nem a proíbem. FB04 sugere usar os JSON de `examples/responses/` como dados da tela; FB07 elogia o "fora do escopo" da spec sem tratar desse item |
+| `README.md` da turma | | Professor | Nada sobre o produto |
+
+**Cronologia:** a ideia de importar vem do PRD (10/12); o ADR do frontend (15/12, de madrugada) a acolheu; a spec, escrita depois (15/12 à tarde), fechou a pergunta em aberto do PRD no sentido contrário, e os padrões repetiram a exclusão. **Autoridade:** as duas posições são de documentos da própria dupla (a exclusão escrita por Roberta, a inclusão registrada por Victória). O professor não a exige nem a proíbe em nenhum texto disponível; o enunciado do laboratório não foi encontrado (ver [`entregaveis.md`](entregaveis.md)). **Finalidade:** a spec exclui para restringir o escopo a amostras controladas e dados sintéticos; a importação aceita apenas JSON sintético, em memória, com os mesmos limites.
+
+**Classificação: divergência não resolvida** entre documentos da dupla. Não é requisito obrigatório nem está proibida de forma inequívoca por quem avalia. Se a exclusão da spec for lida como compromisso da dupla, a importação é uma extensão fora da própria spec; por isso permanece, descrita como funcionalidade complementar, até decisão humana. Nenhum código foi removido.
+
+**Pergunta ao professor:** "Professor, a spec da dupla exclui o envio de logs próprios (só amostras), mas a interface também aceita importar um JSON sintético do próprio usuário, e o PRD previa isso. Para a avaliação do laboratório, a importação deve ser considerada funcionalidade extra permitida ou deve ser removida por contrariar a spec?"
+
+**Pergunta à Roberta:** "Ao escrever 'só as amostras do projeto' na spec e no item 11 dos padrões, você pretendia proibir a importação de arquivo (revertendo o 'importar JSON' do PRD) ou apenas dizer que o produto não precisa dela? Prefere atualizar a spec para permitir a importação sintética ou ocultá-la na interface?"
+
+**"Sob demanda" × execução automática (ADR-FE-19):** `padroes.md` 1.3 item 1 e INV-13 dizem que a análise é "sob demanda"; spec e plano descrevem o estado inicial como "instrução para escolher uma amostra", e a Jornada 1 tem o passo "Executa a análise". Nenhum feedback do professor trata disso. Classificação: divergência de interpretação, a decidir pela dupla (manter a execução única automática da amostra 04 ou exigir clique?).
+
 ## Decisões humanas pendentes
 
 1. Importação de arquivo próprio: manter (como está), ocultar ou documentar como extensão, e então atualizar `spec.md`/`padroes.md` ou o ADR-FE-05.
@@ -77,5 +101,5 @@ Não há enunciado, rubrica ou critérios de avaliação do professor no reposit
 4. Amostra do gerador no catálogo (um 6º botão altera o seletor). Esboço em `frenteB` da sprint; ver `docs/decisoes-frontend.md`.
 5. Escopo do aviso CS-32 (estender a Eventos e demais telas?).
 6. Entrega: PR do fork para `flaviocrispin/especificar-e-construir-com-ia:aluno/roberta-e-victoria`; estado do PR existente não verificado.
-7. Criar `docs/revisao.md` e atualizar `docs/design.md`.
+7. Revisar e assinar `docs/revisao.md` (rascunho) e atualizar `docs/design.md`. Decidir se `docs/prototipo/README.md` basta como protótipo (ver `entregaveis.md`).
 8. CI (opcional, exige autorização do professor).

@@ -1,6 +1,28 @@
-# Roteiro de demonstração (12 passos)
+# Roteiro de demonstração
 
-**Não ensaiado nem cronometrado por pessoa.** Os tempos são estimativas (total de cerca de 14 min). Os comandos do backend e do gerador foram verificados; o fluxo na interface não foi percorrido pelas autoras.
+Duas versões: o **roteiro de 4 minutos** (formato da apresentação da Aula 10: 4 min + 1 min de perguntas, segundo `feedback-laboratorio.md`) e o **roteiro estendido** (12 passos, ~14 min). **Nenhum dos dois foi ensaiado nem cronometrado por pessoa.** Os tempos são estimativas.
+
+## Roteiro de 4 minutos
+
+**Antes de começar** (fora do tempo): API e interface no ar (comandos em "Preparação", abaixo), `http://localhost:8000/api/health` respondendo, terminal na raiz do projeto com a `.venv` ativa, um segundo terminal em `frontend/`, e [`prototipo/README.md`](prototipo/README.md) ou as capturas de [`capturas/`](capturas/README.md) abertas (plano B). Só dados sintéticos.
+
+| Tempo | Item do professor | O que mostrar e dizer |
+|---|---|---|
+| 0:00 a 0:30 | 1. Problema e funcionalidade, com o protótipo | Um evento de login isolado não diz nada; o padrão diz. O NightWatch analisa um lote de eventos de autenticação com três regras (força bruta AUTH-001, sucesso após falhas AUTH-002, login fora do horário AUTH-003) e devolve alertas com regra, alvo e os eventos de evidência. Mostrar a captura do Painel ([`capturas/painel/painel-dark-1440-completo.png`](capturas/painel/painel-dark-1440-completo.png)). Frase obrigatória: "um alerta é um indício, não uma acusação" |
+| 0:30 a 2:15 | 2. Demonstração rápida | (a) **Painel**: a amostra 04 roda sozinha uma vez pela API real; ler as métricas e o selo de validação de cenário (0:35). (b) **Alertas**: abrir um alerta, ler regra, alvo, motivo e o aviso de possibilidade (0:35). (c) **Eventos**: ver os eventos de evidência do alerta (na amostra 01: `E01, E02, E04, E05, E07`) (0:20). (d) **Regras de detecção**: baixar o limiar da AUTH-001 e reexecutar; ou, em vez disso, importar `examples/requests/06_lote_invalido.json` e mostrar a recusa do lote inteiro, com evento e campo (0:25). Se sobrar tempo: Observatório (10 s) |
+| 2:15 a 3:00 | 3. Saída dos testes ao vivo | No terminal 1, `python -m pytest -q` (documentado: 5 a 6 s). No terminal 2, **inicie `npm run test` já no começo da demonstração (item 2)** para que termine até aqui; o tempo do Vitest não foi medido. Ler a última linha de cada um. Resultados e contagens: [PREENCHER PELO ORQUESTRADOR: saída pytest -q e npm test] |
+| 3:00 a 3:40 | 4. Uma decisão em que a dupla discordou do agente | Escolher **um** item de [`revisao.md`](revisao.md) (seção "Candidatos para a apresentação") que Victória e Roberta confirmem ter sido uma discordância real. Responder: o que o agente propôs, o que vocês fizeram, por quê, e o teste ou commit |
+| 3:40 a 4:00 | 5. O que fariam diferente | Escolher entre: escrever o `revisao.md` durante o trabalho, não no fim; resolver cedo a divergência entre spec e importação de arquivo; tratar IPv6 em grafias diferentes; validar com pessoas (acessibilidade, jornadas) o que só foi verificado por automação |
+
+**Perguntas (1 min):** respostas prontas em [`conformidade-academica.md`](conformidade-academica.md) (limitações e decisões pendentes) e na seção Limitações do [`README`](../README.md). Não afirmar que houve validação humana nem verificação em Linux ou macOS.
+
+**Não cabe em 4 minutos** (fica para o estendido): gerador de eventos (`python -m benchmark.gerador ...`), validação de cenário alterando alvos, plano B detalhado.
+
+---
+
+# Roteiro estendido (12 passos)
+
+**Não ensaiado nem cronometrado por pessoa** (roteiro estendido). Os tempos são estimativas (total de cerca de 14 min). Os comandos do backend e do gerador foram verificados; o fluxo na interface não foi percorrido pelas autoras.
 
 ## Preparação (antes de começar)
 
@@ -37,7 +59,7 @@ Confirme `http://localhost:8000/api/health` -> `{"status":"ok","version":"0.1.0"
     ```
     Mostrar `sinteticos_01000.json` e `.esperado.json`. Importar o lote na interface (passo 4) e comparar a contagem de alertas (1.000 eventos -> 12 alertas na seed 2026). A latência medida pela dupla (10.000 eventos em ~105 ms) é de outra máquina; no Windows de verificação foi 270 a 550 ms, então cite os dois como medições distintas.
 11. **Validação de cenário (1 min).** Amostra 04 (`expected_targets`): aba de validação no Painel; mostrar passou. Alterar um alvo para mostrar `missing` e `unexpected`; lista vazia falha.
-12. **Testes e limitações (1,5 min).** `python -m pytest` (208) e `npm run test` (1.029 em 65 arquivos); `npm run lint`, `typecheck`, `build`. Limitações: limiares didáticos, NAT, ataque distribuído, AUTH-003 com política única, IPv6 em grafias mistas (nós duplicados), nada persistido, sem CI, validação humana pendente.
+12. **Testes e limitações (1,5 min).** `python -m pytest -q` e `npm run test` (contagens na saída real: [PREENCHER PELO ORQUESTRADOR: saída pytest -q e npm test]); `npm run lint`, `typecheck`, `build`. Limitações: limiares didáticos, NAT, ataque distribuído, AUTH-003 com política única, IPv6 em grafias mistas (nós duplicados), nada persistido, sem CI, validação humana pendente.
 
 ## Plano B (API fora do ar)
 
