@@ -259,7 +259,7 @@ describe('Erros versionados', () => {
     expect(readExample('responses', '10_corpo_acima_de_2_mb.json')).toEqual({
       error: {
         code: 'PAYLOAD_TOO_LARGE',
-        message: expect.stringContaining(`${sizeInMiB} MB`),
+        message: expect.stringContaining(`${sizeInMiB} MiB`),
         details: [],
       },
     } satisfies ApiError)

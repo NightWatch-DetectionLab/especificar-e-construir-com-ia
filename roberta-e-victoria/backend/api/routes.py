@@ -19,7 +19,7 @@ router = APIRouter(prefix="/api", tags=["NightWatch"])
 
 _ERROR_RESPONSES: dict[int | str, dict[str, Any]] = {
     400: {"model": ErrorResponse, "description": "JSON malformado."},
-    413: {"model": ErrorResponse, "description": "Corpo acima de 2 MB."},
+    413: {"model": ErrorResponse, "description": "Corpo acima de 2 MiB."},
     422: {
         "model": ErrorResponse,
         "description": "Lote ou parâmetros inválidos; o lote inteiro é rejeitado.",

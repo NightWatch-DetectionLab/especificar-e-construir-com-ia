@@ -67,7 +67,7 @@ Campos não listados aqui são recusados (422).
 | `username` | string | 1–256 caracteres; diferencia maiúsculas |
 | `status` | string | `"success"` ou `"failure"` |
 
-Lista com 0 a 10.000 eventos. Corpo da requisição com no máximo 2 MB.
+Lista com 0 a 10.000 eventos. Corpo da requisição com no máximo 2 MiB (2.097.152 bytes).
 
 #### `rules` (opcional; cada campo omitido assume o padrão)
 
@@ -210,7 +210,7 @@ Toda resposta de erro tem o mesmo formato:
 | HTTP | `code` | Quando |
 |---|---|---|
 | 400 | `INVALID_JSON` | O corpo não é um JSON válido |
-| 413 | `PAYLOAD_TOO_LARGE` | Corpo acima de 2 MB (verificado antes do parse) |
+| 413 | `PAYLOAD_TOO_LARGE` | Corpo acima de 2 MiB (verificado antes do parse) |
 | 422 | `VALIDATION_ERROR` | Campo ausente, extra ou inválido; IP, timestamp ou status inválido; `id` repetido; mais de 10.000 eventos; parâmetro fora dos limites; corpo sem `events` |
 | 404 | `NOT_FOUND` | Rota inexistente |
 | 405 | `METHOD_NOT_ALLOWED` | Método errado (ex.: `GET /api/analyze`) |
@@ -323,11 +323,11 @@ Cada arquivo em `examples/requests/` tem a resposta real correspondente em
 | `07_lote_com_1_evento.json` | Menor lote com conteúdo | 200, 0 alertas |
 | `08_lote_no_limite_10000_eventos.json` | Exatamente 10.000 eventos (~1,2 MB) | 200, 1 alerta AUTH-001 |
 | `09_lote_acima_do_limite_10001_eventos.json` | 10.001 eventos | HTTP 422, nenhuma regra executada |
-| `10_corpo_acima_de_2_mb.json` | Corpo com 2 MB + 1 byte | HTTP 413 |
+| `10_corpo_acima_de_2_mb.json` | Corpo com 2 MiB + 1 byte | HTTP 413 |
 
 Os exemplos 08 a 10 são grandes demais para versionar: a requisição é gerada por
 `examples/lotes_extremos.py` e só a resposta fica em `examples/responses/`. A API não tem
-timeout de processamento; os limites são 10.000 eventos e 2 MB por requisição. O lote de
+timeout de processamento; os limites são 10.000 eventos e 2 MiB por requisição. O lote de
 10.000 eventos foi analisado em cerca de 0,1 s na máquina de desenvolvimento (0,2 a 0,3 s
 contando a requisição inteira), bem longe de qualquer timeout de cliente.
 

@@ -148,7 +148,7 @@ def test_lote_invalido_nao_executa_nenhuma_regra(client, monkeypatch, mutation):
 
 
 def test_lote_com_exatamente_10000_eventos_e_aceito(client):
-    """Critério 1.4: o limite de eventos é inclusivo e 10.000 eventos cabem em 2 MB."""
+    """Critério 1.4: o limite de eventos é inclusivo e 10.000 eventos cabem em 2 MiB."""
     events = [event_payload(f"E{n:05d}") for n in range(MAX_EVENTS)]
     response = client.post("/api/analyze", json={"events": events})
 
@@ -175,11 +175,11 @@ def test_corpo_acima_de_2_mb_retorna_413(client):
         "/api/analyze", content=body, headers={"Content-Type": "application/json"}
     )
     error = assert_error(response, 413, "PAYLOAD_TOO_LARGE")
-    assert "2 MB" in error["message"]
+    assert "2 MiB" in error["message"]
 
 
 def test_corpo_com_exatamente_2_mb_passa_pelo_limite_e_um_byte_a_mais_nao(client):
-    """Critério 1.4: o limite é "mais de 2 MB"; exatamente 2 MB segue para a validação."""
+    """Critério 1.4: o limite é "mais de 2 MiB"; exatamente 2 MiB segue para a validação."""
     prefix, suffix = b'{"events": [], "padding": "', b'"}'
     at_limit = prefix + b"x" * (MAX_BODY_BYTES - len(prefix) - len(suffix)) + suffix
     headers = {"Content-Type": "application/json"}

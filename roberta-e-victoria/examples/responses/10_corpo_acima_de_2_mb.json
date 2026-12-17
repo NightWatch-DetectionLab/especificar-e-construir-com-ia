@@ -1,7 +1,7 @@
 {
   "error": {
     "code": "PAYLOAD_TOO_LARGE",
-    "message": "O corpo da requisição excede o limite de 2 MB. Nenhuma regra foi executada.",
+    "message": "O corpo da requisição excede o limite de 2 MiB. Nenhuma regra foi executada.",
     "details": []
   }
 }

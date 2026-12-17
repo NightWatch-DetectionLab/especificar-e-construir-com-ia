@@ -49,11 +49,11 @@ def validation_error_response(details: list[ErrorDetail]) -> JSONResponse:
 
 
 def payload_too_large_response(max_bytes: int) -> JSONResponse:
-    limit_mb = max_bytes / (1024 * 1024)
+    limit_mib = max_bytes / (1024 * 1024)
     return error_response(
         413,
         "PAYLOAD_TOO_LARGE",
-        f"O corpo da requisição excede o limite de {limit_mb:g} MB. Nenhuma regra foi executada.",
+        f"O corpo da requisição excede o limite de {limit_mib:g} MiB. Nenhuma regra foi executada.",
     )
 
 
