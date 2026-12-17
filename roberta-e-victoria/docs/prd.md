@@ -7,10 +7,11 @@
 |                |                                                                                            |
 | -------------- | ------------------------------------------------------------------------------------------ |
 | Participantes  | Roberta e Victória |
-| Situação       | Em especificação                                                                           |
-| Entrega-alvo   | 18/12/2026 (confirmado com o instrutor)                                                    |
+| Situação       | Implementado, em revisão final                                                             |
+| Entrega-alvo   | 18/12/2026                                                                                 |
 | Design técnico | `docs/design.md`                                                              |
-| Especificação  | `docs/spec.md` (a produzir)                                                                |
+| Especificação  | `docs/spec.md`                                                                             |
+| Plano          | `docs/plano.md`                                                                            |
 
 ## Objetivos
 
@@ -46,11 +47,11 @@ invasão, não identifica culpados e não substitui a investigação humana.
 
 - Um único formato JSON (`id`, `timestamp`, `source_ip`, `username`, `status`) é suficiente para o laboratório.
 - Rejeitar o lote inteiro quando há um evento inválido é melhor do que fazer uma análise parcial silenciosa.
-- Lotes de até 10.000 eventos e 2 MB, processados em memória e sem banco de dados, atendem aos cenários didáticos.
+- Lotes de até 10.000 eventos e 2 MiB, processados em memória e sem banco de dados, atendem aos cenários didáticos.
 - Os limiares e as janelas têm fim didático e não são recomendações para produção. Um IP pode representar vários usuários legítimos, e ataques distribuídos escapam da AUTH-001.
 - Uma política de horário igual para todos os dias, sem atravessar a meia-noite, basta para demonstrar a AUTH-003.
 - Comparar conjuntos de alvos (o esperado e o obtido) por regra é suficiente para validar um cenário.
-- A stack React + TypeScript + Vite / FastAPI + Pydantic / Python puro foi confirmada com o instrutor.
+- A stack adotada é React + TypeScript + Vite no frontend e FastAPI + Pydantic + Python puro no backend.
 
 ## Histórias e critérios de aceite
 
@@ -78,7 +79,7 @@ Quando executo a análise
 Então o resultado é igual ao do mesmo lote ordenado e expresso em UTC
 
 **Critério 1.4**
-Dado um lote com mais de 10.000 eventos ou com mais de 2 MB
+Dado um lote com mais de 10.000 eventos ou com mais de 2 MiB
 Quando envio o lote
 Então ele é rejeitado com uma mensagem que informa o limite excedido
 
@@ -233,7 +234,7 @@ por que cada alerta foi gerado.
 Dado um lote válido
 Quando a análise termina
 Então vejo o total de eventos, o total de falhas e o total de alertas
-E cada alerta mostra a regra, o alvo (IP e/ou conta) e os IDs de evidência
+E cada alerta mostra a regra, o alvo (IP e/ou conta), o motivo e os IDs de evidência
 
 **Critério 5.2**
 Dado um lote válido que não aciona nenhuma regra
@@ -256,7 +257,7 @@ Como estudante, quero informar quais alvos espero que cada regra detecte,
 para conferir se a regra se comporta como imagino.
 
 **Critério 6.1** (CA10)
-Dado os IPs esperados para a AUTH-001, ou os pares IP + conta esperados para a AUTH-002
+Dado os IPs esperados para a AUTH-001, os pares IP + conta esperados para a AUTH-002 ou as contas esperadas para a AUTH-003
 Quando executo a análise
 Então a validação passa se o conjunto esperado for igual ao detectado
 E, se for diferente, a validação falha e lista os alvos ausentes e os inesperados
@@ -271,22 +272,25 @@ Dado uma lista vazia de alvos esperados para uma regra
 Quando a regra gera algum alerta
 Então a validação dessa regra falha, e os alvos detectados aparecem como inesperados
 
+**Critério 6.4**
+Dado um IP esperado escrito de forma diferente do IP detectado, mas que representa o mesmo endereço (por exemplo, `2001:0DB8::0001` e `2001:db8::1`)
+Quando executo a análise
+Então os dois são tratados como o mesmo alvo e a validação passa
+
 ## Interação e design
 
-Uma tela principal com o fluxo importar JSON → configurar regras → executar
-análise → inspecionar resultado. A tela tem quatro estados: inicial, erro,
-resultado e validação. O wireframe conceitual está no Conceito Inicial v0.1;
-os materiais de protótipo, históricos, estão em `docs/prototipo/` (ver o índice).
+O fluxo principal é importar ou escolher um lote → configurar regras → executar análise → inspecionar resultado. A interface tem seis telas: Painel (métricas, resultado e validação de cenário), Eventos, Alertas, Observatório, Regras de detecção e Amostras e importação. O estado da análise passa por inicial, em execução, resultado, lote recusado e falha de comunicação. Eventos e Observatório (experimental) não têm critérios de aceite neste PRD. O wireframe conceitual está no Conceito Inicial v0.1; os materiais de protótipo, históricos, estão em `docs/prototipo/` (ver o índice).
 
 ## Perguntas em aberto
 
-- Quais campos cada alerta terá, além de regra, IP, conta e evidências? Entram mensagem, severidade, início/fim e contagem? Como os alertas são identificados e ordenados?
-- ~~O usuário poderá enviar arquivos JSON próprios ou só usar as amostras do projeto?~~ **Resolvida em 17/12/2026 (decisão da Victória, sem aprovação do professor):** o frontend importa arquivo JSON sintético, local e em memória (`docs/spec.md`, Jornada 5).
-- As regras podem ser ligadas e desligadas individualmente, ou as três rodam sempre?
-- Qual é o alvo da validação de cenário na AUTH-003: a conta, o par IP + conta ou o ID do evento?
-- Quais são os campos exatos da requisição e da resposta de `POST /api/analyze`, incluindo o formato de erro e os códigos HTTP?
-- Que métricas aparecem além de eventos, falhas e alertas? Há uma meta de tempo de resposta para 10.000 eventos?
-- Os IDs de evidência serão só listados ou também destacados na tabela de eventos?
+- ~~Quais campos cada alerta terá, além de regra, IP, conta e evidências? Entram mensagem, severidade, início/fim e contagem? Como os alertas são identificados e ordenados?~~ **Resolvida em 17/12/2026:** cada alerta traz `rule_id`, `rule_name`, `message`, `source_ip`, `username` (nulo na AUTH-001), `start_time`, `end_time`, `failure_count` (nulo na AUTH-003) e `evidence_ids`, ordenados por início da primeira evidência, regra e evidências (`docs/api.md`).
+- ~~Os alertas devem ter severidade e um identificador próprio?~~ A mudança exige uma nova especificação e fica para uma próxima versão.
+- ~~O usuário poderá enviar arquivos JSON próprios ou só usar as amostras do projeto?~~ **Resolvida em 17/12/2026:** o frontend importa arquivo JSON sintético, local e em memória (`docs/spec.md`, Jornada 5).
+- ~~As regras podem ser ligadas e desligadas individualmente, ou as três rodam sempre?~~ **Resolvida em 15/12/2026 (na spec):** as três rodam sempre (`docs/spec.md`, "Fora do escopo").
+- ~~Qual é o alvo da validação de cenário na AUTH-003: a conta, o par IP + conta ou o ID do evento?~~ **Resolvida em 15/12/2026 (na spec):** a conta.
+- ~~Quais são os campos exatos da requisição e da resposta de `POST /api/analyze`, incluindo o formato de erro e os códigos HTTP?~~ **Resolvida:** o contrato está em `docs/api.md`. Todo erro usa o formato `{"error": {"code", "message", "details"}}`.
+- ~~Que métricas aparecem além de eventos, falhas e alertas? Há uma meta de tempo de resposta para 10.000 eventos?~~ **Resolvida em 17/12/2026:** a resposta traz também os eventos com sucesso e os alertas por regra. Não há meta de tempo como critério de aceite; a medição está em `docs/benchmark.md` (cerca de 105 ms para 10.000 eventos, numa máquina Linux de 2 núcleos).
+- ~~Os IDs de evidência serão só listados ou também destacados na tabela de eventos?~~ **Resolvida em 17/12/2026:** são listados em cada alerta e destacados na tela de Eventos, que tem uma coluna "Evidência".
 
 ## Fora do escopo
 

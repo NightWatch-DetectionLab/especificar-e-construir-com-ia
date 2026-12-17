@@ -1,7 +1,7 @@
 # NightWatch · Design System essencial e App Shell · v0.2 (aprovada em 15/12/2026)
 
 15/12/2026 · Etapa B · Base: baseline cromática v0.1, manual v1.0, arquitetura e ADRs do frontend. Tipografia e densidade reconciliadas com o laboratório da Etapa 02.1 (seção 11).
-Status: revisão aprovada por Victória em 15/12, com as decisões da seção 9. As seções 3 a 6 aguardam só a confirmação em bloco (seção 9, item A) e já valem para a implementação. Nada aqui altera marca, logo, contrato da API ou valores da baseline, exceto a P1 (foco no escuro), aplicada com a regra de offset. Handoff da fatia 1: [`docs/handoffs/claude-code-fatia-01.md`](../handoffs/claude-code-fatia-01.md).
+Status: revisão aprovada em 15/12, com as decisões da seção 9. As seções 3 a 6 aguardam só a confirmação em bloco (seção 9, item A) e já valem para a implementação. Nada aqui altera marca, logo, contrato da API ou valores da baseline, exceto a P1 (foco no escuro), aplicada com a regra de offset. Handoff da fatia 1: [`docs/handoffs/claude-code-fatia-01.md`](../handoffs/claude-code-fatia-01.md).
 
 ---
 

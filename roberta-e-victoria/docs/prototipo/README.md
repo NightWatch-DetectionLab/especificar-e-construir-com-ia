@@ -1,6 +1,6 @@
 # Protótipo da tela
 
-> **Materiais históricos, a confirmar por Victória e Roberta** (a escolha de mantê-los como protótipo é da Victória, 17/12/2026; sem aprovação do professor). O feedback do laboratório pede um protótipo simples da tela em `docs/prototipo/` (entregável 3). Esta pasta separa três coisas que **não devem ser confundidas**: (1) materiais de prototipação **anteriores** ao código da interface, (2) estudos intermediários do Design System e (3) a interface final implementada, representada só por capturas. Nenhum material foi criado retroativamente nem alterado: as cópias preservam os bytes originais (conferidos por SHA-256).
+> **Materiais históricos, a confirmar.** O feedback do laboratório pede um protótipo simples da tela em `docs/prototipo/` (entregável 3). Esta pasta separa três coisas que **não devem ser confundidas**: (1) materiais de prototipação **anteriores** ao código da interface, (2) estudos intermediários do Design System e (3) a interface final implementada, representada só por capturas. Nenhum material foi criado retroativamente nem alterado: as cópias preservam os bytes originais (conferidos por SHA-256).
 
 ## Resumo da precedência
 

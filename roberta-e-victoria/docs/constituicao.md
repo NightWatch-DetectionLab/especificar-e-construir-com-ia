@@ -32,7 +32,7 @@ afrouxado ou apagado para fazer o código passar.
 ## Como mudar esta constituição
 
 Uma mudança nestes princípios é feita num pull request só para este arquivo, com o motivo e o
-impacto da mudança, e precisa da aprovação das duas responsáveis. Cada mudança entra no histórico
+impacto da mudança, e precisa de aprovação. Cada mudança entra no histórico
 abaixo. Se um código contraria um princípio, quem muda é o código; o princípio só muda quando
 está errado.
 

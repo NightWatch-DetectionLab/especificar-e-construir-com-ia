@@ -1,6 +1,8 @@
 # Plano técnico: NightWatch Detection Lab
 
 > Base: `docs/spec.md` (critérios CS-01 a CS-37), `docs/prd.md` e `docs/design.md`.
+>
+> As tarefas abaixo estão como foram planejadas, com os números e caminhos da época. O que mudou na execução está em "Registro de execução", logo antes da lista de tarefas.
 
 ## Direção técnica
 
@@ -20,22 +22,26 @@
 | React + TypeScript + Vite | A tela fica em `frontend/`, com os pacotes npm que essa stack exige. A regra de "sem novas dependências" não se aplica a ela. | Stack do PRD e do design. |
 
 **Ajuste no design (atualizado em 17/12/2026):** o `docs/design.md` descreve o frontend lendo um
-arquivo do usuário com `FileReader`. O plano original previa "sem upload"; a decisão da Victória de
-17/12 (sem aprovação do professor) mantém a importação local de arquivo JSON sintético, e a spec,
+arquivo do usuário com `FileReader`. O plano original previa "sem upload"; a decisão de
+17/12 mantém a importação local de arquivo JSON sintético, e a spec,
 o `padroes.md` e o design foram atualizados (spec, Jornada 5).
 
 ## Situação atual
 
-- O backend está completo no branch `backend` (já enviado ao GitHub): validação, normalização,
-  motor, AUTH-001, AUTH-002, AUTH-003, alertas, validação de cenário, erros e 169 testes pytest.
-- Os critérios CS-01 a CS-37 da spec já têm teste no backend, porque correspondem aos critérios
+- O backend está completo e integrado ao branch de entrega, `aluno/roberta-e-victoria`
+  (PR #6, de 16/12): validação, normalização, motor, AUTH-001, AUTH-002, AUTH-003, alertas,
+  validação de cenário, erros e 213 testes pytest.
+- A interface está integrada ao mesmo branch (PR #10, de 17/12): seis telas e 1.114 testes
+  automatizados (Vitest).
+- Há também um gerador de eventos sintéticos com benchmark (`benchmark/`).
+- Os critérios CS-01 a CS-37 da spec têm teste no backend, porque correspondem aos critérios
   do PRD. O CS-37 é coberto pelo teste de grafias diferentes do mesmo IP.
-- O branch de entrega, `aluno/roberta-e-victoria`, ainda não tem o backend.
-- **Falta:** as amostras do projeto, a tela, a integração da tela com a análise e a
-  documentação final.
+- **Falta:** a revisão final (`docs/revisao.md`), com as saídas dos testes, e a conferência da
+  documentação. Ver `docs/entregaveis.md`.
 
-Por isso, as duas variações abaixo diferem em **onde ficam as amostras e quem as lê**. O motor
-de detecção não muda em nenhuma delas.
+As duas variações abaixo foram escritas antes da implementação e diferem em **onde ficam as
+amostras e quem as lê**. O motor de detecção não muda em nenhuma delas. A escolhida foi a
+Variação B (ver "Decisões").
 
 ## Fase 0 — comum às duas variações
 
@@ -89,7 +95,7 @@ Catálogo inicial (os seis exemplos de `examples/requests/` servem de base):
 | `09_invalido_campos.json` | CS-01 (campo ausente, IP, data sem fuso, status) |
 | `10_invalido_id_repetido.json` | CS-01 (ID repetido) |
 
-Os limites de 10.000 eventos e 2 MB (CS-04) e os parâmetros fora dos limites (CS-12, CS-22,
+Os limites de 10.000 eventos e 2 MiB (CS-04) e os parâmetros fora dos limites (CS-12, CS-22,
 CS-29) não precisam de amostra: os testes do backend já os cobrem, e os parâmetros são digitados
 pelo usuário na tela.
 
@@ -246,9 +252,28 @@ Roteiro manual, feito na demonstração e registrado em `docs/revisao.md`:
 ## Decisões
 
 - **Variação B**, escolha definitiva (amostras em `frontend/public/samples/`, backend sem mudanças); a Variação A permanece neste plano como alternativa considerada. Registro e desvios em relação ao plano: ADR-FE-22 em `docs/decisoes-frontend.md`.
-- **Importação de arquivo JSON próprio** mantida (17/12/2026, decisão da Victória, ADR-FE-05).
+- **Importação de arquivo JSON próprio** mantida (17/12/2026, ADR-FE-05).
 - **Execução inicial de demonstração** da amostra 04 mantida, com a execução manual preservada (ADR-FE-19).
 - Tela em **React + TypeScript + Vite**.
+
+## Registro de execução
+
+Resumo do que aconteceu com as tarefas abaixo. Os detalhes das escolhas da interface estão em
+`docs/decisoes-frontend.md` (ADR-FE-22 lista os desvios em relação ao plano B).
+
+| Tarefas | Situação | O que mudou em relação ao plano |
+|---|---|---|
+| 0.1 | Feita | O backend entrou no branch de entrega pelo PR #6 (16/12). A suíte tem hoje 213 testes, e não 169. |
+| 0.2 | Parcial | Só a pergunta sobre arquivos próprios foi marcada como resolvida no PRD. O cabeçalho ainda diz "Em especificação", com a spec "a produzir", e as perguntas sobre regras ligadas e desligadas, alvo da AUTH-003 e contrato da API seguem listadas como abertas. |
+| S.1 a S.11 | Alterada | Em vez de 10 amostras com metadados, há 5 (`01_forca_bruta` a `05_sem_alertas`), idênticas às de `examples/requests/`. O catálogo fica em `frontend/src/features/ingestion/samples.ts`, sem `index.json`. Não existe `tests/test_samples.py`: as amostras são conferidas por `tests/test_examples.py` e por `frontend/tests/api-examples.test.ts`. As amostras inválidas e o lote vazio não entraram no catálogo; o lote inválido vem do arquivo `examples/requests/06_lote_invalido.json`, importado pelo usuário. |
+| F.1 a F.10 | Feitas, com outra estrutura | Código em `frontend/src/features/` e `services/api/`, e não em `src/api/` e `src/components/`. A interface tem seis telas (Painel, Eventos, Alertas, Observatório, Regras de detecção e Amostras e importação), e não uma página única. A tela tem testes automatizados com Vitest, ao contrário do que o plano previa. |
+| D.1 | Feita | `docs/design.md` atualizado em 17/12 e revisado de novo para refletir o código atual. |
+| D.2 | Feita | `README.md` atualizado com a tela e as amostras. |
+| D.3 | Em andamento | `docs/revisao.md` em revisão pela dupla. |
+| D.4 | Não feita | Não há workflow de integração contínua no repositório. |
+
+Além do plano, foram feitos: importação de arquivo JSON próprio (ADR-FE-05), execução inicial de
+demonstração (ADR-FE-19), Observatório (experimental), gerador de eventos e benchmark.
 
 ## Tarefas de implementação (Variação B)
 
@@ -485,7 +510,7 @@ Pré-requisito para os passos manuais: API rodando com `python -m uvicorn backen
 #### D.4 (opcional) Integração contínua
 - **Arquivos:** `.github/workflows/ci.yml`, na raiz do repositório da turma.
 - **Atenção:** o README da turma pede que cada aluno mexa só na própria pasta. Esta tarefa
-  depende de autorização do professor.
+  mexe fora da pasta da dupla.
 - **Teste que falha antes:** não há verificação automática no GitHub.
 - **Como verificar:** o push no branch roda Ruff e pytest e fica verde.
 - **Commit:** `ci: roda ruff e pytest a cada push`

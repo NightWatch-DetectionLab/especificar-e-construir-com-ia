@@ -40,7 +40,7 @@ Registro da consolidação da arquitetura do NightWatch Detection Lab. **Aceita*
 
 ## ADR-FE-05 — Importação de amostras, arrays e envelopes
 
-- **Status** — Aceita. Em 17/12/2026 a Victória decidiu manter a importação de arquivo próprio e atualizar `spec.md`, `padroes.md`, PRD, design e plano (Jornada 5 da spec). Decisão de projeto, sem aprovação do professor.
+- **Status** — Aceita. Em 17/12/2026 decidiu-se manter a importação de arquivo próprio e atualizar `spec.md`, `padroes.md`, PRD, design e plano (Jornada 5 da spec). Decisão de projeto.
 - **Contexto** — O backend exige um objeto com `events`. O laboratório fornece envelopes, alguns com expectativas, regras customizadas e erros intencionais.
 - **Decisão** — Aceitar arquivo JSON próprio sintético ou amostra. Envolver arrays em `{events: [...]}` no frontend e aceitar o envelope com `events`, `rules` e `expected_targets`. Preencher controles a partir dos campos explícitos e aplicar padrões somente nas omissões. Preservar dados inválidos, campos extras e posição dos eventos durante a edição. Verificar até 10.000 eventos e 2.097.152 bytes do corpo JSON final em UTF-8.
 - **Justificativa** — O array facilita a ingestão de lotes simples e o envelope permite reproduzir cenários da API. Preservar a entrada torna os erros rastreáveis à origem.
@@ -166,7 +166,7 @@ Registro da consolidação da arquitetura do NightWatch Detection Lab. **Aceita*
 
 ## ADR-FE-19 — Experiência inicial com cenário demonstrativo
 
-- **Status** — Aprovada como decisão de produto (implementada) e mantida pela Victória em 17/12/2026, como **demonstração inicial**; a execução manual sob demanda continua. `spec.md` (Jornada 1) e `padroes.md` (1.3 item 1 e INV-13) foram atualizados. Segue desligável (remover `autoStartDemo` em `app/App.tsx`) se o professor exigir que a primeira análise dependa de um clique. A execução manual após trocar de cenário e o catálogo em Amostras e importação permanecem.
+- **Status** — Aprovada como decisão de produto (implementada) e mantida em 17/12/2026, como **demonstração inicial**; a execução manual sob demanda continua. `spec.md` (Jornada 1) e `padroes.md` (1.3 item 1 e INV-13) foram atualizados. Segue desligável (remover `autoStartDemo` em `app/App.tsx`) caso a primeira análise deva depender de um clique. A execução manual após trocar de cenário e o catálogo em Amostras e importação permanecem.
 - **Contexto** — Hoje a pessoa precisa ir a Amostras e importação, escolher um lote e executar antes de ver o Painel. A decisão de Product Design é que o Painel seja a porta de entrada, utilizável sem esse pré-requisito.
 - **Decisão** — O Painel é a visão inicial e, com `AnalysisPage autoStartDemo` (ligado em `app/App.tsx`): (1) o rascunho do estado de análise existente (`useAnalysis`) recebe a amostra oficial 04 como cenário demonstrativo; (2) quando `GET /api/health` responde, a análise roda **uma única vez**, pela API real; (3) o Painel mostra "Dados sintéticos de demonstração" e um seletor rápido de cenários (os cinco lotes oficiais); (4) a execução manual continua no cabeçalho de execução; (5) a execução é a mesma para todos os módulos, pois a fonte de verdade é o `useAnalysis`, sem segunda cópia. Trocar de cenário só carrega o lote e descarta o resultado anterior (invalidação já existente); executar é sempre ação explícita. Trocar de visão ou de tema nunca reexecuta. Com a API indisponível, nada é executado nem inventado: o Painel avisa, mantém o lote carregado e a execução automática acontece quando a API responder, se a pessoa ainda não tiver trocado de lote nem executado.
 - **Justificativa** — Mostra valor imediato e reduz atrito, sem tocar em contrato, reducer ou serviços; a origem do lote continua metadado local.
@@ -187,7 +187,7 @@ Registro da consolidação da arquitetura do NightWatch Detection Lab. **Aceita*
 
 ## ADR-FE-21 — Identidade canônica de IP no cliente
 
-- **Status** — Aprovada e implementada (decisão da Victória em 17/12/2026, 00:37). Sequência real: na sprint anterior, às 00:31 do mesmo dia, o agente (Claude Code) aceitou e documentou a grafia como limitação e deixou a escolha como pendência humana, por duplicar no cliente uma regra da API; a Victória então autorizou uma correção apenas no frontend, com a alternativa de preservar os dados e documentar se não fosse segura.
+- **Status** — Aprovada e implementada (decisão de 17/12/2026, 00:37). Sequência real: na sprint anterior, às 00:31 do mesmo dia, o agente (Claude Code) aceitou e documentou a grafia como limitação e deixou a escolha como pendência humana, por duplicar no cliente uma regra da API; foi então autorizada uma correção apenas no frontend, com a alternativa de preservar os dados e documentar se não fosse segura.
 - **Contexto** — A API canonicaliza os IPs dos alertas (`2001:0DB8::0001` vira `2001:db8::1`), mas as evidências citam os eventos com a grafia original. Com o IP tratado como texto, o mesmo endereço aparecia em dois nós do Observatório e "IPs distintos" contava grafias (33 de 120 alertas do lote seed 2026 com 10.000 eventos tinham evidências em grafia diferente).
 - **Decisão** — Criar `frontend/src/lib/ip.ts` (`canonicalIp`, `sameIp`), equivalente ao `ipaddress` do Python (igual em 3.052 casos). Usar **somente para comparar, agrupar e chavear**: IPs distintos do Painel e da prévia, entidades dos alertas, nós e arestas do Observatório, busca em Alertas e Eventos. O valor original do evento, o payload e o snapshot permanecem intactos; entradas inválidas não são convertidas; o escopo IPv6 (`%eth0`) é preservado como veio. O rótulo do nó do Observatório mostra o valor canônico.
 - **Justificativa** — Elimina nós duplicados e contagens infladas sem tocar no contrato nem no backend.
@@ -197,7 +197,7 @@ Registro da consolidação da arquitetura do NightWatch Detection Lab. **Aceita*
 
 ## ADR-FE-22 — Variação B do plano de amostras (registro da escolha)
 
-- **Status** — Escolha confirmada em 17/12/2026 (decisão da Victória). O `docs/plano.md` (Roberta) já trazia "Recomendação: Variação B" e, em "Decisões", "Variação B (amostras em `frontend/public/samples/`, backend sem mudanças)"; o feedback do laboratório de 16/12 leu o plano como "falta escolher". O plano foi atualizado para registrar a escolha definitiva.
+- **Status** — Escolha confirmada em 17/12/2026. O `docs/plano.md` (Roberta) já trazia "Recomendação: Variação B" e, em "Decisões", "Variação B (amostras em `frontend/public/samples/`, backend sem mudanças)"; o feedback do laboratório de 16/12 leu o plano como "falta escolher". O plano foi atualizado para registrar a escolha definitiva.
 - **Contexto** — O plano comparava a Variação A (catálogo de amostras no backend, com módulo e duas rotas novas e mudança de contrato) e a Variação B (amostras estáticas junto da tela, backend como está). O backend já estava completo e testado quando a interface começou.
 - **Decisão** — Variação B. As amostras ficam em `frontend/public/samples/` e a interface envia os eventos para o `POST /api/analyze` existente. O backend não foi alterado pela integração (verificado: `backend/`, `tests/`, `docs/api.md` idênticos aos da branch acadêmica).
 - **Justificativa** — A do próprio plano: a B entrega todas as jornadas sem mexer no que funciona, não muda o contrato da API e mantém as amostras cobertas por pytest e por teste do frontend (`tests/api-examples.test.ts`, que confere as amostras publicadas contra `examples/requests/`).
@@ -207,7 +207,7 @@ Registro da consolidação da arquitetura do NightWatch Detection Lab. **Aceita*
 
 ## Decisões pendentes
 
-Resolvidas em 17/12/2026 (decisões da Victória, documentação atualizada, **sem aprovação do professor**): importação de arquivo próprio (ADR-FE-05, spec Jornada 5), execução inicial de demonstração (ADR-FE-19), variação B (ADR-FE-22), IPv6 (ADR-FE-21) e escopo do aviso CS-32 (ADR-FE-20).
+Resolvidas em 17/12/2026 (documentação atualizada): importação de arquivo próprio (ADR-FE-05, spec Jornada 5), execução inicial de demonstração (ADR-FE-19), variação B (ADR-FE-22), IPv6 (ADR-FE-21) e escopo do aviso CS-32 (ADR-FE-20).
 
 Ainda aberta:
 

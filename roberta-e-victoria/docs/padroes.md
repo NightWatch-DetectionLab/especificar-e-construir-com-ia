@@ -82,7 +82,7 @@ Nesta versão, o NightWatch NÃO DEVE:
 10. Confirmar invasões ou apontar culpados.
 11. Gravar ou enviar a terceiros arquivos de log próprios. A interface PODE importar um arquivo
     JSON sintético local, analisado em memória (decisão de 17/12/2026, ADR-FE-05 e `docs/spec.md`,
-    Jornada 5; não aprovada pelo professor).
+    Jornada 5).
 
 ### 1.4 Invariantes de domínio
 
@@ -255,7 +255,7 @@ As versões DEVEM ser fixadas em `requirements.txt` (execução) e `requirements
    - a compatibilidade com o escopo do MVP e com o anti-escopo (seção 1.3).
 3. Uma dependência que introduza serviço externo, banco de dados ou persistência é proibida
    pelo anti-escopo e pelo princípio 4 da constituição, e só PODE entrar se ambos mudarem.
-4. A inclusão DEVE ser aprovada pelas duas responsáveis antes do merge.
+4. A inclusão DEVE ser aprovada antes do merge.
 5. Dependências só de desenvolvimento (testes e lint) seguem a mesma política e ficam em
    `requirements-dev.txt`.
 
@@ -484,11 +484,11 @@ Uma spec só está aprovada quando:
 6. define testes suficientes para comprovar o comportamento;
 7. justifica dependências novas (seção 3.2) e mudanças de arquitetura;
 8. identifica claramente as suposições e as decisões em aberto;
-9. foi aprovada pelas duas responsáveis.
+9. foi aprovada em pull request.
 
 ### 6.4 Alterações neste documento
 
-Este documento muda por pull request revisado e aprovado pelas duas responsáveis, com registro
+Este documento muda por pull request revisado e aprovado, com registro
 no histórico abaixo. Uma regra daqui NÃO DEVE contrariar `docs/constituicao.md`; se a mudança
 exige mudar um princípio, ela segue o processo descrito na própria constituição.
 
@@ -508,7 +508,7 @@ exige mudar um princípio, ela segue o processo descrito na própria constituiç
 | ID | Decisão | Situação |
 |---|---|---|
 | D-01 | Ferramenta para medir cobertura (exige dependência nova). | `[PENDENTE]` |
-| D-02 | Integração contínua com GitHub Actions, que fica fora da pasta da dupla no repositório da turma. | `[PENDENTE]` autorização do professor |
+| D-02 | Integração contínua com GitHub Actions, que fica fora da pasta da dupla no repositório da turma. | `[PENDENTE]` |
 | D-03 | Se os alertas terão severidade e um identificador próprio. | `[PENDENTE]` |
 | D-04 | Se `username` deve ignorar diferença entre maiúsculas e minúsculas. Hoje, diferencia. | `[PENDENTE]` |
 

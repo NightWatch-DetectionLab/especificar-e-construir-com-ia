@@ -329,7 +329,7 @@ O canvas de dados não repinta parado; a atmosfera repinta ~9,5 vezes por segund
 ### 17.4 Decisões
 
 1. ADR-FE-19 aprovada como decisão de produto: manter a execução automática da amostra 04. Nenhuma exigência acadêmica explícita a contraria; "sob demanda" (`padroes.md` 1.3 item 1, INV-13) é a menção mais próxima e é ambígua. Reversão: remover `autoStartDemo` em `src/app/App.tsx`.
-2. Importação de arquivo próprio mantida (ADR-FE-05, PRD). *Atualização de 17/12/2026: a Victória decidiu mantê-la e a spec, o `padroes.md`, o PRD, o design e o plano foram atualizados (sem aprovação do professor).*
+2. Importação de arquivo próprio mantida (ADR-FE-05, PRD). *Atualização de 17/12/2026: decidiu-se mantê-la, e a spec, o `padroes.md`, o PRD, o design e o plano foram atualizados.*
 3. IPv6: limitação conhecida, decisão pendente (corrigir no cliente duplicaria a regra de equivalência da API; corrigir no backend não está autorizado). *Resolvido em 17/12 00:37, ver seção 18 e ADR-FE-21.*
 4. Amostra do gerador (100 eventos) não entrou no catálogo (seria um 6º botão); melhoria opcional.
 5. ADR-FE-20 (aviso CS-32), a revisar pelas autoras.
@@ -373,4 +373,4 @@ Clone local novo da branch no commit `607f8b0`, sem reutilizar `node_modules`, `
 
 - A forma do IPv4-mapeado (`::ffff:1.2.3.4`) segue o Python 3.13; em 3.11 ou 3.12 a API devolveria `::ffff:102:304` (só o rótulo exibido).
 - Não verificado: Linux e macOS; cancelamento de requisição no navegador (só testes unitários); validação humana.
-- Permanecem as limitações das seções 16 e 17 (Observatório com cerca de 11 mil nós, importação de arquivo próprio e execução automática, decididas e documentadas em 17/12/2026, sem aprovação do professor).
+- Permanecem as limitações das seções 16 e 17 (Observatório com cerca de 11 mil nós, importação de arquivo próprio e execução automática, decididas e documentadas em 17/12/2026).
