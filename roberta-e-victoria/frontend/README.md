@@ -1,6 +1,6 @@
 # NightWatch Detection Lab · Frontend
 
-A tela desta etapa valida a fundação React, TypeScript, Vite, Tailwind, shadcn/ui, Lucide e Motion. Os tokens claro e escuro usam valores neutros provisórios. O botão shadcn/ui é mantido como código-fonte em `src/components/ui/`, com configuração do gerador em `components.json`. [Arquitetura do projeto](../docs/architecture.md)
+Interface React, TypeScript, Vite, Tailwind, shadcn/ui, Lucide e Motion que consome a API de detecção do backend (`GET /api/health`, `POST /api/analyze`). Tem seis visões: Painel, Alertas, Eventos, Observatório, Amostras e importação e Regras de detecção. A detecção é feita pela API; a interface importa e valida a forma do lote, envia, e apresenta métricas, alertas, evidências e validação de cenário. Lotes, resultados e evidências ficam só em memória. O botão shadcn/ui e os demais primitivos ficam como código-fonte em `src/components/ui/`, com configuração do gerador em `components.json`. [Arquitetura do projeto](../docs/architecture.md) · [README do projeto](../README.md)
 
 ## Executar localmente
 
@@ -14,7 +14,9 @@ npm run dev
 
 Acesse `http://127.0.0.1:5173`. A porta 5173 é estrita para manter a origem de desenvolvimento previsível.
 
-Para preparar a configuração local da integração futura, copie `.env.example` para `.env.local`. A configuração de exemplo aponta para `http://127.0.0.1:8000`. Variáveis `VITE_*` são públicas e podem aparecer no código entregue ao navegador. Reserve-as a valores públicos. A tela desta etapa funciona de forma independente da API.
+Copie `.env.example` para `.env.local` (`Copy-Item .env.example .env.local`): ele define `VITE_API_BASE_URL=http://127.0.0.1:8000`. Sem essa variável o cliente HTTP não tem URL base e a interface avisa `Configure VITE_API_BASE_URL`. Variáveis `VITE_*` são públicas e podem aparecer no código entregue ao navegador. Reserve-as a valores públicos.
+
+Para usar a interface, suba a API antes (na raiz do projeto: `python -m uvicorn backend.main:app`; ver o [README do projeto](../README.md)). Ao abrir, o Painel executa uma vez a amostra oficial 04 pela API real (ADR-FE-19). Com a API parada, a interface avisa e não inventa resultados; os testes automatizados (`npm run test`) não dependem da API. O backend aceita as origens `http://localhost:5173` e `http://127.0.0.1:5173` por padrão (`NIGHTWATCH_CORS_ORIGINS`).
 
 ## Scripts
 
@@ -29,3 +31,5 @@ Para preparar a configuração local da integração futura, copie `.env.example
 | `npm run format:check` | Conferir a formatação                                |
 | `npm run test`         | Executar os testes uma vez                           |
 | `npm run test:watch`   | Acompanhar alterações e executar testes              |
+
+As amostras estão descritas em [`SAMPLES.md`](SAMPLES.md). A suíte tem cerca de 1.029 testes em 65 arquivos (contagem da última verificação).

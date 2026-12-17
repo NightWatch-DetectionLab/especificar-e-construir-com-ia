@@ -1,7 +1,8 @@
-# NightWatch Detection Lab — Backend
+# NightWatch Detection Lab
 
-API que recebe logs de autenticação em JSON, valida e normaliza os eventos, executa regras
-de detecção e devolve alertas explicáveis, com os IDs dos eventos que servem de evidência.
+Ferramenta que recebe logs de autenticação em JSON, executa regras de detecção e devolve
+alertas explicáveis, com os IDs dos eventos que servem de evidência. Tem uma API (FastAPI) e uma
+interface web (React + TypeScript) que a consome.
 
 > Projeto acadêmico (DiverseDev). Use apenas logs, IPs e contas sintéticos. Um alerta indica
 > um **possível** comportamento suspeito; não confirma invasão nem substitui a investigação humana.
@@ -12,8 +13,160 @@ de detecção e devolve alertas explicáveis, com os IDs dos eventos que servem 
 | AUTH-002 | Success After Failures | N ou mais falhas de um par IP + conta seguidas de sucesso | 5 falhas em 600 s |
 | AUTH-003 | Out-of-Hours Login | Login bem-sucedido fora do horário permitido | 08:00–18:00, America/Sao_Paulo |
 
-Requisitos e decisões de produto: [`docs/prd.md`](docs/prd.md) e
-[`docs/design.md`](docs/design.md).
+## Sumário
+
+1. [Escopo](#escopo)
+2. [Arquitetura](#arquitetura)
+3. [Pré-requisitos](#pré-requisitos)
+4. [Início rápido (API + interface)](#início-rápido-api--interface)
+5. [Variáveis de ambiente](#variáveis-de-ambiente)
+6. [Verificações e testes](#verificações-e-testes)
+7. [Gerador de eventos e amostras](#gerador-de-eventos-e-amostras)
+8. [Fluxo de investigação na interface](#fluxo-de-investigação-na-interface)
+9. [Limitações](#limitações)
+10. [Backend](#backend) (tutorial, guias, estrutura, explicação)
+11. [Documentação](#documentação)
+
+## Escopo
+
+- **Dentro:** três regras de autenticação, limites de 10.000 eventos e 2 MiB por lote, lote aceito
+  ou recusado por inteiro, validação de cenário (alvos esperados × obtidos), interface com Painel,
+  Alertas, Eventos, Observatório, Amostras e importação e Regras de detecção.
+- **Fora:** persistência (lotes, logs, resultados e evidências ficam só em memória), dados reais,
+  autenticação de usuários, regras além das três, e ligar/desligar regras individualmente.
+- Ponto em aberto: a interface também importa um arquivo JSON próprio (ADR-FE-05), o que
+  `docs/spec.md` e `docs/padroes.md` declaram fora do escopo. Ver
+  [`docs/conformidade-academica.md`](docs/conformidade-academica.md).
+
+## Arquitetura
+
+```
+ navegador ── frontend (React 19 + TypeScript + Vite, 127.0.0.1:5173)
+                 │  fetch  GET /api/health · POST /api/analyze
+                 ▼
+              API FastAPI (localhost:8000): api → services → detection → models
+```
+
+- A **detecção acontece só na API**. O frontend importa e valida a forma do lote, envia, e
+  apresenta métricas, alertas, evidências e o Observatório; não reimplementa regras.
+- Frontend organizado por funcionalidade (`frontend/src/features/`), com camada HTTP central em
+  `frontend/src/services/api/`. Detalhes em [`docs/architecture.md`](docs/architecture.md) e
+  [`frontend/README.md`](frontend/README.md).
+
+## Pré-requisitos
+
+- **Python 3.11 ou superior** (backend; verificado aqui com 3.13).
+- **Node.js 24.19.x e npm 11.17+** (frontend; `engines` em `frontend/package.json` e `.nvmrc`).
+- Windows (PowerShell ou Git Bash) verificado. Linux/macOS: comandos equivalentes, **não verificados**.
+
+## Início rápido (API + interface)
+
+Duas janelas de terminal, ambas a partir da pasta raiz do projeto (a que contém este README).
+
+**1. API** (Windows PowerShell)
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-dev.txt
+python -m uvicorn backend.main:app --reload
+```
+
+Linux/macOS (não verificado): `python3 -m venv .venv && source .venv/bin/activate`, depois os
+mesmos comandos `python -m ...`. Saúde: <http://localhost:8000/api/health>; Swagger:
+<http://localhost:8000/docs>.
+
+**2. Interface**
+
+```powershell
+Set-Location frontend
+npm ci
+Copy-Item .env.example .env.local     # Git Bash: cp .env.example .env.local
+npm run dev
+```
+
+Abra <http://127.0.0.1:5173> (porta estrita). Sem `.env.local` a interface não sabe onde está a
+API e avisa `Configure VITE_API_BASE_URL`. Ao abrir, o Painel executa **uma vez** a amostra 04
+pela API real (ADR-FE-19); com a API parada, ele avisa e não inventa resultado.
+
+## Variáveis de ambiente
+
+| Onde | Variável | Padrão | Uso |
+|---|---|---|---|
+| Frontend (`frontend/.env.local`, a partir de `frontend/.env.example`) | `VITE_API_BASE_URL` | exemplo: `http://127.0.0.1:8000` (sem valor padrão no código) | URL base da API. Variáveis `VITE_*` são públicas |
+| Backend | `NIGHTWATCH_CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Origens permitidas, separadas por vírgula |
+| Backend | `NIGHTWATCH_LOG_LEVEL` | `INFO` | `DEBUG`, `INFO`, `WARNING` ou `ERROR` |
+
+O backend **não tem `.env.example`**: as duas variáveis são opcionais e, se quiser defini-las,
+crie você mesmo um `.env` na pasta onde inicia a API (ou use variáveis do ambiente).
+`.env`, `.venv` e `node_modules` não são versionados.
+
+## Verificações e testes
+
+Backend (raiz do projeto, venv ativo):
+
+```bash
+python -m pytest                       # 208 testes na última verificação
+python -m ruff check backend tests     # lint
+python -m ruff format --check .        # formatação
+```
+
+Frontend (`frontend/`):
+
+```bash
+npm run lint
+npm run typecheck
+npm run format:check
+npm run test        # Vitest: 1.029 testes em 65 arquivos na última verificação
+npm run build
+```
+
+Resultados da sprint de integração e do que continua não verificado:
+[`docs/relatorio-frontend.md`](docs/relatorio-frontend.md) (seção 17).
+
+## Gerador de eventos e amostras
+
+```bash
+python -m benchmark.gerador --eventos 1000 --seed 2026 --saida lotes-locais
+python -m benchmark.executar --url http://localhost:8000
+```
+
+Gera lotes sintéticos reproduzíveis (60 a 10.000 eventos), que podem ser importados na
+interface. Guia curto: [`docs/gerador-e-amostras.md`](docs/gerador-e-amostras.md); metodologia e
+medições: [`docs/benchmark.md`](docs/benchmark.md).
+
+**Amostras da interface:** cinco lotes oficiais em `frontend/public/samples/` (cópias de
+`examples/requests/01` a `05`), escolhidas em *Amostras e importação* ou no seletor rápido do
+Painel. **Importação:** *Amostras e importação* aceita um arquivo `.json` com uma lista de eventos
+ou um objeto com `events` (e, opcionalmente, `rules` e `expected_targets`); a interface recusa
+antes de enviar o que exceder 10.000 eventos ou 2 MiB.
+
+## Fluxo de investigação na interface
+
+1. **Painel:** métricas, linha do tempo, volume por regra e selo de validação de cenário.
+2. **Alertas:** lista e detalhe (regra, alvo, motivo); o aviso de que alerta é possibilidade
+   aparece onde há alertas.
+3. **Eventos:** os eventos que sustentam o alerta, pelos IDs de evidência.
+4. **Observatório:** relações entre alertas, eventos, IPs e contas.
+5. **Regras de detecção:** ajuste de parâmetros e nova execução; valores fora dos limites voltam
+   como erro da API.
+
+## Limitações
+
+- Limiares didáticos; NAT (um IP, vários usuários) e ataques distribuídos não são cobertos.
+- AUTH-003 usa uma política única e não aceita intervalos que atravessam a meia-noite.
+- IPv6 em grafias diferentes: a API canonicaliza nos alertas, mas as evidências citam os eventos
+  com a grafia original; a interface pode mostrar o mesmo endereço em dois nós do Observatório e
+  contar "IPs distintos" por grafia (decisão pendente).
+- O Observatório cai para cerca de 8 fps com cerca de 11 mil nós.
+- O gerador não tem modo "sem alertas" nem "uma regra" e não emite `expected_targets`.
+- Nenhuma validação humana (acessibilidade, jornadas, leitor de tela) foi feita.
+
+---
+
+# Backend
+
+> Conteúdo original do README do backend, preservado. Os comandos assumem a pasta raiz do projeto.
 
 ## Tutorial: da instalação ao primeiro alerta
 
@@ -97,9 +250,11 @@ python -m ruff check backend tests        # lint
 A resposta traz `validation` com `missing` (esperados não detectados) e `unexpected`
 (detectados não esperados) por regra.
 
-**Configurar o ambiente** — copie `.env.example` para `.env`. As variáveis são opcionais:
-`NIGHTWATCH_CORS_ORIGINS` (origens do frontend, separadas por vírgula; padrão
-`http://localhost:5173,http://127.0.0.1:5173`) e `NIGHTWATCH_LOG_LEVEL` (padrão `INFO`).
+**Configurar o ambiente** — as variáveis são opcionais: `NIGHTWATCH_CORS_ORIGINS` (origens do
+frontend, separadas por vírgula; padrão `http://localhost:5173,http://127.0.0.1:5173`) e
+`NIGHTWATCH_LOG_LEVEL` (padrão `INFO`). O backend lê um `.env` na pasta onde a API é iniciada,
+mas **não há `.env.example` no backend** (o texto original mandava copiá-lo; não existe). Só o
+frontend tem `frontend/.env.example`.
 
 **Atualizar os exemplos depois de mudar o contrato** — `python -m examples.gerar_respostas`.
 O teste `tests/test_examples.py` falha enquanto os exemplos estiverem desatualizados.
@@ -152,6 +307,7 @@ backend/
 tests/                   # pytest: uma suíte por componente e por regra
 examples/                # requisições de exemplo e respostas reais da API
 benchmark/               # gerador de lotes sintéticos, amostras e benchmark
+frontend/                # interface React + TypeScript (ver frontend/README.md)
 docs/                    # contrato, decisões e relatório
 ```
 
@@ -179,3 +335,14 @@ ponta (medição local, ver [`docs/benchmark.md`](docs/benchmark.md)).
 legítimos (NAT), e ataques distribuídos entre muitos IPs não são detectados pela AUTH-001. A
 AUTH-003 usa uma única política para todos os dias e não aceita intervalos que atravessam a
 meia-noite.
+
+## Documentação
+
+| Documento | Conteúdo |
+|---|---|
+| [`docs/conformidade-academica.md`](docs/conformidade-academica.md) | Matriz de conformidade, contradições e decisões pendentes |
+| [`docs/roteiro-demonstracao.md`](docs/roteiro-demonstracao.md) | Roteiro de 12 passos |
+| [`docs/checklist-validacao-humana.md`](docs/checklist-validacao-humana.md) | Checklist para Victória e Roberta |
+| [`docs/gerador-e-amostras.md`](docs/gerador-e-amostras.md) | Gerador e amostras |
+| [`docs/decisoes-frontend.md`](docs/decisoes-frontend.md), [`docs/relatorio-frontend.md`](docs/relatorio-frontend.md) | ADRs e relatório do frontend |
+| [`docs/pr-rascunho.md`](docs/pr-rascunho.md) | Rascunho (não publicado) do PR |
