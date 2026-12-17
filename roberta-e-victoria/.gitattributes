@@ -4,5 +4,5 @@
 /docs/brand/licenses/**/*.txt -text
 /frontend/public/favicon*.svg -text
 /frontend/src/assets/brand/*.svg -text
-/frontend/src/assets/illustrations/estrela-destaque.svg -text
+/frontend/src/assets/illustrations/*.svg -text
 /frontend/src/styles/tokens/nightwatch-*.css -text
