@@ -3,6 +3,7 @@ import type { Alert, AnalyzeResponse } from '@/types/analysis'
 import type { RuleId } from '@/types/rules'
 import { identifyAlerts } from './evidence'
 import { formatCount, formatPercent } from './format'
+import { canonicalIp } from '@/lib/ip'
 import { extractRawEvents } from './timeline'
 
 /** Ordem fixa de apresentação das regras. */
@@ -71,7 +72,7 @@ export function profileBatch(payload: unknown): BatchProfile {
     const record = item as Record<string, unknown>
     const ip = record['source_ip']
     const account = record['username']
-    if (typeof ip === 'string' && ip.trim() !== '') ips.add(ip)
+    if (typeof ip === 'string' && ip.trim() !== '') ips.add(canonicalIp(ip))
     if (typeof account === 'string' && account.trim() !== '') {
       accounts.add(account)
     }

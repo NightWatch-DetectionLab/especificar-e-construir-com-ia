@@ -5,6 +5,7 @@ import {
   type Evidence,
 } from '@/features/analysis/evidence'
 import type { AnalysisResult } from '@/features/analysis/state'
+import { canonicalIp, sameIp } from '@/lib/ip'
 import type { Alert } from '@/types/analysis'
 import type { EventId } from '@/types/events'
 import type { RuleId } from '@/types/rules'
@@ -60,6 +61,7 @@ export function filterAlerts(
     if (filters.ruleId !== null && alert.rule_id !== filters.ruleId)
       return false
     if (query === '') return true
+    if (sameIp(alert.source_ip, filters.query.trim())) return true
     return [
       alert.source_ip,
       alert.username,
@@ -199,12 +201,12 @@ export function collectEntities(
   alert: Alert,
   evidence: readonly ResolvedEvidence[],
 ): AlertEntities {
-  const ips = new Set<string>([alert.source_ip])
+  const ips = new Set<string>([canonicalIp(alert.source_ip)])
   const accounts = new Set<string>()
   if (alert.username !== null) accounts.add(alert.username)
   for (const { event } of evidence) {
     if (event === null) continue
-    ips.add(event.source_ip)
+    ips.add(canonicalIp(event.source_ip))
     accounts.add(event.username)
   }
   return { ips: [...ips], accounts: [...accounts] }

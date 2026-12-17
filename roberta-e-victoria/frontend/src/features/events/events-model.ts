@@ -1,3 +1,4 @@
+import { sameIp } from '@/lib/ip'
 import { AUTH_STATUSES, type AuthStatus, type EventId } from '@/types/events'
 
 /*
@@ -154,6 +155,7 @@ export function filterRows(
     return (
       (row.id?.toLowerCase().includes(term) ?? false) ||
       (row.sourceIp?.toLowerCase().includes(term) ?? false) ||
+      (row.sourceIp !== null && sameIp(row.sourceIp, search.trim())) ||
       (row.username?.toLowerCase().includes(term) ?? false)
     )
   })

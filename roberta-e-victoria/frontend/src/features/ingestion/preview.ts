@@ -1,5 +1,6 @@
 import type { AnalysisDraft } from '@/features/analysis/submission'
 import type { AuthEvent } from '@/types/events'
+import { canonicalIp } from '@/lib/ip'
 import { draftBody, isTypedEvent } from './draft'
 import { isJsonObject } from './json-shape'
 import type { BatchOrigin } from './types'
@@ -46,7 +47,7 @@ export function buildBatchPreview(
     const event = item as AuthEvent
     if (event.status === 'failure') failed += 1
     else succeeded += 1
-    ips.add(event.source_ip)
+    ips.add(canonicalIp(event.source_ip))
     accounts.add(event.username)
     const ms = Date.parse(event.timestamp)
     if (Number.isNaN(ms)) continue

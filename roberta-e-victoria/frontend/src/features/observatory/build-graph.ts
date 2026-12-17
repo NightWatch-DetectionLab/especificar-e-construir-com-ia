@@ -4,6 +4,7 @@ import {
   indexSnapshotEvents,
 } from '@/features/analysis/evidence'
 import { summarizeResult } from '@/features/analysis/state'
+import { canonicalIp } from '@/lib/ip'
 import type { AuthStatus, EventId } from '@/types/events'
 import type {
   BuildOptions,
@@ -89,7 +90,7 @@ export function buildGraph(
   const ipCounts = new Map<string, Counts>()
   const accountCounts = new Map<string, Counts>()
   for (const event of index.values()) {
-    count(ipCounts, event.source_ip, event.status)
+    count(ipCounts, canonicalIp(event.source_ip), event.status)
     count(accountCounts, event.username, event.status)
   }
   const linkedIps = new Set<string>()
@@ -97,16 +98,17 @@ export function buildGraph(
   for (const id of evidenceIds) {
     const event = index.get(id)
     if (!event) continue
-    linkedIps.add(event.source_ip)
+    linkedIps.add(canonicalIp(event.source_ip))
     linkedAccounts.add(event.username)
   }
   for (const { alert } of alerts) {
-    linkedIps.add(alert.source_ip)
+    linkedIps.add(canonicalIp(alert.source_ip))
     if (alert.username !== null) linkedAccounts.add(alert.username)
   }
   // Alertas citam IP/conta que podem não ter evento no lote: ainda são dados.
   for (const { alert } of alerts) {
-    if (!ipCounts.has(alert.source_ip)) ipCounts.set(alert.source_ip, ZERO)
+    const ipKey = canonicalIp(alert.source_ip)
+    if (!ipCounts.has(ipKey)) ipCounts.set(ipKey, ZERO)
     if (alert.username !== null && !accountCounts.has(alert.username))
       accountCounts.set(alert.username, ZERO)
   }
@@ -155,7 +157,12 @@ export function buildGraph(
       if (index.has(eventId))
         addEdge('alert-event', id, nodeId('event', eventId), 1)
     }
-    addEdge('alert-ip', id, nodeId('ip', alert.source_ip), unique.length)
+    addEdge(
+      'alert-ip',
+      id,
+      nodeId('ip', canonicalIp(alert.source_ip)),
+      unique.length,
+    )
     if (alert.username !== null)
       addEdge(
         'alert-account',
@@ -200,7 +207,7 @@ export function buildGraph(
       evidenceCount: 0,
       missingEvidenceIds: [],
     })
-    addEdge('event-ip', id, nodeId('ip', event.source_ip), 1)
+    addEdge('event-ip', id, nodeId('ip', canonicalIp(event.source_ip)), 1)
     addEdge('event-account', id, nodeId('account', event.username), 1)
   }
 
