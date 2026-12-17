@@ -276,4 +276,64 @@ Nenhuma validação humana foi realizada. Pendentes: leitor de tela, teclado e f
 
 ### 16.7 Plano de commits (aprovado e executado)
 
-Doze commits sobre `55336a6`, simulados cumulativamente em cópia isolada antes da execução (typecheck, lint, format e suíte completa em cada um; build nos commits 8, 9 e 11): (1) `chore: adiciona react-force-graph-2d e protege os SVG de ilustração` (inclui `*.tsbuildinfo` no `.gitignore`); (2) `feat: refina o Painel com linha do tempo, volumes e métricas`; (3) `feat: refina importação, amostras e configuração das regras`; (4) `feat: reorganiza alertas em master-detail com linha do tempo`; (5) `feat: refina o explorador de eventos`; (6) `feat: adiciona layout determinístico e câmera do Observatório`; (7) `feat: desenha o grafo do Observatório com motion e atmosfera`; (8) `feat: implementa a interface do Observatório`; (9) `feat: integra Painel, navegação em seis visões e demonstração`; (10) `test: adiciona suíte QA de acessibilidade, consistência, XSS e guardas`; (11) `docs: atualiza decisões, DS, Observatório e relatório`; (12) `docs: adiciona capturas de verificação técnica`. O `ResultsOverview` refinado só pode entrar com a página (commit 9). **Limitação conhecida:** em grafos de altíssima densidade (milhares de alertas) o desenho cai para cerca de 8 fps durante a interação (seção 16.2); adiado junto com posicionamento incremental, Web Worker e otimizações adicionais.
+Treze commits sobre `55336a6`. Os doze primeiros foram simulados cumulativamente em cópia isolada antes da execução (typecheck, lint, format e suíte completa em cada um; build nos commits 8, 9 e 11); o 13º foi acrescentado depois. Hashes reais, em ordem: (1) `b953b41` `chore: adiciona react-force-graph-2d e protege os SVG de ilustração` (inclui `*.tsbuildinfo` no `.gitignore`); (2) `dad217d` `feat: refina o Painel com linha do tempo, volumes e métricas`; (3) `d4315aa` `feat: refina importação, amostras e configuração das regras`; (4) `f486356` `feat: reorganiza alertas em master-detail com linha do tempo`; (5) `1174d5f` `feat: refina o explorador de eventos`; (6) `4b67cdb` `feat: adiciona layout determinístico e câmera do Observatório`; (7) `f93006f` `feat: desenha o grafo do Observatório com motion e atmosfera`; (8) `4aaacf7` `feat: implementa a interface do Observatório`; (9) `73e015a` `feat: integra Painel, navegação em seis visões e demonstração`; (10) `d5bd585` `test: adiciona suíte QA de acessibilidade, consistência, XSS e guardas`; (11) `7b080ab` `docs: atualiza decisões, DS, Observatório e relatório`; (12) `4575416` `docs: adiciona capturas de verificação técnica`; (13) `a2c55b9` `test: dá timeout próprio ao teste de hierarquia das seis visões`. O `ResultsOverview` refinado só pode entrar com a página (commit 9). **Limitação conhecida:** em grafos de altíssima densidade (milhares de alertas) o desenho cai para cerca de 8 fps durante a interação (seção 16.2); adiado junto com posicionamento incremental, Web Worker e otimizações adicionais.
+
+## 17. Sprint de integração
+
+Registro da sprint que integrou o frontend à entrega acadêmica (17/12/2026). Nenhuma validação humana foi feita.
+
+### 17.1 Histórico
+
+- Branch `integracao/entrega-academica` (worktree de integração). Commit `1ca2de0`: merge do frontend (`a2c55b9`) na ponta de `aluno/roberta-e-victoria` (`664e317`), que traz spec, constituição v2.0.0, padrões, plano, feedback da aula 04, gerador, benchmark e `tests/test_gerador.py`. O único conflito previsto, `.gitattributes` (add/add), foi resolvido unindo as duas seções.
+- Commit `15661bc`: `feat: exibe o aviso de que alerta é possibilidade no Painel e em Alertas` (componente `AlertDisclaimer`, ADR-FE-20).
+- Frente A: `origin/backend` e `aluno/roberta-e-victoria` têm árvores executáveis idênticas (`backend/`, `tests/`, `benchmark/`); `gh` sem autenticação (HTTP 401), então PRs não foram verificados.
+
+### 17.2 Resultados dos testes (estado integrado)
+
+| Verificação | Resultado |
+|---|---|
+| `python -m pytest` | 208 passed |
+| `ruff check` / `ruff format --check` | ok (75 arquivos formatados) |
+| `npm run lint`, `typecheck`, `build`, `format:check` (`--end-of-line auto`, árvore em CRLF por autocrlf) | ok |
+| `npm run test` | 1.029 testes em 65 arquivos |
+| Frente A: API, branch backend × acadêmica, 36 respostas | SHA-256 idêntico em todas |
+| Frente B: 43 lotes importados | 35 aceitos, 8 recusados corretamente (`acima_10001` -> `event-limit`; 7 `.esperado.json` -> `unsupported-shape`) |
+| Frente B: 33 lotes pela API real, guardas, reducer e modelos | 33/33 coerentes (986 alertas) |
+| Corpo de 2.796.792 bytes | importador `body-limit`; API 413 `PAYLOAD_TOO_LARGE` |
+| 10.001 eventos | importador `event-limit`; API 422 `VALIDATION_ERROR` |
+
+QA integrada em navegador (Edge real; build de produção com `vite preview` em `127.0.0.1:4173`; API da árvore integrada em `127.0.0.1:8001`, CORS configurado; automatizada, **não é validação humana**):
+
+- **Interface × API:** para 5 amostras oficiais e 8 lotes importados (gerador e derivados, de 55 a 10.000 eventos), os quatro indicadores do Painel (total, falhas, sucessos, alertas) e o número de alertas listados em Alertas coincidiram com a resposta direta da API: 14 de 14 casos, 0 exceções. A abertura automática (amostra 04) exibiu 12 / 10 / 2 / 3.
+- **Aviso CS-32:** presente nos casos com alertas (Painel e Alertas) e ausente nos casos sem alertas, como desenhado.
+- **Larguras:** 320, 375, 520, 768, 1024, 1366 e 1440 px (as menores e as demais por `<iframe>` da mesma origem, cujo viewport aplica as media queries; limitação: não reproduz janela real nem a barra de rolagem do sistema), tema claro e escuro, seis visões: 84 combinações, sem rolagem horizontal da página, 0 exceções, navegação funcional.
+- **API indisponível** (requisições à API bloqueadas no navegador): cabeçalho "API indisponível", Painel sem resultado inventado, Alertas/Eventos/Observatório em estado vazio, execução manual com "Falha de comunicação com a API", 0 exceções; ao liberar a rede, nova execução conclui (Execução #2, Concluída).
+- **Limites:** o cancelamento de requisição foi coberto só por testes unitários (cliente HTTP e estado), não no navegador; UTF-8 e limites de 10.000 eventos e 2 MiB, por testes e pelos lotes importados (10.000 exatos aceitos; 10.001 recusado na importação e pela API com 422).
+
+Desempenho integrado (build de produção, 1440×900, lotes do gerador; taxa de quadros do navegador medida por `requestAnimationFrame`, repinturas do canvas contadas à parte, CPU por `Performance.getMetrics`):
+
+| Lote (eventos; alertas) | Quadro do Observatório | Ocioso | Zoom e pan | Seleção com órbita | Movimento reduzido |
+| --- | --- | --- | --- | --- | --- |
+| 1.000; 12 | 0,37 s | 60 fps, CPU 3% | 59,5 fps, CPU 9% | 60 fps, CPU 11% | 60 fps, CPU 2% |
+| 5.000; 60 | 0,39 s | 60 fps, CPU 3% | 59,7 fps, CPU 13% | 60 fps, CPU 26% | 60 fps, CPU 2% |
+| 10.000; 180 | 0,40 s | 60 fps, CPU 3% | 58,9 fps, CPU 33% | 60 fps, CPU 43% | 60 fps, CPU 2% |
+
+O canvas de dados não repinta parado; a atmosfera repinta ~9,5 vezes por segundo. Sem regressão em relação ao medido antes da integração. O limite conhecido permanece: com ~11 mil nós (lotes com milhares de alertas, bem acima dos 180 que o gerador produz) o desenho cai para ~8 fps durante a interação. Camada de dados (Frente B, Node, sem canvas): 10.000 eventos, `computeLayout` de 30 a 241 ms no padrão e 792 ms com ~12 mil nós; API 283 a 354 ms.
+
+### 17.3 Achados
+
+- **A (backend e gerador):** nenhuma diferença de contrato; o gerador não tem modo sem-alertas nem uma-regra, e não emite `expected_targets`.
+- **B (frontend × API):** todas as respostas reais passam nos guardas. Achado IPv6: o backend canonicaliza IPs nos alertas, mas as evidências citam eventos com a grafia original; o frontend trata IP como texto, então pode haver nós de IP duplicados no Observatório e "IPs distintos" contados por grafia (ex.: 33 de 120 alertas do lote seed 2026/10.000 com evidências em grafia diferente). Sem perda de dados.
+- **C (conformidade):** aviso CS-32 ausente no Painel e em Alertas (corrigido no `15661bc`); importação de arquivo próprio contradiz `spec.md` e `padroes.md`; README e `frontend/README.md` defasados e menção a `.env.example` inexistente no backend (corrigidos); `docs/revisao.md` ausente.
+
+### 17.4 Decisões
+
+1. ADR-FE-19 aprovada como decisão de produto: manter a execução automática da amostra 04. Nenhuma exigência acadêmica explícita a contraria; "sob demanda" (`padroes.md` 1.3 item 1, INV-13) é a menção mais próxima e é ambígua. Reversão: remover `autoStartDemo` em `src/app/App.tsx`.
+2. Importação de arquivo próprio mantida (ADR-FE-05, PRD); a contradição com `spec.md`/`padroes.md` fica como decisão humana pendente.
+3. IPv6: limitação conhecida, decisão pendente (corrigir no cliente duplicaria a regra de equivalência da API; corrigir no backend não está autorizado).
+4. Amostra do gerador (100 eventos) não entrou no catálogo (seria um 6º botão); melhoria opcional.
+5. ADR-FE-20 (aviso CS-32), a revisar pelas autoras.
+
+### 17.5 Limitações
+
+Observatório cai para cerca de 8 fps com cerca de 11 mil nós; IPv6 em grafias mistas; `gh` não autenticado (estado das PRs não verificado; o feedback manda abrir o PR com base `flaviocrispin/especificar-e-construir-com-ia:aluno/roberta-e-victoria`); nenhuma validação humana. Documentos de apoio: `docs/conformidade-academica.md`, `docs/roteiro-demonstracao.md`, `docs/checklist-validacao-humana.md`, `docs/pr-rascunho.md`, `docs/gerador-e-amostras.md`.

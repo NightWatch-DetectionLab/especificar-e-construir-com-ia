@@ -174,3 +174,22 @@ Registro da consolidação da arquitetura do NightWatch Detection Lab. **Aceita*
 - **Alternativas consideradas** — Carregar o cenário sem executar (exige clique, mas o Painel abre sem resultado); executar também ao trocar de cenário no seletor (mais fluido, porém é uma execução disparada por seleção; fica para decisão da pessoa responsável).
 - **Consequências** — Testes em `tests/demo-start.test.tsx` (uma execução, sem reexecução por navegação/tema, API indisponível, troca de cenário). Dados e resultados continuam só em memória.
 
+
+## ADR-FE-20 — Aviso "alerta é possibilidade" no Painel e em Alertas
+
+- **Status** — Aprovada e implementada pela sprint de integração, dentro do escopo de conformidade. Decisão técnica do orquestrador, a revisar pelas autoras.
+- **Contexto** — SPEC CS-32, constituição (princípio 1) e PAD INV-11 exigem deixar claro que um alerta indica um possível comportamento suspeito, não uma invasão confirmada. A verificação de conformidade (grep em `src/`) mostrou o aviso só no Observatório.
+- **Decisão** — Criar `AlertDisclaimer` (`src/components/shared/alert-disclaimer.tsx`): nota (`role="note"`) de texto fixo ("possível comportamento suspeito, não uma invasão confirmada. A conclusão depende da investigação humana."), com ícone e sem depender de cor. Exibi-lo no Painel (`results-overview.tsx`) quando há alertas e em Alertas (`alerts-view.tsx`). Sem alertas, o Painel não mostra o aviso (resultado válido). Teste: `tests/alert-disclaimer.test.tsx`.
+- **Justificativa** — Atende o requisito onde o analista lê alertas, sem mexer em contrato, reducer ou serviços.
+- **Alternativas consideradas** — Aviso em todas as telas (a constituição diz "toda tela e mensagem"); aviso no cabeçalho global. Não adotadas por escopo; Eventos, Amostras e Regras ficam sem o aviso.
+- **Consequências** — Conformidade com CS-32 marcada como "Parcialmente atendido" até a confirmação humana do escopo. [Matriz](conformidade-academica.md)
+
+## Decisões pendentes
+
+Aguardam decisão humana das autoras; nada abaixo foi alterado em `spec.md` ou `padroes.md`.
+
+1. **Importação de arquivo próprio × spec.** ADR-FE-05 e PRD a preveem e a interface a implementa; `spec.md` ("Fora do escopo") e `padroes.md` 1.3 item 11 a excluem. Funcionalidade mantida. Opções: manter e atualizar os documentos, ocultar, ou documentar como extensão.
+2. **IPv6 em grafias mistas.** O backend canonicaliza IPs nos alertas; as evidências citam eventos com a grafia original; a interface trata IP como texto e pode duplicar nós no Observatório e contar "IPs distintos" por grafia. Opções: (a) aceitar e documentar; (b) normalizar no cliente só para agrupar (duplica a regra de equivalência da API). Mudar o backend não está autorizado.
+3. **Amostra do gerador no catálogo.** Incluir `sinteticos_00100.json` (100 eventos, seed 2026) como `g01_...` exige novo literal em `OfficialSampleId`, entrada em `samples.ts`, ajuste de três testes e um sexto botão (mudança visual). Opcional.
+4. **Execução automática × "sob demanda".** ADR-FE-19 aprovada como decisão de produto; `padroes.md` 1.3 item 1 e INV-13 usam "sob demanda". Reversão: remover `autoStartDemo` em `src/app/App.tsx`.
+5. **Escopo do aviso CS-32** (ADR-FE-20): estender a Eventos e demais telas?
