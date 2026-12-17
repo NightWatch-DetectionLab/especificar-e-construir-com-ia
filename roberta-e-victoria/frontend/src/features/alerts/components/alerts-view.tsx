@@ -2,6 +2,7 @@ import { RotateCcw } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
+import { AlertDisclaimer } from '@/components/shared/alert-disclaimer'
 import { Field } from '@/components/ui/field'
 import { RuleBadge } from '@/components/ui/rule-badge'
 import { Select } from '@/components/ui/select'
@@ -134,6 +135,8 @@ function AlertsWorkspace({
       <p className="type-label inline-flex items-center rounded-sm border border-border bg-inset px-2 py-0.5 text-fg">
         Execução #{result.snapshot.executionId}
       </p>
+
+      <AlertDisclaimer />
 
       <div className={cn('space-y-4', selected && 'max-lg:hidden')}>
         <form
