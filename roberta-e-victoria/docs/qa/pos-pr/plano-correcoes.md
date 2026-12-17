@@ -1,6 +1,6 @@
 # Plano de correções
 
-> **Atualização:** a PR #10 foi mesclada pelo professor e a Roberta acrescentou commits; as correções foram reaplicadas na branch local `integracao/correcoes-finais` (sobre `b7549e2`), ainda sem publicação. SEC-06 foi resolvido pela Roberta. Ver seção 16 do [relatório](relatorio-auditoria.md).
+> **Atualização:** a PR #10 foi mesclada pelo professor e a Roberta acrescentou commits; as correções foram reaplicadas na branch local `integracao/correcoes-finais` (sobre `349abfe`), ainda sem publicação. SEC-06 foi resolvido pela Roberta. Ver seção 16 do [relatório](relatorio-auditoria.md).
 
 Auditoria pós-PR · base `8aedcf6` · 17/12/2026. **Atualização após a sprint corretiva:** os três itens da seção 1 (QA-07, SEC-01, QA-01) foram corrigidos em commits locais na branch `fix/pos-auditoria` (ver [matriz](matriz-achados.md#correções-aplicadas-sprint-corretiva-branch-local-fixpos-auditoria)); **nada foi publicado**. Os demais itens seguem **não implementados**. (Contexto original: a PR #10 estava em revisão.) Nenhuma correção é publicada sem autorização explícita da Victória, e correções ao backend dependem da Roberta. Ids na [matriz de achados](matriz-achados.md).
 

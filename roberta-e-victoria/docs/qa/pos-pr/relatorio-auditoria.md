@@ -257,16 +257,16 @@ Capturas: `qa-out\fix\*.png` (temporárias, não versionadas). **Não repetidos*
 
 ## 16. Integração após o merge da PR #10
 
-Em 17/12/2026, depois das seções anteriores, a PR #10 foi mesclada pelo professor (`06c6ac9`, em `aluno/roberta-e-victoria` do repositório dele) e o feedback do laboratório foi atualizado. O fork e o repositório do professor estão na mesma ponta (`b7549e2`); não há divergência. As correções foram incorporadas à branch local `integracao/correcoes-finais`, criada a partir de `b7549e2`, **sem publicação**.
+Em 17/12/2026, depois das seções anteriores, a PR #10 foi mesclada pelo professor (`06c6ac9`, em `aluno/roberta-e-victoria` do repositório dele) e o feedback do laboratório foi atualizado. O fork e o repositório do professor estão na mesma ponta (`349abfe`, depois de quatro commits de organização de arquivos da Roberta, que removeram seis documentos auxiliares e acrescentaram um protótipo HTML desktop); não há divergência. As correções foram incorporadas à branch local `integracao/correcoes-finais`, criada a partir de `349abfe`, **sem publicação**.
 
 ### Estado das branches (conferido com `git fetch` e `git ls-remote`)
 
 | Referência | Commit | Observação |
 | --- | --- | --- |
-| `aluno/roberta-e-victoria` (professor) | `b7549e2` | ponta atual |
-| `aluno/roberta-e-victoria` (fork) | `b7549e2` | igual à do professor |
-| `integracao/entrega-academica` (fork) | `8aedcf6` | cabeça da PR #10; ancestral de `b7549e2`; inalterada |
-| `integracao/correcoes-finais` (local) | ver `git log` | `b7549e2` + 4 commits desta sprint |
+| `aluno/roberta-e-victoria` (professor) | `349abfe` | ponta atual |
+| `aluno/roberta-e-victoria` (fork) | `349abfe` | igual à do professor |
+| `integracao/entrega-academica` (fork) | `8aedcf6` | cabeça da PR #10; ancestral de `349abfe`; inalterada |
+| `integracao/correcoes-finais` (local) | ver `git log` | `349abfe` + 6 commits desta sprint |
 | `fix/pos-auditoria`, `qa/pos-pr` (locais) | `3cdf93f`, `8aedcf6` | preservadas |
 
 ### Commits da Roberta depois do merge (`06c6ac9`..`b7549e2`, preservados)
@@ -289,7 +289,7 @@ Em 17/12/2026, depois das seções anteriores, a PR #10 foi mesclada pelo profes
 | `npm run lint`, `typecheck`, `format:check` | saída 0 |
 | `npm test`, sem flags (3 rodadas consecutivas) | 69 arquivos, **1.129 testes**, 0 falhas; 80,24 s, 80,08 s, 78,36 s |
 | `npm run build` | saída 0 |
-| Escopo do diff sobre `b7549e2` | só `frontend/` (8 arquivos) e `docs/qa/pos-pr/`; nada em `backend/`, `examples/`, contratos, `feedback-laboratorio.md` ou `revisao.md` |
+| Escopo do diff sobre `349abfe` | só `frontend/` (8 arquivos) e `docs/qa/pos-pr/`; nada em `backend/`, `examples/`, contratos, `feedback-laboratorio.md` ou `revisao.md` |
 
 As rodadas levaram ~80 s, contra ~59 s na worktree anterior; a diferença é compatível com carga residual da máquina e não afetou o resultado (0 falhas). Não foram refeitas as verificações de navegador desta sprint: o código das três correções é idêntico ao validado (cherry-pick sem conflitos), e nada nas mudanças da Roberta toca o frontend além de um texto de teste.
 
