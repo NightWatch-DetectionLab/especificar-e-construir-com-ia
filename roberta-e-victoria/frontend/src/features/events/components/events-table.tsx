@@ -22,7 +22,7 @@ const EVENT_COLUMNS: readonly ColumnDefinition[] = [
   { key: 'evidence', label: 'Evidência' },
 ]
 
-const STICKY_CELL = 'sticky left-0 z-10'
+const STICKY_CELL = 'sticky left-0 z-10 shadow-[1px_0_0_var(--color-border)]'
 
 /*
   Copiar em 4 colunas geraria 4 paradas de tabulação por linha. Solução: o
@@ -85,7 +85,7 @@ function SortHeader({
     return (
       <th
         scope="col"
-        className="type-th px-3 py-2 text-left whitespace-nowrap text-fg"
+        className="type-th px-3 py-1.5 text-left whitespace-nowrap text-fg"
       >
         {column.label}
       </th>
@@ -103,7 +103,7 @@ function SortHeader({
       scope="col"
       aria-sort={ariaSort(active, sortDirection)}
       className={cn(
-        'type-th px-3 py-2 text-left whitespace-nowrap text-fg',
+        'type-th px-3 py-1.5 text-left whitespace-nowrap text-fg',
         sticky,
       )}
     >
@@ -145,7 +145,7 @@ function Row({
       )}
     >
       <td
-        className="type-td px-3 py-1.5 text-fg-2"
+        className="type-td px-3 py-1 text-fg-2"
         title={`Posição ${row.position} · índice original ${row.originalIndex}`}
       >
         {row.position}
@@ -153,7 +153,7 @@ function Row({
       <td
         className={cn(
           STICKY_CELL,
-          'px-3 py-1.5',
+          'px-3 py-1 hover:z-20 focus-within:z-20',
           stickyBg,
           !highlighted && 'group-hover:bg-raised',
         )}
@@ -182,7 +182,7 @@ function Row({
           ) : null}
         </span>
       </td>
-      <td className="px-3 py-1.5">
+      <td className="px-3 py-1">
         {row.timestamp === null ? (
           <Missing />
         ) : (
@@ -196,7 +196,7 @@ function Row({
           />
         )}
       </td>
-      <td className="px-3 py-1.5">
+      <td className="px-3 py-1">
         {row.sourceIp === null ? (
           <Missing />
         ) : (
@@ -210,7 +210,7 @@ function Row({
           />
         )}
       </td>
-      <td className="px-3 py-1.5">
+      <td className="px-3 py-1">
         {row.username === null ? (
           <Missing />
         ) : (
@@ -224,7 +224,7 @@ function Row({
           />
         )}
       </td>
-      <td className="px-3 py-1.5">
+      <td className="px-3 py-1">
         {row.status === null ? (
           <span className="type-badge inline-flex h-[22px] items-center gap-1.5 rounded-sm bg-warn-bg px-2 whitespace-nowrap text-fg">
             <TriangleAlert
@@ -238,7 +238,7 @@ function Row({
           <EventStatusBadge status={row.status} />
         )}
       </td>
-      <td className="px-3 py-1.5">
+      <td className="px-3 py-1">
         {highlighted ? (
           <span className="type-label inline-flex items-center gap-1.5 whitespace-nowrap text-warm-text">
             <StarMarker className="size-3.5 text-warm" />
@@ -284,7 +284,7 @@ export function EventsTable({
       role="region"
       aria-label={regionLabel}
       tabIndex={0}
-      className="overflow-x-auto rounded-lg border border-border bg-surface"
+      className="relative max-w-full overflow-x-auto overscroll-x-contain rounded-lg border border-border bg-surface"
     >
       <table className="w-full min-w-[60rem] border-collapse">
         <caption className="sr-only">
@@ -292,7 +292,7 @@ export function EventsTable({
           setas para a esquerda e para a direita para alternar entre os botões
           de copiar da linha.
         </caption>
-        <thead className="bg-inset">
+        <thead className="border-b border-border-strong bg-inset">
           <tr>
             {EVENT_COLUMNS.map((column) => (
               <SortHeader

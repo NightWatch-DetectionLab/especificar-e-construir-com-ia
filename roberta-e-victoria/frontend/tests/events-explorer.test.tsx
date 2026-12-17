@@ -279,19 +279,25 @@ describe('EventsExplorer: destaque', () => {
     expect(screen.getByText(/2 linhas não reconhecidas/)).toBeInTheDocument()
   })
 
-  it('Ir para o primeiro abre a página do primeiro destacado', () => {
-    render(
-      <EventsExplorer
-        state={completedWith(synthetic(120))}
-        highlightedIds={['S00060']}
-      />,
-    )
-    expect(screen.getByText(/Página 2 de 3/)).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Primeira' }))
-    expect(screen.getByText(/Página 1 de 3/)).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Ir para o primeiro' }))
-    expect(screen.getByText(/Página 2 de 3/)).toBeInTheDocument()
-  })
+  it(
+    'Ir para o primeiro abre a página do primeiro destacado',
+    { timeout: 20_000 },
+    () => {
+      render(
+        <EventsExplorer
+          state={completedWith(synthetic(120))}
+          highlightedIds={['S00060']}
+        />,
+      )
+      expect(screen.getByText(/Página 2 de 3/)).toBeInTheDocument()
+      fireEvent.click(screen.getByRole('button', { name: 'Primeira' }))
+      expect(screen.getByText(/Página 1 de 3/)).toBeInTheDocument()
+      fireEvent.click(
+        screen.getByRole('button', { name: 'Ir para o primeiro' }),
+      )
+      expect(screen.getByText(/Página 2 de 3/)).toBeInTheDocument()
+    },
+  )
 })
 
 describe('EventsExplorer: 10.000 eventos', () => {

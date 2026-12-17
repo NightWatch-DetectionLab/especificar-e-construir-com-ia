@@ -1,5 +1,5 @@
 import { ListFilter, TriangleAlert } from 'lucide-react'
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { StarMarker } from '@/components/shared/star-marker'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -34,6 +34,53 @@ export interface EventsExplorerProps {
 
 const NO_IDS: readonly EventId[] = []
 
+/** Espera após a última mudança do resultado antes de anunciar. */
+const ANNOUNCE_DELAY_MS = 600
+
+/**
+ * Região viva discreta: anuncia só quando o total filtrado muda (após uma
+ * pausa na digitação), nunca na troca de página, ordenação ou rolagem.
+ */
+function ResultAnnouncer({
+  total,
+  filtersActive,
+}: {
+  total: number
+  filtersActive: boolean
+}) {
+  const [message, setMessage] = useState('')
+  const previous = useRef({ total, filtersActive })
+
+  useEffect(() => {
+    if (
+      previous.current.total === total &&
+      previous.current.filtersActive === filtersActive
+    )
+      return
+    const timer = setTimeout(() => {
+      previous.current = { total, filtersActive }
+      setMessage(
+        total === 0
+          ? 'Nenhum evento corresponde aos filtros'
+          : `${total} ${plural(total, 'evento encontrado', 'eventos encontrados')}`,
+      )
+    }, ANNOUNCE_DELAY_MS)
+    return () => clearTimeout(timer)
+  }, [total, filtersActive])
+
+  return (
+    <p
+      data-slot="events-result-announcer"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      className="sr-only"
+    >
+      {message}
+    </p>
+  )
+}
+
 function ExecutionTag({ executionId }: { executionId: number }) {
   return (
     <p
@@ -47,7 +94,7 @@ function ExecutionTag({ executionId }: { executionId: number }) {
 
 function Heading({ executionId }: { executionId?: number }) {
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
       <h2 className="type-section-title text-fg">Eventos do lote enviado</h2>
       {executionId === undefined ? null : (
         <ExecutionTag executionId={executionId} />
@@ -191,7 +238,10 @@ function LoadedExplorer({
     [index, search, status, sortKey, sortDirection],
   )
   const pagination = paginate(visible.length, requestedPage, pageSize)
-  const pageRows = visible.slice(pagination.start, pagination.end)
+  const pageRows = useMemo(
+    () => visible.slice(pagination.start, pagination.end),
+    [visible, pagination.start, pagination.end],
+  )
   const filtersActive = search.trim() !== '' || status !== 'all'
 
   function handleSort(key: SortKey) {
@@ -238,7 +288,7 @@ function LoadedExplorer({
     <section
       data-slot="events-explorer"
       aria-labelledby="events-explorer-heading"
-      className="flex flex-col gap-4"
+      className="flex flex-col gap-3"
     >
       <div id="events-explorer-heading">
         <Heading executionId={snapshot.executionId} />
@@ -260,7 +310,7 @@ function LoadedExplorer({
         />
       ) : (
         <>
-          <p className="type-helper text-fg-2">
+          <p className="type-helper -mt-1 text-fg-2">
             {total} {plural(total, 'evento', 'eventos')} no lote enviado
             {index.malformedCount > 0
               ? ` · ${index.malformedCount} ${plural(
@@ -273,7 +323,8 @@ function LoadedExplorer({
           <EventsToolbar
             search={search}
             status={status}
-            pageSize={pageSize}
+            filtersActive={filtersActive}
+            onClearFilters={visible.length > 0 ? clearFilters : undefined}
             onSearchChange={(value) => {
               setSearch(value)
               setRequestedPage(1)
@@ -282,10 +333,10 @@ function LoadedExplorer({
               setStatus(value)
               setRequestedPage(1)
             }}
-            onPageSizeChange={(value) => {
-              setPageSize(value)
-              setRequestedPage(1)
-            }}
+          />
+          <ResultAnnouncer
+            total={visible.length}
+            filtersActive={filtersActive}
           />
           {visible.length === 0 ? (
             <StatePanel
@@ -317,6 +368,11 @@ function LoadedExplorer({
             pagination={pagination}
             batchTotal={total}
             onPageChange={setRequestedPage}
+            pageSize={pageSize}
+            onPageSizeChange={(value) => {
+              setPageSize(value)
+              setRequestedPage(1)
+            }}
           />
         </>
       )}
