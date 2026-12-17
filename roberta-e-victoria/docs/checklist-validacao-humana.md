@@ -27,7 +27,7 @@
 
 - [ ] [`revisao.md`](revisao.md) lida, corrigida e assinada (vale 20% da nota): cada item diz se foi a dupla ou o agente; pelo menos 3 discordâncias ou correções reais.
 - [ ] Decisão sobre [`prototipo/README.md`](prototipo/README.md): basta como protótipo simples?
-- [ ] Decisões pendentes de [`conformidade-academica.md`](conformidade-academica.md) lidas (importação de arquivo próprio, execução automática; IPv6 e escopo do aviso já foram resolvidos) e as perguntas ao professor e à Roberta enviadas ou descartadas.
+- [ ] Decisões de escopo de 17/12 (importação de arquivo próprio e demonstração inicial, já documentadas na spec) lidas em [`conformidade-academica.md`](conformidade-academica.md) e confirmadas pela dupla; pergunta ao professor enviada ou descartada.
 - [ ] `git ls-files` sem `.env`, `.venv`, `node_modules`, `dist` nem lotes gerados.
 - [ ] PR com base `flaviocrispin/especificar-e-construir-com-ia : aluno/roberta-e-victoria` (não a `main`); `gh auth login` feito; revisão de cada commit.
 - [ ] Decidir se `AGENTS.md`, `CLAUDE.md` e `.claude/` vão para a PR.

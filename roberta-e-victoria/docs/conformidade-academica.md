@@ -64,10 +64,10 @@ Não há enunciado do laboratório (`10_Laboratorio_miniaplicacao.md`), rubrica 
 
 ## Contradições entre fontes
 
-1. **Importação de arquivo próprio.** PRD (Interação: "importar JSON, configurar, executar, inspecionar") e ADR-FE-05 a preveem e a interface a implementa; `docs/spec.md` ("Fora do escopo") e `docs/padroes.md` 1.3 item 11 a excluem. A funcionalidade foi mantida e os documentos da Roberta não foram alterados. **Decisão humana pendente.**
-2. **Execução automática da amostra 04 × "sob demanda".** `padroes.md` 1.3 item 1 e INV-13 dizem "sob demanda"; SPEC e PLANO descrevem o estado inicial como "instrução para escolher uma amostra". Nenhum texto exige clique; ADR-FE-19 foi aprovada como decisão de produto. Reversão: remover `autoStartDemo` em `src/app/App.tsx`.
+1. **Importação de arquivo próprio.** *Resolvida em 17/12/2026 (decisão da Victória, **sem aprovação do professor**).* O PRD e a ADR-FE-05 a previam e a spec e o `padroes.md` a excluíam. A importação foi mantida e `spec.md` (Jornada 5 e "Fora do escopo"), `padroes.md` (1.3 itens 3 e 11), PRD, design e plano foram atualizados. Nenhum feedback do professor a exige ou proíbe; se ele a considerar fora do escopo, basta ocultar a seção de importação.
+2. **Execução automática da amostra 04 × "sob demanda".** *Resolvida em 17/12/2026 (mesma decisão).* Documentada como demonstração inicial única (spec, Jornada 1; `padroes.md` 1.3 item 1 e INV-13; ADR-FE-19); a execução manual sob demanda continua. Reversão: remover `autoStartDemo` em `src/app/App.tsx`.
 3. **Escopo do aviso (CONST "toda tela" × implementação).** Resolvido: o aviso é um componente único no App Shell e aparece nas seis visões (`dc140b2`); o do Observatório permanece.
-4. **Documentos históricos defasados.** `docs/design.md` (cita `FileReader`) e `docs/plano.md` (afirma que a tela não tem testes) descrevem um estado anterior e não foram alterados.
+4. **Documentos defasados.** `docs/design.md` e `docs/plano.md` foram atualizados em 17/12/2026 quanto à importação, à demonstração inicial e à variação B (ADR-FE-22). O texto do plano que afirma que a tela não tem testes automatizados é histórico (a tela tem 1.114 testes).
 5. **Unidade do limite.** API: "2 MB" na mensagem de 413; interface e código: 2 MiB (2.097.152 bytes).
 
 ## Importação de arquivo próprio: investigação
@@ -85,7 +85,7 @@ Não há enunciado do laboratório (`10_Laboratorio_miniaplicacao.md`), rubrica 
 
 **Cronologia:** a ideia de importar vem do PRD (10/12); o ADR do frontend (15/12, de madrugada) a acolheu; a spec, escrita depois (15/12 à tarde), fechou a pergunta em aberto do PRD no sentido contrário, e os padrões repetiram a exclusão. **Autoridade:** as duas posições são de documentos da própria dupla (a exclusão escrita por Roberta, a inclusão registrada por Victória). O professor não a exige nem a proíbe em nenhum texto disponível; o enunciado do laboratório não foi encontrado (ver [`entregaveis.md`](entregaveis.md)). **Finalidade:** a spec exclui para restringir o escopo a amostras controladas e dados sintéticos; a importação aceita apenas JSON sintético, em memória, com os mesmos limites.
 
-**Classificação: divergência não resolvida** entre documentos da dupla. Não é requisito obrigatório nem está proibida de forma inequívoca por quem avalia. Se a exclusão da spec for lida como compromisso da dupla, a importação é uma extensão fora da própria spec; por isso permanece, descrita como funcionalidade complementar, até decisão humana. Nenhum código foi removido.
+**Classificação original (16/12): divergência entre documentos da dupla; resolvida em 17/12 por decisão da Victória (ver acima).** Texto histórico da investigação: Não é requisito obrigatório nem está proibida de forma inequívoca por quem avalia. Se a exclusão da spec for lida como compromisso da dupla, a importação é uma extensão fora da própria spec; por isso permanece, descrita como funcionalidade complementar, até decisão humana. Nenhum código foi removido.
 
 **Pergunta ao professor:** "Professor, a spec da dupla exclui o envio de logs próprios (só amostras), mas a interface também aceita importar um JSON sintético do próprio usuário, e o PRD previa isso. Para a avaliação do laboratório, a importação deve ser considerada funcionalidade extra permitida ou deve ser removida por contrariar a spec?"
 
@@ -93,13 +93,13 @@ Não há enunciado do laboratório (`10_Laboratorio_miniaplicacao.md`), rubrica 
 
 **"Sob demanda" × execução automática (ADR-FE-19):** `padroes.md` 1.3 item 1 e INV-13 dizem que a análise é "sob demanda"; spec e plano descrevem o estado inicial como "instrução para escolher uma amostra", e a Jornada 1 tem o passo "Executa a análise". Nenhum feedback do professor trata disso. Classificação: divergência de interpretação, a decidir pela dupla (manter a execução única automática da amostra 04 ou exigir clique?).
 
-## Decisões humanas pendentes
+## Decisões e pendências
 
-1. Importação de arquivo próprio: manter (como está), ocultar ou documentar como extensão, e então atualizar `spec.md`/`padroes.md` ou o ADR-FE-05.
-2. ADR-FE-19: manter a execução automática ou exigir clique.
+1. ~~Importação de arquivo próprio~~ **Decidida em 17/12/2026 (Victória): mantida; documentos atualizados.** Sem aprovação do professor; a pergunta ao professor abaixo continua útil, como confirmação.
+2. ~~ADR-FE-19~~ **Decidida: mantida como demonstração, com execução manual preservada.**
 3. ~~Grafia de IPv6~~ **Resolvida**: identidade canônica de IP no cliente, só para comparar e agrupar (ADR-FE-21, `c71d804`).
-4. Amostra do gerador no catálogo (um 6º botão altera o seletor). Esboço em `frenteB` da sprint; ver `docs/decisoes-frontend.md`.
+4. Amostra do gerador no catálogo (um 6º botão altera o seletor); opcional.
 5. ~~Escopo do aviso CS-32~~ **Resolvida**: aviso no App Shell, nas seis visões (ADR-FE-20, `dc140b2`).
 6. Entrega: PR do fork para `flaviocrispin/especificar-e-construir-com-ia:aluno/roberta-e-victoria`; estado do PR existente não verificado.
-7. Revisar e assinar `docs/revisao.md` (rascunho) e atualizar `docs/design.md`. Decidir se `docs/prototipo/README.md` basta como protótipo (ver `entregaveis.md`).
+7. Revisar e assinar `docs/revisao.md` (proposta, não assinada; confirmações do backend ficam com a Roberta). Decidir se `docs/prototipo/README.md` basta como protótipo (materiais históricos; ver `entregaveis.md`).
 8. CI (opcional, exige autorização do professor).
