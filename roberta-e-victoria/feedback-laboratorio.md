@@ -6,7 +6,7 @@ Este feedback atualiza o de 16/12 com o que entrou no repositório até 17/12. E
 
 **Os testes não foram executados nesta revisão.** Os números vêm do que vocês registraram no repositório. Na apresentação da Aula 10, a saída dos testes é mostrada ao vivo.
 
-**Onde está:** o frontend está no **PR #10** (`NightWatch-DetectionLab:integracao/entrega-academica`), aberto, sem conflito e ainda não mergeado. A tabela considera o conteúdo do PR.
+**Onde está:** o frontend veio pelo **PR #10** (`NightWatch-DetectionLab:integracao/entrega-academica`), mergeado em 17/12 no branch `aluno/roberta-e-victoria`.
 
 Legenda: ✅ atende · ⚠️ existe, com ressalvas · ❌ não existe.
 
@@ -30,9 +30,8 @@ Cerca de 20%.
 ## O que falta
 
 1. **A revisão precisa ser das autoras.** O próprio arquivo diz que foi escrito por um agente "não por Victória nem por Roberta". A revisão crítica vale 20% e é justamente a parte que não pode ser delegada: leiam, respondam os "⚠ CONFIRMAR", escolham pelo menos 3 decisões em que discordaram do agente e assinem.
-2. **Pedir o merge do PR #10** quando a revisão estiver fechada (ou avisar que a entrega é pelo PR).
-3. **Escopo:** design system próprio, Observatório com grafo e 1.114 testes de frontend vão muito além de "uma funcionalidade principal". Na apresentação, mostrem o fluxo central: enviar um lote, ver os alertas e a evidência.
-4. **Participação no backend:** a revisão registra que o Git não separa autoria nos commits de 10/12. A Roberta deve responder as confirmações do backend (R1, C1 a C3, A3 e A4).
+2. **Escopo:** design system próprio, Observatório com grafo e 1.114 testes de frontend vão muito além de "uma funcionalidade principal". Na apresentação, mostrem o fluxo central: enviar um lote, ver os alertas e a evidência.
+3. **Participação no backend:** a revisão registra que o Git não separa autoria nos commits de 10/12. A Roberta deve responder as confirmações do backend (R1, C1 a C3, A3 e A4).
 
 ## Como será a apresentação (Aula 10)
 
