@@ -175,7 +175,7 @@ Registro da consolidação da arquitetura do NightWatch Detection Lab. **Aceita*
 - **Consequências** — Testes em `tests/demo-start.test.tsx` (uma execução, sem reexecução por navegação/tema, API indisponível, troca de cenário). Dados e resultados continuam só em memória.
 
 
-## ADR-FE-20 — Aviso "alerta é possibilidade" no Painel e em Alertas
+## ADR-FE-20 — Aviso "alerta é possibilidade" (App Shell, seis visões)
 
 - **Status** — Aprovada e implementada pela sprint de integração, dentro do escopo de conformidade. Decisão técnica do orquestrador, a revisar pelas autoras.
 - **Contexto** — SPEC CS-32, constituição (princípio 1) e PAD INV-11 exigem deixar claro que um alerta indica um possível comportamento suspeito, não uma invasão confirmada. A verificação de conformidade (grep em `src/`) mostrou o aviso só no Observatório.
@@ -183,13 +183,26 @@ Registro da consolidação da arquitetura do NightWatch Detection Lab. **Aceita*
 - **Justificativa** — Atende o requisito onde o analista lê alertas, sem mexer em contrato, reducer ou serviços.
 - **Alternativas consideradas** — Aviso em todas as telas (a constituição diz "toda tela e mensagem"); aviso no cabeçalho global. Não adotadas por escopo; Eventos, Amostras e Regras ficam sem o aviso.
 - **Consequências** — Conformidade com CS-32 marcada como "Parcialmente atendido" até a confirmação humana do escopo. [Matriz](conformidade-academica.md)
+- **Atualização (17/12, `dc140b2`)** — O aviso passou a ser **um único componente no App Shell** (`alert-disclaimer.tsx` em `app-shell.tsx`, no fim de `main`), nas seis visões; os avisos inline do Painel e de Alertas foram removidos; o aviso específico do Observatório permanece. Texto: "Alertas indicam possíveis atividades suspeitas e não confirmam, isoladamente, um incidente de segurança." Verificado no Edge real: exatamente uma nota dentro de `main` nas seis visões, em dois temas, a 1440 e 375 px, sem rolagem horizontal. A decisão anterior (só Painel e Alertas) fica como histórico; a alternativa "aviso em todas as telas" foi adotada de fato. Teste: `tests/alert-disclaimer.test.tsx`.
+
+## ADR-FE-21 — Identidade canônica de IP no cliente
+
+- **Status** — Aprovada e implementada (decisão da Victória; instrução registrada no prompt da sprint de 17/12). O agente (Claude Code) havia recomendado na sprint anterior aceitar e documentar a limitação.
+- **Contexto** — A API canonicaliza os IPs dos alertas (`2001:0DB8::0001` vira `2001:db8::1`), mas as evidências citam os eventos com a grafia original. Com o IP tratado como texto, o mesmo endereço aparecia em dois nós do Observatório e "IPs distintos" contava grafias (33 de 120 alertas do lote seed 2026 com 10.000 eventos tinham evidências em grafia diferente).
+- **Decisão** — Criar `frontend/src/lib/ip.ts` (`canonicalIp`, `sameIp`), equivalente ao `ipaddress` do Python (igual em 3.052 casos). Usar **somente para comparar, agrupar e chavear**: IPs distintos do Painel e da prévia, entidades dos alertas, nós e arestas do Observatório, busca em Alertas e Eventos. O valor original do evento, o payload e o snapshot permanecem intactos; entradas inválidas não são convertidas; o escopo IPv6 (`%eth0`) é preservado como veio. O rótulo do nó do Observatório mostra o valor canônico.
+- **Justificativa** — Elimina nós duplicados e contagens infladas sem tocar no contrato nem no backend.
+- **Alternativas consideradas** — Aceitar e documentar a limitação (recomendação inicial do agente). Alterar o backend (não autorizado).
+- **Consequências** — A interface passa a conter uma regra de equivalência de IP que duplica a da API; por isso há teste de paridade com o Python. Verificado no Edge contra lotes do gerador: "IPs distintos" = endereços reais (81, 828 e 926, e não 90, 1.057 e 1.169), sem nós de IP com 0 eventos por causa de grafia. Testes: `tests/ip-canonical.test.ts`, `tests/ip-identity-features.test.ts`. Commit `c71d804`.
+- **Limitação** — A forma do IPv4-mapeado (`::ffff:1.2.3.4`) segue o Python 3.13; em 3.11 ou 3.12 a API devolveria `::ffff:102:304`. Só afeta o rótulo exibido; a identidade interna é consistente.
 
 ## Decisões pendentes
+
+Resolvidas em 17/12: IPv6 (ADR-FE-21) e escopo do aviso CS-32 (ADR-FE-20, atualização). Os itens 2 e 5 abaixo ficam como histórico.
 
 Aguardam decisão humana das autoras; nada abaixo foi alterado em `spec.md` ou `padroes.md`.
 
 1. **Importação de arquivo próprio × spec.** ADR-FE-05 e PRD a preveem e a interface a implementa; `spec.md` ("Fora do escopo") e `padroes.md` 1.3 item 11 a excluem. Funcionalidade mantida. Opções: manter e atualizar os documentos, ocultar, ou documentar como extensão.
-2. **IPv6 em grafias mistas.** O backend canonicaliza IPs nos alertas; as evidências citam eventos com a grafia original; a interface trata IP como texto e pode duplicar nós no Observatório e contar "IPs distintos" por grafia. Opções: (a) aceitar e documentar; (b) normalizar no cliente só para agrupar (duplica a regra de equivalência da API). Mudar o backend não está autorizado.
+2. ~~**IPv6 em grafias mistas.**~~ **Resolvida (ADR-FE-21).** Histórico: a interface tratava IP como texto e podia duplicar nós no Observatório; opções eram aceitar e documentar ou normalizar no cliente só para agrupar.
 3. **Amostra do gerador no catálogo.** Incluir `sinteticos_00100.json` (100 eventos, seed 2026) como `g01_...` exige novo literal em `OfficialSampleId`, entrada em `samples.ts`, ajuste de três testes e um sexto botão (mudança visual). Opcional.
 4. **Execução automática × "sob demanda".** ADR-FE-19 aprovada como decisão de produto; `padroes.md` 1.3 item 1 e INV-13 usam "sob demanda". Reversão: remover `autoStartDemo` em `src/app/App.tsx`.
-5. **Escopo do aviso CS-32** (ADR-FE-20): estender a Eventos e demais telas?
+5. ~~**Escopo do aviso CS-32**~~ **Resolvida (ADR-FE-20, atualização de 17/12).** Aviso único no App Shell, nas seis visões.

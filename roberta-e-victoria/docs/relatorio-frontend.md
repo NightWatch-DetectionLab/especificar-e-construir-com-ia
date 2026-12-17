@@ -295,7 +295,7 @@ Registro da sprint que integrou o frontend à entrega acadêmica (17/12/2026). N
 | `python -m pytest` | 208 passed |
 | `ruff check` / `ruff format --check` | ok (75 arquivos formatados) |
 | `npm run lint`, `typecheck`, `build`, `format:check` (`--end-of-line auto`, árvore em CRLF por autocrlf) | ok |
-| `npm run test` | 1.029 testes em 65 arquivos |
+| `npm run test` | 1.029 testes em 65 arquivos (naquele momento; 1.114 em 67 na seção 18) |
 | Frente A: API, branch backend × acadêmica, 36 respostas | SHA-256 idêntico em todas |
 | Frente B: 43 lotes importados | 35 aceitos, 8 recusados corretamente (`acima_10001` -> `event-limit`; 7 `.esperado.json` -> `unsupported-shape`) |
 | Frente B: 33 lotes pela API real, guardas, reducer e modelos | 33/33 coerentes (986 alertas) |
@@ -337,3 +337,40 @@ O canvas de dados não repinta parado; a atmosfera repinta ~9,5 vezes por segund
 ### 17.5 Limitações
 
 Observatório cai para cerca de 8 fps com cerca de 11 mil nós; IPv6 em grafias mistas; `gh` não autenticado (estado das PRs não verificado; o feedback manda abrir o PR com base `flaviocrispin/especificar-e-construir-com-ia:aluno/roberta-e-victoria`); nenhuma validação humana. Documentos de apoio: `docs/conformidade-academica.md`, `docs/roteiro-demonstracao.md`, `docs/checklist-validacao-humana.md`, `docs/pr-rascunho.md`, `docs/gerador-e-amostras.md`.
+
+## 18. Sprint de pré-entrega acadêmica (17/12/2026)
+
+Registro acrescentado; as seções 1 a 17 não foram alteradas, exceto a nota de contagem na tabela 17.2.
+
+- **Merge da branch do professor** (`3304e1e`, commit de merge `607f8b0`): traz o PR #6 (backend, spec, constituição), `feedback-aula-07.md` e `feedback-laboratorio.md`. Os feedbacks definem os 8 entregáveis do laboratório; ver [`entregaveis.md`](entregaveis.md).
+- **IPv6** (`c71d804`, [ADR-FE-21](decisoes-frontend.md)): identidade canônica de IP no cliente, só para comparar, agrupar e chavear. Valor original, payload e snapshot intactos. Testes `ip-canonical.test.ts` e `ip-identity-features.test.ts`.
+- **CS-32 no App Shell** (`dc140b2`, [ADR-FE-20](decisoes-frontend.md)): um aviso nas seis visões; os avisos inline do Painel e de Alertas foram removidos.
+- **Formatação** (`42d50d7`): `format` e `format:check` usam `--end-of-line auto`, para passar em checkout CRLF (Windows, `autocrlf=true`) sem reformatar nada; `.gitattributes` intacto.
+- **Documentação:** [`entregaveis.md`](entregaveis.md), [`revisao.md`](revisao.md) (rascunho), [`prototipo/README.md`](prototipo/README.md), roteiro de 4 minutos, checklist e rascunho da PR.
+
+### 18.1 Clone limpo
+
+Clone local novo da branch no commit `607f8b0`, sem reutilizar `node_modules`, `.venv` nem `.env`. Windows 11 Home 10.0.26300; Python 3.13.17; Node 24.19.0; npm 11.17.0; git 2.55.0.
+
+| Verificação | Resultado |
+|---|---|
+| `python -m venv .venv` e `pip install -r requirements-dev.txt` | ok (fastapi 0.166.0, pydantic 2.14.4, uvicorn 0.56.0, pytest 9.2.0, ruff 0.17.7, httpx2 2.18.1, tzdata 2026.6) |
+| `pytest -q` | 208 passed |
+| `ruff check backend tests`; `ruff format --check .` | ok |
+| API em outra porta; `GET /api/health` | `{"status":"ok","version":"0.1.0"}` |
+| `python -m benchmark.gerador --eventos 1000 --seed 2026 --saida lotes-locais` | ok (pasta ignorada pelo Git) |
+| `python -m benchmark.executar --url ...` | tabela consistente; 100 a 10.000 eventos, mediana de 7,2 a 294 ms |
+| `npm ci` | 0 vulnerabilidades |
+| `cp .env.example .env.local` (URL ajustada à porta usada) | ok |
+| `npm run lint`, `typecheck`, `format:check`, `build` | código de saída 0 |
+| `npm run test` | 67 arquivos, 1.114 testes, todos passando |
+
+### 18.2 Smoke de navegador
+
+`npm run dev` na porta 5174 (a 5173 pertencia à usuária; a configuração é a mesma da porta padrão) e Edge real: interface igual à API em 100% dos casos testados (5 amostras e 3 lotes do gerador de 1.000 e 10.000 eventos, com 120 e 180 alertas), 0 exceções. Aviso CS-32: uma nota dentro de `main` nas 6 visões, 2 temas, 1440 e 375 px, sem rolagem horizontal. "IPs distintos" com lotes do gerador: 81, 828 e 926 (endereços reais), e não 90, 1.057 e 1.169 (grafias).
+
+### 18.3 Limitações
+
+- A forma do IPv4-mapeado (`::ffff:1.2.3.4`) segue o Python 3.13; em 3.11 ou 3.12 a API devolveria `::ffff:102:304` (só o rótulo exibido).
+- Não verificado: Linux e macOS; cancelamento de requisição no navegador (só testes unitários); validação humana.
+- Permanecem as limitações das seções 16 e 17 (Observatório com cerca de 11 mil nós, importação de arquivo próprio e execução automática como decisões pendentes).
