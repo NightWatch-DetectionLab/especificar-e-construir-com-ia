@@ -1,0 +1,195 @@
+@import 'tailwindcss';
+@import './fonts.css';
+@import './tokens/nightwatch-colors-v0.1.css'; /* baseline v0.1, intocada */
+@import './tokens/nightwatch-shadcn-v0.1.css'; /* ponte shadcn, intocada; vem depois */
+@import './tokens.css';
+@import './typography.css';
+@import './overrides.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  /*
+    Âncoras e foco programático (skip link, <h1>) não ficam sob os cabeçalhos
+    sticky: cabeçalho global (68 px) + RunHeader (56 px).
+  */
+  html {
+    scroll-padding-top: calc(var(--app-header-h) + var(--header-h));
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+
+  body {
+    @apply type-body bg-background text-foreground;
+  }
+
+  /* Mono sem ligaduras em todo uso. */
+  .font-mono,
+  code,
+  kbd,
+  pre,
+  samp {
+    font-variant-ligatures: none;
+    font-feature-settings:
+      'liga' 0,
+      'calt' 0;
+  }
+
+  /* Foco: outline (funciona em alto contraste) com offset 2 px que garante >= 3:1. */
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+}
+
+/*
+  Transição de tema (--dur-theme, linear). A classe é aplicada por src/lib/theme.ts
+  só durante a troca manual e nunca com movimento reduzido. Superfícies marcadas
+  com data-theme-static (ex.: sidebar) não mudam de cor.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-transition,
+  html.theme-transition *:not([data-theme-static], [data-theme-static] *) {
+    transition-property: background-color, color, border-color, fill, stroke;
+    transition-duration: var(--dur-theme);
+    transition-timing-function: linear;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Barra indeterminada do RunHeader (a API não informa progresso). */
+.run-indeterminate::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 35%;
+  background: var(--primary);
+  animation: nw-indeterminate 1.4s var(--ease-out-std) infinite;
+}
+
+@keyframes nw-indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+/*
+  Marca do cabeçalho global (BrandMark). Uma variante por vez, escolhida pela
+  largura do cabeçalho (contêiner `app-header`, declarado em app-header.tsx).
+  Limiares em rem: escalam com a ampliação de texto, enquanto o desenho da
+  marca é em px. Conta (controles em rem, baseline 16 px; mobile):
+    parte em rem  = 12 (padding) + 32 (botão) + 12 (folga) + 80 (API 32 + 4 + tema 32
+                    + 12 de padding) = 136 px = 8,5 rem
+    + desenho e proteção à direita (x - margem interna do arquivo):
+      principal 34  180,69 + 10,52 -> 327,2 px   limiar 22,5 rem = 360 px (folga 32,8)
+      principal 28  148,81 +  8,66 -> 293,5 px   limiar 20 rem   = 320 px (folga 26,5)
+      compacta 26   138,18 +  8,05 -> 282,2 px   limiar 18,5 rem = 296 px (folga 13,8)
+      símbolo 24     24    +  0    -> 160 px     abaixo de 18,5 rem
+  Fora do cabeçalho (sem contêiner) vale a principal de 34 px.
+*/
+[data-slot='brand-mark'] img {
+  display: none;
+}
+
+[data-slot='brand-mark'] img[data-variant='principal'] {
+  display: block;
+  width: var(--brand-signature-w);
+  height: var(--brand-signature-h);
+}
+
+@container app-header (width < 22.5rem) {
+  [data-slot='brand-mark'] img[data-variant='principal'] {
+    display: none;
+  }
+
+  [data-slot='brand-mark'] img[data-variant='principal-sm'] {
+    display: block;
+    width: var(--brand-signature-sm-w);
+    height: var(--brand-signature-sm-h);
+  }
+}
+
+@container app-header (width < 20rem) {
+  [data-slot='brand-mark'] img[data-variant='principal-sm'] {
+    display: none;
+  }
+
+  [data-slot='brand-mark'] img[data-variant='compact'] {
+    display: block;
+    width: var(--brand-compact-w);
+    height: var(--brand-compact-h);
+  }
+}
+
+@container app-header (width < 18.5rem) {
+  [data-slot='brand-mark'] img[data-variant='compact'] {
+    display: none;
+  }
+
+  [data-slot='brand-mark'] img[data-variant='symbol'] {
+    display: block;
+    width: var(--brand-symbol);
+    height: var(--brand-symbol);
+  }
+}
+
+/*
+  Universo visual da sidebar expandida (órbitas operacionais, SVG oficial). O
+  bloco decorativo é um contêiner de tamanho que só recebe o espaço que SOBRA
+  depois da navegação (flex 1 1 0, min-height 0): a arte aparece quando esse
+  espaço tem pelo menos 8,75 rem (140 px com a fonte padrão), nunca cria
+  rolagem nem encosta nos itens. O SVG tem proporção 640 x 400 e ocupa a
+  largura útil (228 - 1 borda - 2 x 16 = 195 px; altura natural 122 px).
+  Alto contraste (forced-colors): oculto.
+*/
+[data-slot='nav-universe'] img {
+  display: none;
+}
+
+@container (min-height: 8.75rem) {
+  [data-slot='nav-universe'] img {
+    display: block;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-slot='nav-universe'] {
+    display: none;
+  }
+}

@@ -12,3 +12,6 @@ htmlcov/
 
 # Configuração local
 .env
+
+# Lotes gerados localmente (python -m benchmark.gerador --saida lotes-locais)
+lotes-locais/

@@ -1,0 +1,158 @@
+/*
+  Papéis tipográficos do design system essencial v0.2 (densidade Padrão).
+  Tamanho em rem (base 16) e altura de linha sem unidade (WCAG 1.4.4).
+  Menor texto da interface: 12 px. Sem itálico. Pesos usados: 400, 500 e 600.
+  Mono sem ligaduras em todo uso (->, >=, != e && permanecem como digitados).
+*/
+
+@utility type-page-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.3333;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+@utility type-section-title {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  line-height: 1.4444;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+@utility type-card-title {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  line-height: 1.4667;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+
+@utility type-metric {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.2143;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+@utility type-body {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.4286;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+@utility type-body-secondary {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.3846;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+@utility type-label {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.3846;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+@utility type-button {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.4286;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+@utility type-nav {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.4286;
+  font-weight: 400;
+  letter-spacing: 0;
+
+  &[aria-current='page'] {
+    font-weight: 600;
+  }
+}
+
+@utility type-nav-group {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  line-height: 1.4545;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@utility type-badge {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.3333;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+@utility type-th {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.3333;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+@utility type-td {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.5385;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+@utility type-helper {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.3333;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+@utility type-tooltip {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.3333;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+@utility type-code {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5385;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+  font-feature-settings:
+    'liga' 0,
+    'calt' 0;
+}
+
+@utility type-log {
+  font-family: var(--font-mono);
+  font-size: 0.78125rem;
+  line-height: 1.6;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+  font-feature-settings:
+    'liga' 0,
+    'calt' 0;
+}

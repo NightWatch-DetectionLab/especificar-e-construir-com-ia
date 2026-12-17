@@ -1,2 +1,11 @@
+# Preserve os bytes dos arquivos de referência, mesmo com core.autocrlf ativo.
+/docs/brand/NIGHTWATCH_COLOR_FOUNDATIONS.md -text
+/docs/brand/nightwatch-colors-v0.1.json -text
+/docs/brand/licenses/**/*.txt -text
+/frontend/public/favicon*.svg -text
+/frontend/src/assets/brand/*.svg -text
+/frontend/src/assets/illustrations/*.svg -text
+/frontend/src/styles/tokens/nightwatch-*.css -text
+
 # As amostras sintéticas são comparadas byte a byte com o gerador: mantê-las com LF.
 benchmark/amostras/*.json text eol=lf

@@ -14,14 +14,15 @@
 
 | Direção | Interpretação neste plano | Por quê |
 |---|---|---|
-| Armazenamento em JSON | Os arquivos JSON guardam **as amostras do projeto**, somente para leitura. Nenhum resultado, log enviado ou estado é gravado. | A spec põe "guardar logs ou resultados entre análises" fora do escopo, e a spec só aceita amostras do projeto. |
+| Armazenamento em JSON | Os arquivos JSON guardam **as amostras do projeto**, somente para leitura. Nenhum resultado, log enviado ou estado é gravado; arquivos importados pelo usuário ficam só em memória. | A spec põe "guardar logs ou resultados entre análises" fora do escopo. |
 | Sem novas dependências | Vale para o backend Python: nada além do que já está em `requirements.txt` e `requirements-dev.txt` (FastAPI, Pydantic, pydantic-settings, uvicorn, tzdata; pytest, httpx2, ruff). Leitura dos JSON com `json` e `pathlib`, da biblioteca padrão. | O backend já está pronto com essas dependências. |
 | Python 3 + pytest | Toda regra de negócio continua no backend Python, e cada tarefa termina com teste pytest. | Mantém o pytest como evidência de entrega, como pede o laboratório. |
 | React + TypeScript + Vite | A tela fica em `frontend/`, com os pacotes npm que essa stack exige. A regra de "sem novas dependências" não se aplica a ela. | Stack do PRD e do design. |
 
-**Ajuste no design:** o `docs/design.md` descreve o frontend lendo um arquivo do usuário com
-`FileReader`. Isso deixou de valer, porque a spec só aceita amostras do projeto. A tarefa C.2
-atualiza o design.
+**Ajuste no design (atualizado em 17/12/2026):** o `docs/design.md` descreve o frontend lendo um
+arquivo do usuário com `FileReader`. O plano original previa "sem upload"; a decisão da Victória de
+17/12 (sem aprovação do professor) mantém a importação local de arquivo JSON sintético, e a spec,
+o `padroes.md` e o design foram atualizados (spec, Jornada 5).
 
 ## Situação atual
 
@@ -154,7 +155,7 @@ tests/test_samples.py              # pytest lê as amostras e confere o resultad
 | B.3 | Teste de catálogo: cada amostra válida, enviada a `/api/analyze`, produz o resultado descrito em `criterios`. | Parametrizado pelos arquivos. | Teste falha se uma amostra mudar de resultado. |
 | B.4 | Teste das amostras inválidas: 09 e 10 dão 422 com evento e campo. | Mesmo arquivo de teste. | CS-01 coberto pelas amostras reais. |
 | B.5 | Tela: tarefas T.1 a T.8, com a lista lida de `public/samples/index.json` e a análise por `POST /api/analyze`. | Roteiro manual das jornadas 1 a 4. | As quatro jornadas funcionam. |
-| B.6 | Atualizar `docs/api.md` e `docs/design.md`: a tela envia o lote de uma amostra, sem upload. | — | Documentação coerente com a spec. |
+| B.6 | Atualizar `docs/api.md` e `docs/design.md`: a tela envia o lote de uma amostra ou de um arquivo importado, sem upload ao servidor. | — | Documentação coerente com a spec. |
 
 **Prós**
 - Nenhuma mudança no backend nem no contrato da API, que já tem 169 testes passando.
@@ -229,7 +230,7 @@ Roteiro manual, feito na demonstração e registrado em `docs/revisao.md`:
 | Tarefa | O que fazer | Pronto quando |
 |---|---|---|
 | C.1 | `README.md` nas quatro formas do Diátaxis, cobrindo backend e tela. | Uma pessoa de fora roda o projeto em menos de cinco minutos. |
-| C.2 | Atualizar `docs/design.md`: sem upload, catálogo de amostras e a variação escolhida. | Design coerente com a spec. |
+| C.2 | Atualizar `docs/design.md`: catálogo de amostras, importação local e a variação escolhida. | Design coerente com a spec. |
 | C.3 | `docs/revisao.md` com pelo menos três decisões reais da dupla e a saída do `pytest`. | Checklist do laboratório atendido. |
 | C.4 | Conferir os commits no padrão Conventional Commits. | Histórico legível. |
 | C.5 (opcional) | GitHub Actions com Ruff e pytest, previsto no design. | CI verde no branch de entrega. |
@@ -244,7 +245,9 @@ Roteiro manual, feito na demonstração e registrado em `docs/revisao.md`:
 
 ## Decisões
 
-- **Variação B** (amostras em `frontend/public/samples/`, backend sem mudanças).
+- **Variação B**, escolha definitiva (amostras em `frontend/public/samples/`, backend sem mudanças); a Variação A permanece neste plano como alternativa considerada. Registro e desvios em relação ao plano: ADR-FE-22 em `docs/decisoes-frontend.md`.
+- **Importação de arquivo JSON próprio** mantida (17/12/2026, decisão da Victória, ADR-FE-05).
+- **Execução inicial de demonstração** da amostra 04 mantida, com a execução manual preservada (ADR-FE-19).
 - Tela em **React + TypeScript + Vite**.
 
 ## Tarefas de implementação (Variação B)
@@ -460,7 +463,7 @@ Pré-requisito para os passos manuais: API rodando com `python -m uvicorn backen
 #### D.1 Atualizar o design
 - **Arquivos:** `docs/design.md`.
 - **Teste que falha antes:** `grep -n "FileReader" docs/design.md` encontra a leitura de arquivo
-  do usuário, que a spec não permite mais.
+  do usuário (histórico: o plano original a excluía; ela foi mantida em 17/12/2026, ver a spec, Jornada 5).
 - **Como verificar:** o design descreve o catálogo em `public/samples/`, o formato das amostras
   e a escolha da Variação B, com a Variação A como alternativa considerada.
 - **Commit:** `docs(design): troca o upload de arquivo pelo catálogo de amostras`
