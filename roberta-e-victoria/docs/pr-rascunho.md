@@ -1,6 +1,6 @@
 # Rascunho de PR
 
-**NÃO publicada. Nenhum PR foi aberto.** O estado de PRs existentes não foi verificado (`gh` sem autenticação). Este texto não declara aprovação do professor nem validação humana.
+**NÃO publicada. Nenhum PR foi aberto.** O estado de PRs existentes não foi verificado (`gh` sem autenticação). Este texto não declara aprovação do professor nem validação humana. A PR serve para **revisão antecipada do frontend integrado**, não é necessariamente a versão definitiva.
 
 | Campo | Valor |
 |---|---|
@@ -12,9 +12,11 @@
 
 ## Título
 
-feat: integra a interface e a documentação final do NightWatch Detection Lab à entrega
+feat: integra o frontend do NightWatch Detection Lab (revisão antecipada)
 
 ## Descrição
+
+**Pedido de revisão antecipada.** Esta PR disponibiliza o frontend integrado para avaliação e feedback do professor antes da entrega definitiva. Ela não é necessariamente a versão final: a revisão crítica (`docs/revisao.md`), a apresentação e ajustes pedidos por vocês serão feitos até sexta-feira (18/12). Gostaríamos especialmente de feedback sobre: (1) a **importação de arquivo JSON próprio** e a **execução inicial da amostra 04**, duas decisões de escopo tomadas em 17/12 (spec e padrões atualizados; **não foram aprovadas pelo professor**); (2) a **variação B** do plano; (3) o protótipo (materiais históricos mais capturas); (4) a estrutura da revisão crítica.
 
 Esta PR completa o laboratório sobre o backend e os documentos já entregues: acrescenta a **interface** (React + TypeScript) que consome a API de detecção, as amostras, a integração com a API real e a documentação de entrega. A API, o gerador de eventos e os documentos acadêmicos da Roberta não mudam de contrato.
 
@@ -22,11 +24,11 @@ Esta PR completa o laboratório sobre o backend e os documentos já entregues: a
 
 | Entregável do laboratório | Onde |
 |---|---|
-| Spec, Design, Plano, Constituição | [`spec.md`](spec.md), [`design.md`](design.md), [`plano.md`](plano.md), [`constituicao.md`](constituicao.md), [`padroes.md`](padroes.md) (sem alteração) |
-| Protótipo | [`prototipo/README.md`](prototipo/README.md): índice das capturas da tela implementada. Não é um wireframe anterior ao código |
+| Spec, Design, Plano, Constituição | [`spec.md`](spec.md), [`design.md`](design.md), [`plano.md`](plano.md), [`constituicao.md`](constituicao.md), [`padroes.md`](padroes.md). **Atualizados em 17/12**: spec (Jornada 5, demonstração inicial), `padroes.md`, PRD, design e plano (variação B definitiva). A constituição não mudou |
+| Protótipo | [`prototipo/README.md`](prototipo/README.md): (1) materiais anteriores ao código (PDF do Conceito Inicial com wireframe, PDF de mockups do Design System), (2) estudo intermediário (lab HTML da sidebar), (3) capturas da interface final, incluindo estados de erro. Os materiais são históricos; não há protótipo clicável |
 | Código e testes | `backend/`, `frontend/`, `tests/`, `benchmark/`; amostras em `frontend/public/samples/` (variação B do plano) |
 | README | [`README.md`](../README.md) e [`frontend/README.md`](../frontend/README.md) |
-| Revisão | [`revisao.md`](revisao.md): **rascunho a ser revisado e assinado pela dupla** |
+| Revisão | [`revisao.md`](revisao.md): **proposta fundamentada em evidências, ainda não revisada nem assinada pela dupla**; confirmações do backend a cargo da Roberta |
 | Conformidade e decisões pendentes | [`conformidade-academica.md`](conformidade-academica.md) |
 | Demonstração (4 min e estendida) | [`roteiro-demonstracao.md`](roteiro-demonstracao.md) |
 
@@ -74,19 +76,18 @@ Verificações anteriores, feitas por agentes (automatizadas, **não** são vali
 ## Limitações
 
 - Nenhuma validação humana (acessibilidade, jornadas, leitor de tela).
-- Importação de arquivo próprio diverge de `spec.md` e `padroes.md` (divergência não resolvida; ver `conformidade-academica.md`).
-- Execução automática da amostra 04 × "sob demanda" (ADR-FE-19), decisão pendente.
+- Importação de arquivo próprio e execução inicial da amostra 04: incluídas na spec e no `padroes.md` em 17/12 por decisão da Victória, **sem aprovação do professor**; basta ocultar a importação ou remover `autoStartDemo` se ele discordar.
 - IPv4-mapeado (`::ffff:a.b.c.d`): o rótulo exibido segue o Python 3.13; em 3.11 ou 3.12 a API usaria outra forma (só afeta o rótulo).
 - Observatório cai para cerca de 8 fps com cerca de 11 mil nós.
 - Gerador sem modo "sem alertas" ou "uma regra", sem `expected_targets`, sem interface.
 - Sem CI; sem verificação em Linux ou macOS.
-- `revisao.md` é rascunho; o protótipo é um índice de capturas.
+- `revisao.md` não está revisado nem assinado; o protótipo não inclui wireframe clicável nem mockups de Alertas e Observatório dedicados; autoavaliações individuais ainda não escritas.
 
 ## Checklist de revisão
 
 - [ ] Base `aluno/roberta-e-victoria` do repositório `flaviocrispin/...` (não a `main`).
 - [ ] `docs/revisao.md` revisado e assinado pela dupla, com a saída real dos testes.
-- [ ] Decisões pendentes de `docs/conformidade-academica.md` respondidas.
+- [ ] Decisões de escopo de 17/12 (importação, demonstração inicial) confirmadas ou revertidas pelo professor.
 - [ ] `git ls-files` sem `.env`, `.venv`, `node_modules`, `dist`, lotes gerados.
-- [ ] Incluir ou não `AGENTS.md`, `CLAUDE.md` e `.claude/`.
+- [ ] `AGENTS.md`, `CLAUDE.md` e `.claude/` (mantidos como evidência do processo com IA; `AGENTS.md` tem nota de contexto histórico).
 - [ ] Checklist [`checklist-validacao-humana.md`](checklist-validacao-humana.md) executado por pessoa.

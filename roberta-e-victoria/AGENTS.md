@@ -1,5 +1,7 @@
 # NightWatch Detection Lab · Instruções compartilhadas
 
+> **Nota de contexto (17/12/2026).** Este arquivo foi escrito na fase de preparação do desenvolvimento multiagente do frontend e é mantido como registro do processo. Algumas frases refletem aquele momento ("Trabalhe na branch `frontend`", "A Fatia 01a só começa após aprovação humana", "A preparação cobre… Não inclui implementação"). A implementação foi concluída e integrada na branch `integracao/entrega-academica`. O estado atual está em `docs/relatorio-frontend.md`, `docs/decisoes-frontend.md` e `docs/entregaveis.md`. Em caso de conflito, prevalecem o contrato da API e o código existente.
+
 Estas instruções se aplicam a `roberta-e-victoria/` e seus subdiretórios. Trabalhe na branch `frontend` e confira a branch e o estado do Git antes de editar. O commit `9b38e06` é o marco da Etapa 07, que entregou o cliente HTTP e o estado da análise.
 
 ## Referências e precedência

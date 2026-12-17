@@ -56,8 +56,9 @@ Backend: Python 3.11+, FastAPI, Pydantic, pytest, Ruff. Frontend: React, TypeScr
   Alertas, Eventos, Observatório, Amostras e importação e Regras de detecção.
 - **Fora:** persistência (lotes, logs, resultados e evidências ficam só em memória), dados reais,
   autenticação de usuários, regras além das três, e ligar/desligar regras individualmente.
-- Ponto em aberto: a interface também importa um arquivo JSON próprio (ADR-FE-05), o que
-  `docs/spec.md` e `docs/padroes.md` declaram fora do escopo. Ver
+- Escopo ampliado em 17/12/2026 (decisão da Victória, sem aprovação do professor): a interface também
+  importa um arquivo JSON sintético próprio, só no navegador e em memória (ADR-FE-05, `docs/spec.md`,
+  Jornada 5), e executa a amostra 04 uma vez ao abrir, como demonstração (ADR-FE-19). Ver
   [`docs/conformidade-academica.md`](docs/conformidade-academica.md).
 
 ## Arquitetura
