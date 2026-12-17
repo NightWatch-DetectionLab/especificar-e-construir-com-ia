@@ -44,7 +44,7 @@ Exemplo verificado: `--eventos 100` imprime `100 eventos, 6 alertas esperados {'
 2. Suba a API e a interface (ver `README.md`).
 3. Em *Amostras e importação*, importe o `sinteticos_NNNNN.json` e execute.
 4. Os lotes de 100 a 10.000 eventos são aceitos (o de 10.000 tem cerca de 1,2 MiB, abaixo de 2 MiB). A API devolveu 6, 12, 60 e 120 alertas para 100, 1.000, 5.000 e 10.000 eventos (seed 2026).
-5. Atenção ao IPv6: as grafias misturadas do gerador podem produzir nós duplicados de IP no Observatório e inflar "IPs distintos" (limitação conhecida, decisão pendente). Com ~11 mil nós o Observatório cai para ~8 fps.
+5. IPv6: o gerador escreve o mesmo endereço de formas diferentes; a interface compara IPs pela forma canônica (ADR-FE-21), então "IPs distintos" e os nós do Observatório contam endereços reais (verificado no Edge: 81, 828 e 926 para lotes do gerador). O valor do evento continua como foi escrito. Com ~11 mil nós o Observatório cai para ~8 fps.
 
 A amostra de 100 eventos não está no catálogo da interface (seria um 6º botão); decisão pendente em [`decisoes-frontend.md`](decisoes-frontend.md).
 

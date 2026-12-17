@@ -27,9 +27,11 @@ Para usar a interface, suba a API antes (na raiz do projeto: `python -m uvicorn 
 | `npm run preview`      | Visualização local do build após executar `build`    |
 | `npm run lint`         | ESLint sem avisos                                    |
 | `npm run typecheck`    | Verificação TypeScript, sem emitir arquivos          |
-| `npm run format`       | Aplicar Prettier                                     |
-| `npm run format:check` | Conferir a formatação                                |
+| `npm run format`       | Aplicar Prettier (`--end-of-line auto`)              |
+| `npm run format:check` | Conferir a formatação (`--end-of-line auto`)         |
 | `npm run test`         | Executar os testes uma vez                           |
 | `npm run test:watch`   | Acompanhar alterações e executar testes              |
+
+`format` e `format:check` usam `--end-of-line auto` para respeitar o fim de linha de cada arquivo: em um checkout com CRLF (Windows com `autocrlf=true`) a verificação passa sem reformatar nada, e em LF também. O `.gitattributes` não foi alterado.
 
 As amostras estão descritas em [`SAMPLES.md`](SAMPLES.md). A contagem de testes da última verificação está em [`../docs/revisao.md`](../docs/revisao.md) (seção Evidência).

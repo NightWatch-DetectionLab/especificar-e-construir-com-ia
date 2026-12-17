@@ -111,6 +111,8 @@ Abra <http://127.0.0.1:5173> (porta estrita). Sem `.env.local` a interface não 
 API e avisa `Configure VITE_API_BASE_URL`. Ao abrir, o Painel executa **uma vez** a amostra 04
 pela API real (ADR-FE-19); com a API parada, ele avisa e não inventa resultado.
 
+> **Portas ocupadas:** se a 8000 estiver em uso, inicie a API com `--port N` e ajuste `VITE_API_BASE_URL` em `frontend/.env.local`; se a 5173 estiver em uso, o Vite falha (porta estrita): libere-a, ou ajuste a porta e inclua a nova origem em `NIGHTWATCH_CORS_ORIGINS`. Comandos conferidos em clone limpo (Windows, Python 3.13, Node 24.19.0) em 17/12/2026.
+
 ## Variáveis de ambiente
 
 | Onde | Variável | Padrão | Uso |
@@ -166,8 +168,8 @@ antes de enviar o que exceder 10.000 eventos ou 2 MiB.
 ## Fluxo de investigação na interface
 
 1. **Painel:** métricas, linha do tempo, volume por regra e selo de validação de cenário.
-2. **Alertas:** lista e detalhe (regra, alvo, motivo); o aviso de que alerta é possibilidade
-   aparece onde há alertas.
+2. **Alertas:** lista e detalhe (regra, alvo, motivo). O aviso de que alerta é possibilidade
+   fica no rodapé de todas as visões.
 3. **Eventos:** os eventos que sustentam o alerta, pelos IDs de evidência.
 4. **Observatório:** relações entre alertas, eventos, IPs e contas.
 5. **Regras de detecção:** ajuste de parâmetros e nova execução; valores fora dos limites voltam
@@ -177,9 +179,7 @@ antes de enviar o que exceder 10.000 eventos ou 2 MiB.
 
 - Limiares didáticos; NAT (um IP, vários usuários) e ataques distribuídos não são cobertos.
 - AUTH-003 usa uma política única e não aceita intervalos que atravessam a meia-noite.
-- IPv6 em grafias diferentes: a API canonicaliza nos alertas, mas as evidências citam os eventos
-  com a grafia original; a interface pode mostrar o mesmo endereço em dois nós do Observatório e
-  contar "IPs distintos" por grafia (decisão pendente).
+- IPv4-mapeado (`::ffff:1.2.3.4`): a interface compara IPs pela forma canônica (IPv6 em grafias diferentes conta como um só endereço); o rótulo segue o Python 3.13, e em 3.11 ou 3.12 a API usaria outra forma.
 - O Observatório cai para cerca de 8 fps com cerca de 11 mil nós.
 - O gerador não tem modo "sem alertas" nem "uma regra" e não emite `expected_targets`.
 - Nenhuma validação humana (acessibilidade, jornadas, leitor de tela) foi feita.

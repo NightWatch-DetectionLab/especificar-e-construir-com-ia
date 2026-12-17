@@ -11,7 +11,7 @@
 **Fluxo principal na interface (5 min)**
 
 - [ ] Painel: a amostra 04 executa sozinha e mostra métricas, linha do tempo e selo de validação de cenário.
-- [ ] Alertas: abrir um alerta; ver regra, alvo, motivo e o aviso "possível comportamento suspeito, não uma invasão confirmada".
+- [ ] Alertas: abrir um alerta; ver regra, alvo, motivo e o aviso de possibilidade (um só aviso, no rodapé de cada visão).
 - [ ] Eventos: os eventos de evidência do alerta aparecem (amostra 01: `E01, E02, E04, E05, E07`).
 - [ ] Regras de detecção: limiar da AUTH-001 = 1 retorna erro da API (a API exige 2 a 100); limiar válido reexecuta.
 - [ ] Amostras e importação: importar `examples/requests/06_lote_invalido.json` e ver a recusa do lote inteiro, com evento e campo; amostra 05 mostra "sem alertas".
@@ -27,7 +27,7 @@
 
 - [ ] [`revisao.md`](revisao.md) lida, corrigida e assinada (vale 20% da nota): cada item diz se foi a dupla ou o agente; pelo menos 3 discordâncias ou correções reais.
 - [ ] Decisão sobre [`prototipo/README.md`](prototipo/README.md): basta como protótipo simples?
-- [ ] Decisões pendentes de [`conformidade-academica.md`](conformidade-academica.md) lidas (importação de arquivo próprio, execução automática, IPv6) e as perguntas ao professor e à Roberta enviadas ou descartadas.
+- [ ] Decisões pendentes de [`conformidade-academica.md`](conformidade-academica.md) lidas (importação de arquivo próprio, execução automática; IPv6 e escopo do aviso já foram resolvidos) e as perguntas ao professor e à Roberta enviadas ou descartadas.
 - [ ] `git ls-files` sem `.env`, `.venv`, `node_modules`, `dist` nem lotes gerados.
 - [ ] PR com base `flaviocrispin/especificar-e-construir-com-ia : aluno/roberta-e-victoria` (não a `main`); `gh auth login` feito; revisão de cada commit.
 - [ ] Decidir se `AGENTS.md`, `CLAUDE.md` e `.claude/` vão para a PR.
@@ -45,8 +45,7 @@
 ## 3. Melhorias futuras (fora da entrega)
 
 - Leitor de tela e contraste revisados por pessoa nos dois temas.
-- IPv6 em grafias mistas: aceitar a limitação ou normalizar para agrupar.
+- IPv4-mapeado: o rótulo segue o Python 3.13 (em 3.11/3.12 a API usaria outra forma).
 - Amostra do gerador (100 eventos) no catálogo da interface.
-- Estender o aviso de possibilidade às demais telas (ADR-FE-20).
 - CI com Ruff e pytest (depende de autorização do professor).
 - Verificação em Linux e macOS (hoje só Windows foi verificado).
