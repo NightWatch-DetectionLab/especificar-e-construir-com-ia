@@ -1,8 +1,13 @@
 # Decisões e premissas do backend
 
 > Complementa o PRD (`docs/prd.md`) e o design (`docs/design.md`).
-> Cada item indica a origem: **PRD**, **Design** ou **Premissa provisória**
-> (adotada para não bloquear a implementação e que a dupla deve confirmar).
+> Cada item indica a origem: **PRD**, **Design**, **Premissa provisória**
+> (adotada para não bloquear a implementação) ou **Premissa confirmada**
+> (a dupla confirmou; ver a seção final).
+>
+> **Situação em 18/12/2026:** as perguntas em aberto da primeira versão foram
+> resolvidas (seção final). Se este documento divergir do código, vale o código e o
+> contrato em `docs/api.md`. As correções feitas depois de 10/12 estão marcadas.
 
 ## Nomenclatura das regras
 
@@ -29,9 +34,9 @@ usavam AUTH-003, e a troca foi pedida explicitamente.
 | `source_ip`: IPv4 ou IPv6. IPv4 com zeros à esquerda (`192.0.2.045`) é recusado. | PRD |
 | `status`: exatamente `success` ou `failure` (minúsculas). | PRD |
 | `id`: texto de 1 a 128 caracteres, sem ser só espaços. `username`: texto de 1 a 256 caracteres, sem ser só espaços. | Premissa provisória |
-| `username` diferencia maiúsculas: `Maria` e `maria` são contas diferentes. Não há normalização de caixa. | Premissa provisória |
+| `username` diferencia maiúsculas: `Maria` e `maria` são contas diferentes. Não há normalização de caixa. | Premissa confirmada (revisão, A3) |
 | Lote vazio (`"events": []`) é válido e devolve métricas zeradas. | PRD (critério 1.2) |
-| Limites: até 10.000 eventos (422) e corpo de até 2 MB (413, verificado antes do parse do JSON). | PRD (critério 1.4) |
+| Limites: até 10.000 eventos (422) e corpo de até 2 MiB (413, verificado antes do parse do JSON). | PRD (critério 1.4) |
 | Parâmetros numéricos precisam ser inteiros JSON: `"5"` (texto) e `5.5` são recusados. | Premissa provisória |
 
 ## Normalização
@@ -96,15 +101,15 @@ Como uma sequência começa, termina e reinicia, por par **(IP de origem, conta)
 
 | Decisão | Origem |
 |---|---|
-| Campos do alerta: `rule_id`, `rule_name`, `message`, `source_ip`, `username`, `start_time`, `end_time`, `failure_count`, `evidence_ids`. | Premissa provisória (pergunta em aberto no PRD) |
-| **Sem severidade**: o pedido condiciona esse campo a um acordo que ainda não existe. | Premissa provisória |
-| **Sem identificador próprio de alerta**: o frontend pode usar a posição na lista; a ordem é determinística. | Premissa provisória |
+| Campos do alerta: `rule_id`, `rule_name`, `message`, `source_ip`, `username`, `start_time`, `end_time`, `failure_count`, `evidence_ids`. | Premissa confirmada (PRD, perguntas em aberto) |
+| **Sem severidade**: fica assim nesta entrega; incluir exige uma nova especificação. | Premissa confirmada (revisão, A3) |
+| **Sem identificador próprio de alerta**: o frontend usa a posição na lista; a ordem é determinística. Incluir exige uma nova especificação. | Premissa confirmada (revisão, A3) |
 | Ordem dos alertas: instante da primeira evidência, depois `rule_id`, depois os IDs de evidência. | Design |
 | `message` em português, com números e limiares, para explicar por que o alerta existe. Os nomes das regras ficam em inglês, como no PRD. | Premissa provisória |
 | Métricas: total de eventos, falhas, sucessos, alertas e alertas por regra (sempre com as três chaves). | PRD (5.1) + Premissa |
 | A mensagem geral da resposta explicita que o alerta indica um *possível* comportamento suspeito. | PRD (5.3) |
 | A resposta devolve os parâmetros efetivamente usados (`rules`), já com os padrões preenchidos. | Premissa provisória |
-| As três regras sempre rodam; não há como desligar uma regra pela API. | Premissa provisória (pergunta em aberto no PRD) |
+| As três regras sempre rodam; não há como desligar uma regra pela API. | Decidida na spec (15/12/2026; revisão, R1) |
 | Janelas são configuradas em **segundos** (`window_seconds`), como no PRD e no wireframe, e não em minutos. | PRD |
 
 ## Validação de cenário
@@ -112,7 +117,7 @@ Como uma sequência começa, termina e reinicia, por par **(IP de origem, conta)
 | Decisão | Origem |
 |---|---|
 | Alvo da AUTH-001: IP. Alvo da AUTH-002: par IP + conta. | PRD (6.1) |
-| **Alvo da AUTH-003: a conta (`username`).** | Premissa provisória (pergunta em aberto no PRD) |
+| **Alvo da AUTH-003: a conta (`username`).** | Premissa confirmada (spec, 15/12/2026; revisão, A3) |
 | Ausente ou `null` para uma regra: a regra não é validada. Lista vazia: espera-se nenhum alerta. | PRD (6.2, 6.3) |
 | Comparação por igualdade de conjuntos; IPs são comparados na forma canônica. | PRD + Design |
 | `validation` é `null` quando nenhuma regra tem alvos esperados. | PRD (6.2) |
@@ -121,18 +126,20 @@ Como uma sequência começa, termina e reinicia, por par **(IP de origem, conta)
 
 | Decisão | Origem |
 |---|---|
-| Formato único: `{"error": {"code", "message", "details"}}`. | Premissa provisória (pergunta em aberto no PRD) |
-| 400 para JSON malformado, 413 para corpo acima de 2 MB, 422 para dados ou parâmetros inválidos, 404/405 para rota ou método errados, 500 para falha inesperada. | Design + Premissa |
-| Erros 500 não expõem mensagem da exceção, stack trace nem caminhos; o servidor registra o erro com o `request_id`, que também volta no cabeçalho `X-Request-ID`. | Pedido + Design |
+| Formato único: `{"error": {"code", "message", "details"}}`. | Premissa confirmada (revisão, A3) |
+| 400 para JSON malformado ou corpo fora de UTF-8 (`INVALID_JSON`), 413 para corpo acima de 2 MiB, 422 para dados ou parâmetros inválidos, 404/405 para rota ou método errados, 500 para falha inesperada. O caso do corpo fora de UTF-8 foi corrigido na revisão (17/12/2026); antes saía como `HTTP_ERROR`. | Design + Premissa + Correção na revisão |
+| Erros 500 não expõem mensagem da exceção, stack trace nem caminhos; o servidor registra o erro com o `request_id`, que também volta no cabeçalho `X-Request-ID`. Esse 500 também sai com os cabeçalhos de CORS (correção da revisão, 17/12/2026; antes o navegador bloqueava a resposta). | Pedido + Design + Correção na revisão |
 | Os logs registram método, rota, status, duração, quantidade de eventos e alertas por regra. Nunca registram IP, conta ou o corpo da requisição. | Design |
-| CORS restrito às origens configuradas (padrão: servidor de desenvolvimento do Vite). | Design |
+| CORS restrito às origens configuradas. Padrão: `localhost` e `127.0.0.1` nas portas 5173 (`npm run dev`) e 4173 (`npm run preview`). A porta 4173 foi acrescentada na revisão (17/12/2026). | Design + Correção na revisão |
 
-## Perguntas em aberto que continuam pendentes
+## Perguntas em aberto: situação em 18/12/2026
 
-Estas decisões foram tomadas como premissas provisórias e precisam de confirmação da dupla:
+As cinco perguntas da primeira versão foram resolvidas:
 
-1. Alvo da validação de cenário na AUTH-003 (conta, par IP + conta ou ID do evento).
-2. Se o alerta terá severidade e um identificador próprio.
-3. Se as regras poderão ser ligadas e desligadas individualmente.
-4. Se `username` deve ignorar diferença entre maiúsculas e minúsculas.
-5. Se o formato de erro e os nomes de campo do contrato (inglês) atendem ao frontend.
+| # | Pergunta | Resolução | Registro |
+|---|---|---|---|
+| 1 | Alvo da validação de cenário na AUTH-003 (conta, par IP + conta ou ID do evento) | A conta (`username`) | Spec (15/12/2026); revisão, A3 |
+| 2 | O alerta terá severidade e identificador próprio? | Não nesta entrega. Incluir exige uma nova especificação | PRD, perguntas em aberto; revisão, A3 |
+| 3 | As regras poderão ser ligadas e desligadas individualmente? | Não. As três sempre rodam | Spec, "Fora do escopo"; revisão, R1 |
+| 4 | `username` deve ignorar maiúsculas e minúsculas? | Não. `Maria` e `maria` são contas diferentes | Revisão, A3 |
+| 5 | O formato de erro e os nomes de campo do contrato atendem ao frontend? | Sim. Foram conferidos com respostas reais da API contra os validadores do frontend | Revisão, A3; `docs/api.md` |

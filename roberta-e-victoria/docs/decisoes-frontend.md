@@ -1,6 +1,6 @@
 # Decisões do frontend
 
-Registro da consolidação da arquitetura do NightWatch Detection Lab. **Aceita** identifica uma decisão da fundação ou do escopo do MVP. **Proposta** identifica um detalhamento sujeito à revisão. **Pendente de alinhamento** depende de acordo entre frontend e backend. **Adiada** indica uma opção condicionada a necessidade futura. As decisões aceitas orientam a implementação após a revisão humana. [Arquitetura](architecture.md), [Plano de implementação](frontend-plan.md)
+Registro da consolidação da arquitetura do NightWatch Detection Lab. **Aceita** identifica uma decisão da fundação ou do escopo do MVP. **Proposta** identifica um detalhamento sujeito à revisão. **Pendente de alinhamento** depende de acordo entre frontend e backend. **Decidida** registra um alinhamento que já foi resolvido na spec. **Adiada** indica uma opção condicionada a necessidade futura. As decisões aceitas orientam a implementação após a revisão humana. [Arquitetura](architecture.md), [Plano de implementação](frontend-plan.md)
 
 ## ADR-FE-01 — Arquitetura cliente-servidor e organização por funcionalidades
 
@@ -121,7 +121,7 @@ Registro da consolidação da arquitetura do NightWatch Detection Lab. **Aceita*
 
 ## ADR-FE-14 — Habilitação individual das regras
 
-- **Status** — Pendente de alinhamento.
+- **Status** — Decidida: as três regras sempre rodam, conforme a spec (15/12/2026).
 - **Contexto** — O motor atual executa todas as regras e o schema rejeita campos extras.
 - **Decisão** — O MVP configura parâmetros e executa as três regras. Uma eventual extensão requer suporte formal no backend e acordo sobre métricas e validação para regras desabilitadas.
 - **Justificativa** — O comportamento exibido deve corresponder às regras que o servidor realmente executou.
@@ -130,12 +130,12 @@ Registro da consolidação da arquitetura do NightWatch Detection Lab. **Aceita*
 
 ## ADR-FE-15 — Severidade formal dos alertas
 
-- **Status** — Pendente de alinhamento.
+- **Status** — Decidida para esta entrega: sem severidade e sem identificador próprio de alerta. Incluir exige uma nova especificação.
 - **Contexto** — O contrato descreve indicadores de comportamento suspeito sem severidade explícita.
 - **Decisão** — Exibir regra, explicação e evidências na entrega inicial. Avaliar severidade formal com critérios documentados e alinhamento com o backend.
 - **Justificativa** — Uma classificação só é interpretável se houver semântica acordada e verificável.
 - **Alternativas consideradas** — Manter a apresentação baseada em regra e evidência. Acrescentar severidade ao contrato com critérios, exemplos e testes.
-- **Consequências** — O frontend apresenta os alertas sem classificação arbitrária. Uma evolução futura afeta contrato, cópia, acessibilidade e testes. [Decisões sobre alertas](decisoes-backend.md#L95)
+- **Consequências** — O frontend apresenta os alertas sem classificação arbitrária. Uma evolução futura afeta contrato, cópia, acessibilidade e testes. [Decisões sobre alertas](decisoes-backend.md#L100)
 
 ## ADR-FE-16 — Dependências condicionais
 
@@ -207,7 +207,7 @@ Registro da consolidação da arquitetura do NightWatch Detection Lab. **Aceita*
 
 ## Decisões pendentes
 
-Resolvidas em 17/12/2026 (documentação atualizada): importação de arquivo próprio (ADR-FE-05, spec Jornada 5), execução inicial de demonstração (ADR-FE-19), variação B (ADR-FE-22), IPv6 (ADR-FE-21) e escopo do aviso CS-32 (ADR-FE-20).
+Resolvidas em 17/12/2026 (documentação atualizada): importação de arquivo próprio (ADR-FE-05, spec Jornada 5), execução inicial de demonstração (ADR-FE-19), variação B (ADR-FE-22), IPv6 (ADR-FE-21), escopo do aviso CS-32 (ADR-FE-20), regras sempre ativas (ADR-FE-14) e alertas sem severidade (ADR-FE-15).
 
 Ainda aberta:
 
