@@ -70,7 +70,17 @@ export function importJsonText(text: string): ImportResult {
     )
   }
 
-  const bytes = new TextEncoder().encode(JSON.stringify(body)).byteLength
+  // O JSON.parse aceita aninhamentos que o JSON.stringify não consegue
+  // percorrer (estouro de pilha); isso é falha de importação, não exceção.
+  let bytes: number
+  try {
+    bytes = new TextEncoder().encode(JSON.stringify(body)).byteLength
+  } catch {
+    return fail(
+      'unsupported-shape',
+      'O arquivo tem estrutura aninhada demais para ser processada. Simplifique os níveis de objetos e listas.',
+    )
+  }
   if (bytes > MAX_REQUEST_BODY_BYTES) {
     return fail(
       'body-limit',
