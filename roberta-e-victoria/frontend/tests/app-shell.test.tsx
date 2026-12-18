@@ -252,29 +252,39 @@ describe('AppShell · recolher e expandir', () => {
   })
 })
 
-describe('AppShell · universo visual', () => {
+describe('AppShell · Horizonte Orbital (grafismo da sidebar)', () => {
   const universe = () =>
     document.querySelector<HTMLElement>('[data-slot="nav-universe"]')
 
-  it('é decorativo: aria-hidden, sem alt, sem foco e fora da navegação', () => {
+  it('é decorativo: aria-hidden, sem foco, sem imagem e fora da navegação', () => {
     render(<Harness />)
     const block = universe()!
     expect(block).toHaveAttribute('aria-hidden', 'true')
-    expect(block.querySelectorAll('img')).toHaveLength(1)
-    const img = block.querySelector('img')!
-    expect(img).toHaveAttribute('alt', '')
-    expect(img.getAttribute('src')).toContain('orbitas-operacional-escuro')
-    expect(block.querySelectorAll('a, button, [tabindex]')).toHaveLength(0)
+    expect(block).not.toHaveAttribute('data-collapsed')
+    expect(block.querySelectorAll('svg')).toHaveLength(1)
+    expect(block.querySelectorAll('img, a, button, [tabindex]')).toHaveLength(0)
+    expect(block.querySelector('svg')).toHaveAttribute('focusable', 'false')
+    expect(block.querySelectorAll('[role], title, desc')).toHaveLength(0)
     expect(nav().contains(block)).toBe(false)
     expect(block.className).toMatch(/pointer-events-none/)
     expect(block.className).toMatch(/select-none/)
     expect(screen.queryByRole('img', { name: /órbita/i })).toBeNull()
   })
 
-  it('não existe com a sidebar recolhida nem no drawer', () => {
+  it('existe também recolhida (mesmo nó, outro enquadramento) e não no drawer', () => {
     const { unmount } = render(<Harness />)
+    const before = universe()!
+    const bodies = [...before.querySelectorAll('.orbital-body')]
     fireEvent.click(screen.getByRole('button', { name: 'Recolher navegação' }))
-    expect(universe()).toBeNull()
+    const after = universe()!
+    expect(after).toBe(before)
+    expect(after).toHaveAttribute('data-collapsed', 'true')
+    expect([...after.querySelectorAll('.orbital-body')]).toEqual(bodies)
+    expect(after).toHaveAttribute('aria-hidden', 'true')
+    expect(after.querySelectorAll('img, a, button, [tabindex]')).toHaveLength(0)
+    fireEvent.click(screen.getByRole('button', { name: 'Expandir navegação' }))
+    expect(universe()).toBe(before)
+    expect(universe()).not.toHaveAttribute('data-collapsed')
     unmount()
 
     mockViewport(375)

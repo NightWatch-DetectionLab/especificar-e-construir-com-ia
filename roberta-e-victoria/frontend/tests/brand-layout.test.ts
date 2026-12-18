@@ -152,14 +152,20 @@ describe('App Shell · universo visual (assets)', () => {
     expect(
       existsSync('src/assets/illustrations/constelacao-operacional-escuro.svg'),
     ).toBe(false)
-    expect(css).toMatch(/@container \(min-height: 8\.75rem\)/)
-    expect(css).toMatch(/\[data-slot='nav-universe'\] img \{\s*display: none/)
-    expect(css).toMatch(/forced-colors: active/)
+    const horizon = read('src/styles/orbital-horizon.css')
+    expect(read('src/styles/index.css')).toContain(
+      "@import './orbital-horizon.css'",
+    )
+    expect(horizon).toMatch(/@container \(min-height: 8\.75rem\)/)
+    expect(horizon).toMatch(/\.orbital-stage \{\s*display: none/)
+    expect(horizon).toMatch(/forced-colors: active/)
     const sidebar = read('src/layouts/sidebar-nav.tsx')
-    expect(sidebar).toContain('flex-[1_1_0]')
-    expect(sidebar).toContain('min-h-0')
-    expect(sidebar).toContain('[container-type:size]')
-    expect(sidebar).toContain('overflow-hidden')
+    expect(sidebar).toContain('<OrbitalHorizon')
+    const component = read('src/layouts/orbital-horizon.tsx')
+    expect(component).toContain('flex-[1_1_0]')
+    expect(component).toContain('min-h-0')
+    expect(component).toContain('[container-type:size]')
+    expect(component).toContain('overflow-hidden')
   })
 })
 

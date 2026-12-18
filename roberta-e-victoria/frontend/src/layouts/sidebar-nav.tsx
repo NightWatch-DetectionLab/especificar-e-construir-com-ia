@@ -1,5 +1,5 @@
-import orbitsUrl from '@/assets/illustrations/orbitas-operacional-escuro.svg'
 import { cn } from '@/lib/utils'
+import { OrbitalHorizon } from './orbital-horizon'
 import { NavItem, type ValidationStatus } from './nav-item'
 import { NAV_GROUPS, VIEWS, type ViewId } from './views'
 
@@ -20,8 +20,8 @@ const ALERT_NOUN = { singular: 'alerta', plural: 'alertas' }
 /*
   Só navegação. Marca, recolher, estado da API e tema vivem no cabeçalho
   global. A coluna é flex: a navegação ocupa o que precisa (e rola só se não
-  couber) e a composição do universo visual fica com o espaço que sobra, só na
-  sidebar expandida fixa (regras de ocultação em styles/index.css).
+  couber) e a composição do Horizonte Orbital fica com o espaço que sobra, nas duas
+  larguras da sidebar fixa (regras de ocultação em styles/orbital-horizon.css).
 */
 export function SidebarNav({
   variant,
@@ -35,7 +35,7 @@ export function SidebarNav({
   const drawer = variant === 'drawer'
   // O drawer sempre mostra a sidebar expandida.
   const compact = collapsed && !drawer
-  const showUniverse = !drawer && !compact
+  const showUniverse = !drawer
 
   return (
     <div
@@ -93,21 +93,8 @@ export function SidebarNav({
         })}
       </nav>
 
-      {showUniverse ? (
-        // Decorativo: fora da árvore de acessibilidade, sem foco nem ponteiro.
-        <div
-          aria-hidden="true"
-          data-slot="nav-universe"
-          className="pointer-events-none min-h-0 flex-[1_1_0] [container-type:size] overflow-hidden px-4 pb-4 select-none"
-        >
-          <img
-            src={orbitsUrl}
-            alt=""
-            draggable={false}
-            className="pointer-events-none size-full object-contain object-bottom opacity-50 select-none"
-          />
-        </div>
-      ) : null}
+      {/* Decorativo (Horizonte Orbital): fora da árvore de acessibilidade, sem foco nem ponteiro. */}
+      {showUniverse ? <OrbitalHorizon collapsed={compact} /> : null}
     </div>
   )
 }

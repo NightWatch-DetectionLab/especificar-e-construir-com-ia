@@ -5,6 +5,7 @@
 @import './tokens.css';
 @import './typography.css';
 @import './overrides.css';
+@import './orbital-horizon.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -166,30 +167,5 @@
     display: block;
     width: var(--brand-symbol);
     height: var(--brand-symbol);
-  }
-}
-
-/*
-  Universo visual da sidebar expandida (órbitas operacionais, SVG oficial). O
-  bloco decorativo é um contêiner de tamanho que só recebe o espaço que SOBRA
-  depois da navegação (flex 1 1 0, min-height 0): a arte aparece quando esse
-  espaço tem pelo menos 8,75 rem (140 px com a fonte padrão), nunca cria
-  rolagem nem encosta nos itens. O SVG tem proporção 640 x 400 e ocupa a
-  largura útil (228 - 1 borda - 2 x 16 = 195 px; altura natural 122 px).
-  Alto contraste (forced-colors): oculto.
-*/
-[data-slot='nav-universe'] img {
-  display: none;
-}
-
-@container (min-height: 8.75rem) {
-  [data-slot='nav-universe'] img {
-    display: block;
-  }
-}
-
-@media (forced-colors: active) {
-  [data-slot='nav-universe'] {
-    display: none;
   }
 }

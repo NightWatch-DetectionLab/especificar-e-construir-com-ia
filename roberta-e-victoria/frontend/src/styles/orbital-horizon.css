@@ -1,0 +1,136 @@
+/*
+  Horizonte Orbital (base da sidebar). Só decoração: ver layouts/orbital-horizon.tsx.
+  Cores: tokens da sidebar (--nav-*); o violeta é o do traço pontilhado do SVG
+  oficial de órbitas e do "horizonte" do símbolo (#9475E5).
+  Visibilidade: o bloco só aparece quando sobra espaço (>= 8,75 rem) depois da
+  navegação; nunca cria rolagem nem encosta nos itens. Alto contraste: oculto.
+*/
+[data-slot='nav-universe'] {
+  --orbital-violet: #9475e5;
+  position: relative;
+  contain: paint;
+  /*
+    Dissolução também no topo do contêiner: em telas baixas o espaço livre é
+    menor que o palco (280 px) e o recorte cairia em linha reta sobre os arcos.
+    Com espaço de sobra, o topo do contêiner está vazio e nada muda.
+  */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 72px);
+  mask-image: linear-gradient(to bottom, transparent 0, black 72px);
+}
+
+.orbital-stage {
+  display: none;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 228px;
+  height: 280px;
+  transform: translateX(-50%);
+  /* Luminosidade ambiente estática, só com tokens, e dissolução no topo. */
+  background: radial-gradient(
+    ellipse 70% 55% at 62% 100%,
+    color-mix(in srgb, var(--orbital-violet) 20%, transparent),
+    transparent 72%
+  );
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 42%);
+  mask-image: linear-gradient(to bottom, transparent 0, black 42%);
+}
+
+/* Recolhida: mesmo palco, outro enquadramento (janela estreita sobre o horizonte). */
+[data-slot='nav-universe'][data-collapsed] .orbital-stage {
+  transform: translateX(calc(-50% + 40px));
+}
+
+@container (min-height: 8.75rem) {
+  .orbital-stage {
+    display: block;
+  }
+}
+
+.orbital-arcs {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+/*
+  Cada órbita é uma faixa no centro do sistema, com a inclinação oficial de
+  -22,5° e o eixo menor achatado (1 / 2,35). Cada corpo é um "braço" que gira
+  em torno desse centro com velocidade angular constante: com o achatamento, a
+  trajetória vista é exatamente a elipse da órbita. O corpo contra-gira (mesmo
+  período e fase, sentido oposto) e recebe a contra-escala, para continuar um
+  ponto redondo. Só `rotate` é animado (compositor, sem layout).
+*/
+.orbital-lane {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform: rotate(-22.5deg) scaleY(var(--squash));
+}
+
+.orbital-spin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  /* Pose estática, e fase inicial: cada corpo já nasce na sua posição. */
+  rotate: calc(var(--phase) * 360deg);
+  animation: orbital-spin var(--period) linear var(--delay) infinite;
+}
+
+.orbital-spin[data-reverse],
+.orbital-spin[data-reverse] .orbital-body {
+  animation-direction: reverse;
+}
+
+.orbital-body {
+  position: absolute;
+  top: 0;
+  left: var(--rx);
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2);
+  border-radius: 9999px;
+  background: var(--color);
+  rotate: calc(var(--phase) * -360deg);
+  transform: scaleY(var(--unsquash));
+  animation: orbital-counter var(--period) linear var(--delay) infinite;
+}
+
+@keyframes orbital-spin {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes orbital-counter {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: -360deg;
+  }
+}
+
+.orbital-stage[data-paused] .orbital-spin,
+.orbital-stage[data-paused] .orbital-body {
+  animation-play-state: paused;
+}
+
+/* Sem movimento: composição estática, com cada corpo na sua fase. */
+@media (prefers-reduced-motion: reduce) {
+  .orbital-spin,
+  .orbital-body {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-slot='nav-universe'] {
+    display: none;
+  }
+}
