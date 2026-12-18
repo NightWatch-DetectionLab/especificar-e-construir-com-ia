@@ -120,17 +120,30 @@ export function BatchSelector({
     setFailure(null)
     setImported(null)
     setReading(file.name)
-    const result = await importJsonFile(file)
-    if (read !== latestRead.current) return
-    setReading(null)
-    if (result.ok) {
-      const { totalEvents } = buildBatchPreview(result.draft, null)
-      setImported(
-        `${file.name} importado: ${formatCount(totalEvents)} ${totalEvents === 1 ? 'evento' : 'eventos'}.`,
-      )
-      onDraftReplaced(result.draft, { kind: 'file', fileName: file.name })
-    } else {
-      setFailure(result.error)
+    try {
+      const result = await importJsonFile(file)
+      if (read !== latestRead.current) return
+      if (result.ok) {
+        const { totalEvents } = buildBatchPreview(result.draft, null)
+        setImported(
+          `${file.name} importado: ${formatCount(totalEvents)} ${totalEvents === 1 ? 'evento' : 'eventos'}.`,
+        )
+        onDraftReplaced(result.draft, { kind: 'file', fileName: file.name })
+      } else {
+        setFailure(result.error)
+      }
+    } catch {
+      // Falha inesperada: nada foi importado e o lote atual permanece.
+      if (read === latestRead.current) {
+        setImported(null)
+        setFailure({
+          cause: 'read-failed',
+          message: 'Não foi possível importar o arquivo. Tente novamente.',
+        })
+      }
+    } finally {
+      // Uma leitura antiga nunca encerra a indicação da mais recente.
+      if (read === latestRead.current) setReading(null)
     }
   }
 
