@@ -20,13 +20,13 @@ Code e outras ferramentas de Inteligência Artificial ao longo do processo, como
 
 | # | Problema | O que fizemos | Evidência |
 |---|---|---|---|
-| C1 | Nenhum teste da AUTH-001 falhava se a regra "um alerta por IP" fosse removida | Com ajuda da IA, introduzimos defeitos de propósito nas regras para ver quais testes falhavam. Assim encontramos a lacuna e criamos o teste que faltava. | [`relatorio-backend.md`](relatorio-backend.md) "Correções feitas" 1; `230e5de` |
-| C2 | Defeitos de robustez no backend gerado pelo agente | Revisando o código, encontramos quatro problemas que os testes do agente não pegavam: erro 500 com datas extremas, fuso com espaço aceito no Windows, dígitos de outros alfabetos aceitos no horário e valores-limite sem teste. Corrigimos todos com teste, sem afrouxar nenhum teste existente. | `relatorio-backend.md` "Revisão de 10/12/2026"; `3e37ffa`; `backend/models/schemas.py`, `backend/models/rules.py` |
+| C1 | Nenhum teste da AUTH-001 falhava se a regra "um alerta por IP" fosse removida | Com ajuda da IA, introduzimos defeitos de propósito nas regras para ver quais testes falhavam. Assim encontramos a lacuna e criamos o teste que faltava. | [`relatorio-backend.md`](relatorio-backend.md) "Correções feitas" 1; `230e5de`; `test_nova_rajada_do_mesmo_ip_apos_o_disparo_nao_gera_segundo_alerta` em `tests/test_auth_001.py` |
+| C2 | Defeitos de robustez no backend gerado pelo agente | Revisando o código, encontramos quatro problemas que os testes do agente não pegavam: erro 500 com datas extremas, fuso com espaço aceito no Windows, dígitos de outros alfabetos aceitos no horário e valores-limite sem teste. Corrigimos todos com teste, sem afrouxar nenhum teste existente. | `relatorio-backend.md` "Revisão de 10/12/2026"; `3e37ffa`; `backend/models/schemas.py`, `backend/models/rules.py`; `test_timestamp_nos_limites_do_calendario_e_rejeitado` e `test_parametros_invalidos_identificam_o_parametro` em `tests/test_validator.py` |
 | C3 | Aviso "possível comportamento suspeito, não uma invasão confirmada" em só duas telas | O agente colocou o aviso apenas no Painel e em Alertas. Corrigimos para que ele apareça em todas as telas, como pede a constituição. | `relatorio-frontend.md` 17.3 e 18; [ADR-FE-20](decisoes-frontend.md); `alert-disclaimer.test.tsx` |
 | C4 | Painel fora do estilo do projeto | Correção de composição e aparência do resultado visual do projeto. Em primeiro momento, o resultado visual estava similar a um relatório de execução, quando desejávamos um dashboard de análise de segurança. | ADR-FE-19; DS v0.2 itens 18 a 20; `dad217d`; `timeline-chart.test.tsx` |
 | C5 | Observatório confuso: grafo fora do enquadramento, nós amontoados, rótulos sobrepostos | Em vez de só ajustar o zoom, mudamos a forma de posicionar os nós e desligamos o arraste, para que o grafo fique legível e estável. | `4b67cdb`, `f93006f`, `4aaacf7`; `relatorio-frontend.md` 15; `observatory-layout.test.ts` |
 | C6 | Observatório travava com 10.000 eventos (91 s para montar o grafo) | Revisando o código, refizemos o cálculo do layout. O mesmo grafo passou a ser montado em menos de 1 s. | `4b67cdb`; `relatorio-frontend.md` 16.1 a 16.5; `observatory-layout.test.ts` |
-| C7 | O agente aumentou os timeouts de todos os testes para a suíte parar de falhar | Não aceitamos esconder o problema. Tiramos os limites globais, investigamos as falhas intermitentes e só quatro testes lentos ganharam timeout próprio. | `relatorio-frontend.md` 16.3; `a2c55b9` |
+| C7 | O agente aumentou os timeouts de todos os testes para a suíte parar de falhar | Não aceitamos esconder o problema. Tiramos os limites globais, investigamos as falhas intermitentes e só alguns testes lentos ganharam timeout próprio. | `relatorio-frontend.md` 16.3; `a2c55b9` |
 | C8 | Pequenos defeitos de interface (rolagem horizontal na barra lateral, títulos fora de ordem, painel que reabria, READMEs desatualizados) | A rolagem da barra lateral encontramos na revisão; os demais vieram da QA dos agentes. Todos foram corrigidos com teste. | `relatorio-frontend.md` 5, 13.2, 16.3 e 17.3; `nav-tooltip.test.tsx` |
 | C9 | A mensagem de erro dizia "2 MB", mas o limite é 2 MiB, como a interface já mostrava | Descuido do agente no backend. Corrigimos a mensagem, a documentação e os exemplos, escrevendo o teste antes. | `backend/api/errors.py`; `test_corpo_acima_de_2_mb_retorna_413`; `frontend/tests/api-examples.test.ts` |
 
@@ -52,20 +52,34 @@ Code e outras ferramentas de Inteligência Artificial ao longo do processo, como
 
 ## Evidência
 
+Execução de 18/12/2026 em ambiente Linux, sobre a ponta da branch (`855a290`). Os tempos mudam de uma máquina para outra.
+
 `python -m pytest -q` (na raiz, com a `.venv` ativa):
 
 ```text
 ........................................................................ [ 33%]
 ........................................................................ [ 67%]
 .....................................................................    [100%]
-213 passed in 2.07s
+213 passed in 2.01s
 ```
+
+Os testes citados nesta revisão para C1, C2 e C9 (`python -m pytest -v`, um resumo por teste; 29 passed no total):
+
+```text
+tests/test_auth_001.py::test_nova_rajada_do_mesmo_ip_apos_o_disparo_nao_gera_segundo_alerta PASSED
+tests/test_api.py::test_corpo_acima_de_2_mb_retorna_413 PASSED
+tests/test_validator.py::test_timestamp_nos_limites_do_calendario_e_rejeitado (4 casos) PASSED
+tests/test_validator.py::test_timestamp_no_limite_suportado_e_analisado_em_qualquer_fuso (2 casos) PASSED
+tests/test_validator.py::test_parametros_invalidos_identificam_o_parametro (21 casos, com `0٨:00`, `18:0８` e `America/Sao_Paulo `) PASSED
+```
+
+Para conferir C1, removemos na cópia a regra "um alerta por IP" de `backend/detection/auth_001.py`: o único teste que falhou foi `test_nova_rajada_do_mesmo_ip_apos_o_disparo_nao_gera_segundo_alerta` (1 failed, 212 passed). Com a regra de volta, a suíte passa inteira.
 
 `npm test` (em `frontend/`, resumo final; os 73 avisos do jsdom "Not implemented: HTMLCanvasElement's getContext() method" saem em stderr e não são falhas):
 
 ```text
- Test Files  67 passed (67)
-      Tests  1114 passed (1114)
-   Start at  01:00:14
-   Duration  34.90s (transform 19.73s, setup 32.62s, import 58.50s, tests 186.86s, environment 166.70s)
+ Test Files  69 passed (69)
+      Tests  1129 passed (1129)
+   Start at  15:21:30
+   Duration  96.26s (transform 1.81s, setup 5.90s, import 9.15s, tests 48.32s, environment 26.76s)
 ```
